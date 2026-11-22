@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, and Conquest & Commerce.
 
-[Download v0.0.19 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.19.mcaddon)
+[Download v0.0.20 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.20.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -16,6 +16,10 @@ Script API server 2.9.0 / server-ui 2.1.0.
 
 Use the Jagsby's Cauldron item for settings. Only operators can change toggles;
 changes apply on world restart. Existing Apiary settings migrate to Croft.
+Craft a Hen House at a crafting table. Fill the top row with oak planks, put an
+egg between two oak planks in the middle row, and fill the bottom row with oak
+slabs. The recipe is always unlocked.
+
 New Hen Houses occupy one block and face whoever places them. With Croft enabled,
 the nearest Hen House with room collects chicken eggs laid within 16 blocks of
 its center. It holds up to 64 eggs in total, including regular, brown, and blue
