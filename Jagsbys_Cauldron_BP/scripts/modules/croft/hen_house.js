@@ -1,10 +1,8 @@
-import { BlockVolume, EntityInitializationCause, GameMode, ItemStack, system, world } from "@minecraft/server";
+import { BlockVolume, EntityInitializationCause, ItemStack, system, world } from "@minecraft/server";
 import { isCauldronModuleActive } from "../../module_controller.js";
 
 const TYPE = "jagsby:hen_house";
-const HALF = "jagsby:half";
 const FACING = "jagsby:facing";
-const SINGLE = "single";
 const RADIUS = 16;
 const CAPACITY = 64;
 const EGG_MARKER = "jagsby:laid_egg";
@@ -13,12 +11,6 @@ const CHICKEN_EGGS = {
   "jagsby:lay_brown_egg": "minecraft:brown_egg",
   "jagsby:lay_blue_egg": "minecraft:blue_egg",
 };
-const OFFSETS = {
-  north: { x: 0, z: -1 }, south: { x: 0, z: 1 },
-  east: { x: 1, z: 0 }, west: { x: -1, z: 0 },
-};
-const OPPOSITE = { north: "south", south: "north", east: "west", west: "east" };
-
 function center({ x, y, z }) {
   return { x: x + 0.5, y: y + 0.5, z: z + 0.5 };
 }
@@ -52,7 +44,7 @@ function nearestCoop(dimension, location) {
     const distance = (point.x - x) ** 2 + (point.y - y) ** 2 + (point.z - z) ** 2;
     if (distance > RADIUS ** 2 || distance >= nearestDistance) continue;
     const block = dimension.getBlock(position);
-    if (block?.permutation.getState(HALF) !== SINGLE) continue;
+    if (block?.typeId !== TYPE) continue;
     const key = storageKey(block);
     const eggs = readEggs(key);
     if (Object.values(eggs).reduce((sum, count) => sum + count, 0) >= CAPACITY) continue;
@@ -140,7 +132,7 @@ function transferEggs(block, move) {
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
   blockComponentRegistry.registerCustomComponent("jagsby:hen_house_storage", {
     onPlayerInteract({ block, player }) {
-      if (!isCauldronModuleActive("croft") || block.permutation.getState(HALF) !== SINGLE) return;
+      if (!isCauldronModuleActive("croft")) return;
       const inventory = player?.getComponent("minecraft:inventory")?.container;
       if (!inventory) return;
       transferEggs(block, stack => stack.amount - (inventory.addItem(stack)?.amount ?? 0));
@@ -160,35 +152,19 @@ world.afterEvents.playerPlaceBlock.subscribe(({ block, player }) => {
       ? (view.x >= 0 ? "east" : "west")
       : (view.z >= 0 ? "south" : "north");
     writeEggs(storageKey(block), {});
-    block.setPermutation(block.permutation.withState(HALF, SINGLE).withState(FACING, direction));
+    block.setPermutation(block.permutation.withState(FACING, direction));
   } catch (error) {
     console.warn("[Hen House] Placement failed: " + error);
   }
 });
 
-world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation, player }) => {
+world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation }) => {
   if (brokenBlockPermutation.type.id !== TYPE) return;
   try {
-    const half = brokenBlockPermutation.getState(HALF);
-    if (half === SINGLE) {
-      transferEggs(block, stack => {
-        block.dimension.spawnItem(stack, center(block.location));
-        return stack.amount;
-      });
-      return;
-    }
-
-    // Only legacy two-block coops have a matching half.
-    const direction = brokenBlockPermutation.getState(FACING);
-    const offset = OFFSETS[half === "front" ? direction : OPPOSITE[direction]];
-    const { x, y, z } = block.location;
-    const other = block.dimension.getBlock({ x: x + offset.x, y, z: z + offset.z });
-    if (other?.typeId !== TYPE || other.permutation.getState(FACING) !== direction) return;
-    if (other.permutation.getState(HALF) !== (half === "front" ? "back" : "front")) return;
-    if (half === "back" && player.getGameMode() !== GameMode.Creative) {
-      block.dimension.spawnItem(new ItemStack(TYPE), center(block.location));
-    }
-    other.setType("minecraft:air");
+    transferEggs(block, stack => {
+      block.dimension.spawnItem(stack, center(block.location));
+      return stack.amount;
+    });
   } catch (error) {
     console.warn("[Hen House] Break cleanup failed: " + error);
   }

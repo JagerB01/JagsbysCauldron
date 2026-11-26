@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, and Conquest & Commerce.
 
-[Download v0.0.20 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.20.mcaddon)
+[Download v0.0.21 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.21.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -20,7 +20,10 @@ Craft a Hen House at a crafting table. Fill the top row with oak planks, put an
 egg between two oak planks in the middle row, and fill the bottom row with oak
 slabs. The recipe is always unlocked.
 
-New Hen Houses occupy one block and face whoever places them. With Croft enabled,
+Hen Houses use the medieval coop model when placed, and the inventory icon
+matches. Each coop occupies one block and faces whoever places it. In older
+worlds, each half of a saved two-block coop now behaves as its own Hen House.
+With Croft enabled,
 the nearest Hen House with room collects chicken eggs laid within 16 blocks of
 its center. It holds up to 64 eggs in total, including regular, brown, and blue
 eggs. Interact with the coop to move eggs into your inventory, or break it to drop

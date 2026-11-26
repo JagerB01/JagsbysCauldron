@@ -5,9 +5,9 @@
       "identifier": "jagsby:hen_house",
       "states": {
         "jagsby:half": [
+          "single",
           "front",
-          "back",
-          "single"
+          "back"
         ],
         "jagsby:facing": [
           "north",
@@ -18,10 +18,10 @@
       }
     },
     "components": {
-      "minecraft:geometry": "geometry.jagsby_hen_house_front",
+      "minecraft:geometry": "geometry.jagsby_medieval_chicken_coop",
       "minecraft:material_instances": {
         "*": {
-          "texture": "jagsby_hen_house",
+          "texture": "jagsby_medieval_chicken_coop",
           "render_method": "opaque"
         }
       },
@@ -33,7 +33,7 @@
         ],
         "size": [
           16,
-          14,
+          16,
           16
         ]
       },
@@ -45,7 +45,7 @@
         ],
         "size": [
           16,
-          14,
+          16,
           16
         ]
       },
@@ -60,54 +60,6 @@
       "jagsby:hen_house_storage": {}
     },
     "permutations": [
-      {
-        "condition": "query.block_state('jagsby:half') == 'single'",
-        "components": {
-          "minecraft:geometry": "geometry.jagsby_medieval_chicken_coop",
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "jagsby_medieval_chicken_coop",
-              "render_method": "opaque"
-            }
-          },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('jagsby:half') == 'back'",
-        "components": {
-          "minecraft:geometry": "geometry.jagsby_hen_house_back"
-        }
-      },
-      {
-        "condition": "query.block_state('jagsby:half') == 'back'",
-        "components": {
-          "minecraft:loot": "loot_tables/blocks/hen_house_empty.json"
-        }
-      },
       {
         "condition": "query.block_state('jagsby:facing') == 'south'",
         "components": {

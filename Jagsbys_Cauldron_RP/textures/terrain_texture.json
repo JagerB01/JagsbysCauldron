@@ -5,9 +5,6 @@
     "apiary_cap": {
       "textures": "textures/blocks/apiary_cap"
     },
-    "jagsby_hen_house": {
-      "textures": "textures/blocks/hen_house"
-    },
     "jagsby_medieval_chicken_coop": {
       "textures": "textures/blocks/medieval_chicken_coop"
     },
