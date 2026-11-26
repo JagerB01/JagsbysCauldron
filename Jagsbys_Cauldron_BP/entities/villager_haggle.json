@@ -128,10 +128,6 @@
             {
               "effect": "fire_resistance",
               "duration": 300
-            },
-            {
-              "effect": "invisibility",
-              "duration": 300
             }
           ],
           "remove_effects": "weakness"
@@ -805,9 +801,7 @@
           "interact_text": "action.interact.cure"
         }
       },
-      "minecraft:despawn": {
-        "despawn_from_distance": {}
-      },
+      "minecraft:persistent": {},
       // Zombie_villager Behaviors
       "minecraft:behavior.melee_box_attack": {
         "can_spread_on_fire": true,
@@ -896,13 +890,10 @@
         }
       },
       "villager_haggle": {
-        "remove": {
-        },
-        "add": {
-          "component_groups": [
-            "refresh_trades"
-          ]
-        }
+        "sequence": [
+          { "trigger": "minecraft:entity_spawned" },
+          { "add": { "component_groups": [ "refresh_trades" ] } }
+        ]
       },
       "minecraft:entity_spawned": {
         "sequence": [

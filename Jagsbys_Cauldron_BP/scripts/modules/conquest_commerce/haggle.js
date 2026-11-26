@@ -4,18 +4,7 @@ import { isCauldronModuleActive } from "../../module_controller.js";
 export function initialize() {
 
 const PICKUP_RADIUS = 1.5;
-const ZOMBIE_VILLAGER_TYPE = "concom:villager_haggle";
 const DIMENSIONS = ["overworld", "nether", "the_end"];
-
-// Store locations of villagers just transformed
-const pendingZombieLocations = [];
-
-function locationsAreClose(loc1, loc2, threshold = 3) {
-  const dx = loc1.x - loc2.x;
-  const dy = loc1.y - loc2.y;
-  const dz = loc1.z - loc2.z;
-  return dx*dx + dy*dy + dz*dz <= threshold*threshold;
-}
 
 system.runInterval(() => {
   if (!isCauldronModuleActive("conquest_commerce")) return;
@@ -57,12 +46,19 @@ system.runInterval(() => {
           const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
           if (distance <= PICKUP_RADIUS) {
-            item.remove();
-            dimension.playSound("random.pop", villager.location);
-            dimension.playSound("mob.villager.yes", villager.location);
-            dimension.playSound("armor.equip_gold", villager.location);
-
             const loc = villager.location;
+            try {
+              villager.triggerEvent("haggle");
+            } catch (error) {
+              console.warn("Error triggering haggle: " + error.message);
+              continue;
+            }
+
+            item.remove();
+            dimension.playSound("random.pop", loc);
+            dimension.playSound("mob.villager.yes", loc);
+            dimension.playSound("armor.equip_gold", loc);
+
             const baseY = loc.y + 1.2;
             const coords = [
               [0.25, baseY + 0.5, -0.25],
@@ -76,14 +72,6 @@ system.runInterval(() => {
               dimension.runCommand(`particle minecraft:crop_growth_emitter ${loc.x + xOff} ${y} ${loc.z + zOff}`);
             }
 
-            try {
-              villager.triggerEvent("haggle");
-              // Store location + dimension for spawn event check
-              pendingZombieLocations.push({ x: loc.x, y: loc.y, z: loc.z, dimension: dimension.id });
-            } catch (e) {
-              console.warn("Error triggering become_zombie: " + e.message);
-            }
-
             break;
           }
         }
@@ -91,29 +79,5 @@ system.runInterval(() => {
     }
   }
 }, 20);
-
-world.afterEvents.entitySpawn.subscribe((event) => {
-  if (!isCauldronModuleActive("conquest_commerce")) return;
-  const entity = event.entity;
-  if (entity.typeId === ZOMBIE_VILLAGER_TYPE) {
-    // Check if this entity spawned at one of the stored pending locations
-    const spawnLoc = entity.location;
-    const entityDim = entity.dimension.id;
-
-    const index = pendingZombieLocations.findIndex(loc =>
-      loc.dimension === entityDim && locationsAreClose(loc, spawnLoc, 3)
-    );
-
-    if (index !== -1) {
-      try {
-        entity.triggerEvent("villager_haggle");
-      } catch (e) {
-        console.warn("Error triggering villager_haggle: " + e.message);
-      }
-      // Remove location so it won't trigger again
-      pendingZombieLocations.splice(index, 1);
-    }
-  }
-});
 
 }

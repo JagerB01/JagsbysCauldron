@@ -7,7 +7,7 @@ upload SHA-256, exact content hashes, and shared registry/translation entries.
 
 Conquest & Commerce gameplay definitions, textures, models, UI, audio assets,
 recipes, loot, trades and world generation match this upload apart from the
-additive Frontier survey hooks on `minecraft:villager_v2`. This includes
+documented villager survey and haggling changes. This includes
 animal sound-variant properties and cartographer exploration-map functions.
 The sound fix removes the old bulk vanilla sound overrides: only upstream's
 `sparkler.use` and Croft's `apiary.honey_collect` remain in sound definitions.
@@ -19,15 +19,20 @@ current Script API dependencies remain in use. Spreadsheet lock files are exclud
 Only `mta/haggle.js` is imported by upstream's entry point; `fletch.js` remains
 inactive here too. The obsolete reference `haggletest.js` has been removed.
 The active haggling implementation retains upstream's 20-tick interval,
-4-block player search, 1.5-block pickup radius, employed-adult filtering,
-conversion events, effects and pending transformation matching. It also skips
-dropped-item queries when no eligible villager is nearby, as in the update.
+4-block player search, 1.5-block pickup radius, and employed-adult filtering.
+It also skips dropped-item queries when no eligible villager is nearby.
 
-The runtime adapter differs only for Cauldron integration and current API use:
+The runtime adapter integrates with Cauldron and the current Script API:
 - Explicit initialization from the world-load coordinator.
-- Module-switch guards on the interval and spawn callback.
+- A module-switch guard on the interval.
 - `dimension.getPlayers()` for dimension-scoped players.
 - Presence-based baby-component checks and `isValid` property guards.
+
+Haggling starts the temporary entity with an explicit Bedrock spawn event. That
+event runs its usual initialization and starts the return transformation
+directly. Both transformations retain the trade level. The temporary entity is
+persistent, and the return transformation applies fire resistance without
+invisibility.
 
 The administrator-only conquest_commerce switch controls scripted haggling.
 Settings apply on world restart; old worlds default this module to enabled.

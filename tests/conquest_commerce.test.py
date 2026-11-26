@@ -14,7 +14,36 @@ for name, expected in inventory['exact_files'].items():
                       f'              "spawn_event": "jagsby:lay_{egg}",').encode()
             assert content.count(marker) == 1, egg
             content = content.replace(marker, f'"spawn_item": "{egg}",'.encode())
+    if name == 'Jagsbys_Cauldron_BP/entities/villager_haggle.json':
+        # The explicit spawn event runs normal initialization, then refreshes trades.
+        event = (
+            b'        "sequence": [\n'
+            b'          { "trigger": "minecraft:entity_spawned" },\n'
+            b'          { "add": { "component_groups": [ "refresh_trades" ] } }\n'
+            b'        ]'
+        )
+        event_start, event_data = content.split(b'      "villager_haggle": {\n', 1)
+        assert event_data.startswith(event + b'\n      },')
+        upstream_event = (
+            b'        "remove": {\n        },\n'
+            b'        "add": {\n          "component_groups": [\n'
+            b'            "refresh_trades"\n          ]\n        }'
+        )
+        content = event_start + b'      "villager_haggle": {\n' + upstream_event + event_data[len(event):]
+        persistent = b'      "minecraft:persistent": {},'
+        assert content.count(persistent) == 1
+        content = content.replace(persistent, b'      "minecraft:despawn": {\n        "despawn_from_distance": {}\n      },')
+        assert b'"effect": "invisibility"' not in content
+        refresh_start, refresh = content.split(b'      "refresh_trades": {', 1)
+        effect = b'              "effect": "fire_resistance",\n              "duration": 300\n            }'
+        assert refresh.count(effect) == 1
+        invisibility = b',\n            {\n              "effect": "invisibility",\n              "duration": 300\n            }'
+        content = refresh_start + b'      "refresh_trades": {' + refresh.replace(effect, effect + invisibility, 1)
     if name == 'Jagsbys_Cauldron_BP/entities/villager_v2.json':
+        # Use the engine's explicit spawn event for the return transformation.
+        target = b'"into": "concom:villager_haggle<villager_haggle>"'
+        assert content.count(target) == 1
+        content = content.replace(target, b'"into": "concom:villager_haggle"')
         # Check the upstream bytes separately from Cauldron's added survey hooks.
         description_end = b'\n    },\n    "component_groups":'
         events_end = b'\n    }\n  }\n}\n'
@@ -73,4 +102,4 @@ for name, expected in inventory['language'].items():
     assert {key: actual[key] for key in expected} == expected, name
 sound = json.loads((ROOT / 'Jagsbys_Cauldron_RP/sounds/sound_definitions.json').read_text())
 assert sound['format_version'] == '1.20.20'
-print(f"PASS: {len(inventory['exact_files'])} upstream files preserve their content (with the documented chicken egg and villager survey hooks checked separately); merged textures, sounds and translations preserve upstream content.")
+print(f"PASS: {len(inventory['exact_files'])} upstream files preserve their content (with the documented chicken egg, villager survey and haggling changes checked separately); merged textures, sounds and translations preserve upstream content.")

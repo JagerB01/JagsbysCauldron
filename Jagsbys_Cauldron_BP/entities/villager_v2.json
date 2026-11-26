@@ -71,7 +71,7 @@
       },
       "strike_a_deal": {
         "minecraft:transformation": {
-          "into": "concom:villager_haggle",
+          "into": "concom:villager_haggle<villager_haggle>",
           "keep_level": true
         }
       },
