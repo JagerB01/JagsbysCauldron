@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, and Conquest & Commerce.
 
-[Download v0.0.22 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.22.mcaddon)
+[Download v0.0.23 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.23.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -59,6 +59,10 @@ Boss handling is unchanged. Existing scaling effects are not removed.
 Buffs are applied once and marked with persistent entity tags. Each occupied
 dimension is scanned once per second, and tagged mobs skip level calculations
 and effect application.
+
+Frontier town and provincial guards get the usual Health Boost and Strength
+effects when creature scaling is enabled. They keep their normal movement
+speed and use Frontier's usual death rewards.
 
 Operators can explicitly opt passive animals back in with
 `/mobfarscaling:animal enable`. `/mobfarscaling:creature disable` disables the

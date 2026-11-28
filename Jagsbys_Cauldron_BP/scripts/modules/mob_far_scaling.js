@@ -806,6 +806,11 @@ function isAnimal(entity) {
     }
 }
 
+function isFrontierGuard(entity) {
+    return entity.typeId.startsWith("jagsby_frontier:") &&
+        entity.getComponent("minecraft:type_family")?.hasTypeFamily("frontier_guard") === true;
+}
+
 function isCreature(entity) {
     if (isBlacklisted(entity)) return false;
     if (isBoss(entity)) return false;
@@ -813,10 +818,7 @@ function isCreature(entity) {
     if (!config.creatureEnabled) return false;
 
     try {
-        // Combat-capable neutral mobs and defenders use an explicit list.
-        // Villager/trader families also contain passive mobs and are not eligible.
-        const typeId = entity.typeId;
-        return getCreatureTypes().includes(typeId);
+        return isFrontierGuard(entity) || getCreatureTypes().includes(entity.typeId);
     } catch (e) {
         return false;
     }
@@ -1037,6 +1039,7 @@ function applyMonsterEffects(entity, level) {
 
     try {
         if (entity.hasTag(SCALED_TAG)) return false;
+        const frontierGuard = isFrontierGuard(entity);
 
         // Obtener el componente de salud
         const healthComponent = entity.getComponent("minecraft:health");
@@ -1082,7 +1085,7 @@ function applyMonsterEffects(entity, level) {
         }
 
         // Aplicar Speed
-        if (config.speedPerLevel > 0) {
+        if (!frontierGuard && config.speedPerLevel > 0) {
             const speedAmplifier = getSpeedAmplifier(level, config.speedPerLevel);
             if (speedAmplifier >= 0) {
                 entity.addEffect("speed", 999999, {
@@ -1094,7 +1097,8 @@ function applyMonsterEffects(entity, level) {
 
         // Marcar como escalado
         entity.addTag(SCALED_TAG);
-        mobLevelMap.set(entity.id, level);
+        // The level map is used for bonus drops and XP on death.
+        if (!frontierGuard) mobLevelMap.set(entity.id, level);
 
         return true;
 
