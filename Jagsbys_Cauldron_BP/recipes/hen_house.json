@@ -23,9 +23,11 @@
         "item": "minecraft:oak_slab"
       }
     },
-    "unlock": {
-      "context": "AlwaysUnlocked"
-    },
+    "unlock": [
+      {
+        "context": "AlwaysUnlocked"
+      }
+    ],
     "result": {
       "item": "jagsby:hen_house",
       "count": 1
