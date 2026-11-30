@@ -890,10 +890,13 @@
         }
       },
       "villager_haggle": {
-        "sequence": [
-          { "trigger": "minecraft:entity_spawned" },
-          { "add": { "component_groups": [ "refresh_trades" ] } }
-        ]
+        "remove": {
+        },
+        "add": {
+          "component_groups": [
+            "refresh_trades"
+          ]
+        }
       },
       "minecraft:entity_spawned": {
         "sequence": [

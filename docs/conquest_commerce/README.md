@@ -28,11 +28,11 @@ The runtime adapter integrates with Cauldron and the current Script API:
 - `dimension.getPlayers()` for dimension-scoped players.
 - Presence-based baby-component checks and `isValid` property guards.
 
-Haggling starts the temporary entity with an explicit Bedrock spawn event. That
-event runs its usual initialization and starts the return transformation
-directly. Both transformations retain the trade level. The temporary entity is
-persistent, and the return transformation applies fire resistance without
-invisibility.
+Haggling uses Bedrock's normal transformation event to carry the villager's age
+and profession into the temporary entity. The first transformation adds the
+trade-refresh component group to start the return transformation. Both steps
+retain the trade level. The temporary entity is persistent, and the return
+transformation applies fire resistance.
 
 The administrator-only conquest_commerce switch controls scripted haggling.
 Settings apply on world restart; old worlds default this module to enabled.
