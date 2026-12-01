@@ -22,12 +22,12 @@
         }
       },
       "minecraft:collision_box": {
-        "origin": [-7.75, 0, -7.75],
-        "size": [15.5, 10, 15.5]
+        "origin": [-8, 0, -8],
+        "size": [16, 12, 16]
       },
       "minecraft:selection_box": {
-        "origin": [-7.75, 0, -7.75],
-        "size": [15.5, 16, 15.5]
+        "origin": [-8, 0, -8],
+        "size": [16, 16, 16]
       },
       "minecraft:destructible_by_mining": {
         "seconds_to_destroy": 1.5
@@ -35,7 +35,7 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 3
       },
-      "minecraft:map_color": "#67492F",
+      "minecraft:map_color": "#4D4947",
       "minecraft:loot": "loot_tables/blocks/alchemy_table.json"
     },
     "permutations": [
@@ -49,6 +49,12 @@
         "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
         "components": {
           "minecraft:transformation": { "rotation": [0, 90, 0] }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": { "rotation": [0, 0, 0] }
         }
       },
       {
