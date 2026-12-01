@@ -146,17 +146,23 @@ slots = [
   item("minecraft:stone", 64),
 ];
 await run(form => {
-  assert.deepEqual(form.buttons, [
-    "Water Bottle + Nether Wart", "Select reagent", "Drinkable", "None", "None",
+  assert.deepEqual(form.buttons.slice(0, 10), [
+    "Select", "Select", "Drinkable", "None", "None",
     "Select a reagent", "0 / 20", "Refuel", "Brew unavailable", "Close",
+  ]);
+  assert.deepEqual(form.buttons.slice(10, 12), ["Nether Wart ×2", " "]);
+  assert.deepEqual(form.buttons.slice(12, 24).filter(label => label.trim()), ["Blaze Powder ×3"]);
+  assert.deepEqual(form.buttons.slice(24, 31), [
+    "Gunpowder ×2", " ", "No matching items", " ", "No matching items", " ", " ",
   ]);
   assert.equal(form.icons[6], "textures/ui/jagsby_alchemy/fuel_0");
   return { selection: 7 };
 }, form => {
   assert.equal(form.buttons[6], "20 / 20");
   assert.equal(form.buttons[7], "Refuel unavailable");
-  return { selection: 1 };
-}, "Blaze Powder", "Drinkable", () => ({ selection: 4 }), "Glowstone Dust", form => {
+  return { selection: 10 };
+}, "Blaze Powder ×", "Gunpowder ×", "Glowstone Dust ×", form => {
+  assert.equal(form.buttons[0], "Nether Wart");
   assert.equal(form.buttons[5], "Splash Potion of Strength II");
   assert.equal(form.icons[5], "textures/items/potion_bottle_splash_damageBoost");
   assert.equal(form.buttons[8], "Brew");
@@ -185,9 +191,9 @@ slots = [
   item("minecraft:fermented_spider_eye"),
   item("minecraft:redstone"),
 ];
-await run("Select reagent", "Golden Carrot", () => ({ selection: 3 }), () => ({ selection: 4 }), form => {
-  assert.deepEqual(form.buttons, ["None", "Redstone · 1 owned", "Back"]);
-  return { selection: 1 };
+await run("Nether Wart ×", "Golden Carrot ×", "Fermented Spider Eye ×", form => {
+  assert.deepEqual(form.buttons.slice(28, 31), ["Redstone ×1", " ", " "]);
+  return { selection: 28 };
 }, "Brew", null);
 assert.deepEqual(resolved.at(-1), { effectId: "minecraft:long_invisibility", deliveryId: "Consume" });
 assert.equal(slots.filter(Boolean).length, 1);
@@ -200,7 +206,7 @@ slots = [
 ];
 const original = ids();
 const brewed = resolved.length;
-await run("Select reagent", "Sugar", form => {
+await run("Nether Wart ×", "Sugar ×", form => {
   slots[1] = undefined; // Inventory changed while the preview was open.
   return { selection: form.buttons.indexOf("Brew") };
 }, form => {
@@ -212,7 +218,7 @@ assert.equal(tableFuel.get(storageKey), 18);
 slots[1] = item("minecraft:nether_wart");
 assert.deepEqual(ids(), original);
 
-await run("Select reagent", "Sugar", form => {
+await run("Nether Wart ×", "Sugar ×", form => {
   player.location = { x: 100, y: 64, z: 100 };
   return { selection: form.buttons.indexOf("Brew") };
 });
@@ -223,7 +229,7 @@ player.location = { x: 1, y: 64, z: 1 };
 const warn = console.warn;
 console.warn = () => {};
 try {
-  await run("Select reagent", "Sugar", form => {
+  await run("Nether Wart ×", "Sugar ×", form => {
     rejectSlot = 2;
     return { selection: form.buttons.indexOf("Brew") };
   });
@@ -239,7 +245,7 @@ assert.equal(tableFuel.has(storageKey), false);
 tableFuel.set(storageKey, 8);
 blockChanged.playerPlaceBlock({ block: table });
 assert.equal(tableFuel.has(storageKey), false);
-await run("Select reagent", "Sugar", form => {
+await run("Nether Wart ×", "Sugar ×", form => {
   assert.equal(form.buttons[8], "Brew unavailable");
   return { selection: 8 };
 }, form => {
@@ -247,5 +253,20 @@ await run("Select reagent", "Sugar", form => {
   return close;
 });
 assert.deepEqual(ids(), original);
-assert.equal(forms[0].heading, "JF_CHARTER|CauldronAlchemy/Table");
-console.log("PASS: fixed alchemy slots, potion preview, instant brewing, table fuel and inventory rechecks.");
+
+// A player with every reagent can clear the chosen one from the last row.
+slots = [item("minecraft:nether_wart"), ...REAGENTS.map(entry => item(entry.id, 2))];
+await run(form => {
+  assert.deepEqual(form.buttons.slice(12, 23), REAGENTS.map(entry => `${entry.name} ×2`));
+  return { selection: 22 };
+}, form => {
+  assert.equal(form.buttons[1], REAGENTS.at(-1).name);
+  assert.equal(form.buttons[23], "Clear slot");
+  return { selection: 23 };
+}, form => {
+  assert.equal(form.buttons[1], "Select");
+  assert.equal(form.buttons[5], "Select a reagent");
+  return close;
+});
+assert.ok(forms.every(form => form.heading === "JF_CHARTER|CauldronAlchemy/Table"));
+console.log("PASS: inventory-only choices on one workbench, potion preview, instant brewing, fuel and inventory rechecks.");

@@ -24,16 +24,36 @@ for level in range(21):
 router = json.loads((UI / "server_form.json").read_text())
 assert router["namespace"] == "server_form"
 script = (ROOT / "Jagsbys_Cauldron_BP/scripts/modules/alchemy.js").read_text()
-prefix = re.search(r'const FORM_PREFIX = "([^"]+)";', script)[1]
+title = re.search(r'const FORM_TITLE = "([^"]+)";', script)[1]
+prefix = title.rsplit("/", 1)[0] + "/"
 assert prefix.startswith("JF_CHARTER|")
-titles = {
-    "alchemy@jagsby_alchemy.main": "Table",
-    "reagents@jagsby_alchemy.picker_panel": "Reagents",
-    "upgrade@jagsby_alchemy.picker_panel": "Upgrade",
+assert script.count("new ActionFormData()") == 1
+assert 'title(FORM_TITLE)' in script
+
+dropdown_templates = {
+    "short_dropdown": screen["short_dropdown@common.dropdown_no_scrollpanel"],
+    "reagent_dropdown": screen["reagent_dropdown@common.dropdown"],
 }
-assert 'title(FORM_PREFIX + "Table")' in script
-for title in ("Reagents", "Upgrade"):
-    assert f'pick(player, "{title}",' in script
+ingredient = screen["ingredient_slot"]
+assert {"dropdown@$dropdown_template": {}} in ingredient["controls"]
+assert ingredient["$dropdown_template|default"] == "jagsby_alchemy.short_dropdown"
+for dropdown in dropdown_templates.values():
+    assert dropdown["$dropdown_area"] == "alchemy"
+    assert dropdown["$dropdown_toggle"] == "jagsby_alchemy.slot_dropdown_toggle"
+assert len({main[name]["$dropdown_name"] for name in slots[:5]}) == 5
+assert main["reagent"]["$dropdown_template"] == "jagsby_alchemy.reagent_dropdown"
+choice_indices = []
+for slot in slots[:5]:
+    if slot == "reagent":
+        choice_indices.extend(next(iter(c.values()))["$choice_index"] for c in screen["reagent_choices"]["controls"])
+    else:
+        entry = main[slot]
+        choice_indices.extend((entry["$first_choice"], entry["$second_choice"]))
+        if entry.get("$has_third_choice"):
+            choice_indices.append(entry["$third_choice"])
+assert choice_indices == list(range(10, 31))
+assert screen["choice_row"]["collection_index"] == "$choice_index"
+assert (RP / "textures/ui/jagsby_alchemy/dropdown_chevron.png").is_file()
 
 def assert_route(bindings, expression):
     assert bindings[0] == {"binding_name": "#title_text", "binding_type": "none"}
@@ -60,7 +80,6 @@ for root, stock_renderer in (
     assert_route(gate["value"], f"((#title_text - '{prefix}') = #title_text)")
 
 custom_routes = {name: control for entry in screen["router"]["controls"] for name, control in entry.items()}
-assert set(custom_routes) == set(titles)
-for name, title in titles.items():
-    assert_route(custom_routes[name]["bindings"], f"(#title_text = '{prefix}{title}')")
-print("PASS: alchemy factory routing, stock form gating, slot indices, layout and fuel meter states.")
+assert set(custom_routes) == {"alchemy@jagsby_alchemy.main"}
+assert_route(custom_routes["alchemy@jagsby_alchemy.main"]["bindings"], f"(#title_text = '{title}')")
+print("PASS: workbench dropdown controls and indices, form routing, layout and fuel meter states.")

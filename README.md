@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.32 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.32.mcaddon)
+[Download v0.0.33 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.33.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -16,11 +16,12 @@ always unlocked, and the table faces you when placed. The table is also
 available in the Creative Construction tab.
 
 Interact with the table to open its brewing screen. The top row has Base,
-Reagent, Gunpowder and Reversal. Upgrade sits beneath Gunpowder. The slots
-choose ingredients from your inventory. Each brew uses one water bottle and
-one nether wart. Gunpowder makes the potion splash. Choose glowstone dust for
-potency or redstone for duration. Fermented spider eye reverses supported
-effects before the upgrade is applied.
+Reagent, Gunpowder and Reversal. Upgrade sits beneath Gunpowder. Click any slot
+to open its dropdown on the workbench and choose an ingredient you own. Open
+the slot again to clear it. Choose Nether Wart for the base. Each brew also
+uses one water bottle. Gunpowder makes the potion splash. Choose glowstone
+dust for potency or redstone for duration. Fermented spider eye reverses
+supported effects before the upgrade is applied.
 
 Refuel an empty table with one blaze powder for 20 brews. The output slot
 previews the potion and the fuel meter shows the remaining charges. Brew

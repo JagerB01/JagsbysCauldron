@@ -4,9 +4,11 @@ import { isCauldronModuleActive } from "../module_controller.js";
 import { EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, REAGENTS, UPGRADES, WART, WATER } from "./alchemy/recipes.js";
 
 const TABLE = "jagsby:alchemy_table";
-// Frontier leaves its own list hidden for this prefix. The resource pack
-// routes these three Cauldron forms separately from Frontier's Charter forms.
-const FORM_PREFIX = "JF_CHARTER|CauldronAlchemy/";
+// The prefix lets Frontier keep its standard-form renderer hidden for this form.
+const FORM_TITLE = "JF_CHARTER|CauldronAlchemy/Table";
+const CHOICE_START = 10;
+const EMPTY_ICON = "textures/ui/jagsby_alchemy/add";
+const CLEAR_ICON = "textures/ui/jagsby_alchemy/close";
 const MAX_DISTANCE = 8;
 const FUEL_CAPACITY = 20;
 const BLAZE_POWDER = { id: "minecraft:blaze_powder", name: "Blaze Powder" };
@@ -120,20 +122,42 @@ function normalizeSelection(selection) {
   }
 }
 
-async function pick(player, title, options, counts) {
-  const form = new ActionFormData().title(FORM_PREFIX + title);
-  for (const option of options) {
-    let label = option.name;
-    if (option.id) label += ` · ${counts.get(option.id) ?? 0} owned`;
-    form.button(label, itemIcon(option.id ? option : undefined));
+function addIngredientChoices(form, counts, selection) {
+  // The capacities match the fixed collection indices in jagsby_alchemy.json.
+  const groups = [
+    { key: "base", capacity: 2, items: [[WART, true]] },
+    { key: "reagent", capacity: 12, items: REAGENTS.map(item => [item, item]) },
+    { key: "splash", capacity: 2, items: [[GUNPOWDER, true]] },
+    { key: "reversed", capacity: 2, items: getReversal(selection.reagent) ? [[EYE, true]] : [] },
+    {
+      key: "upgrade",
+      capacity: 3,
+      items: getUpgrades(selection.reagent, selection.reversed).map(type => [UPGRADES[type], type]),
+    },
+  ];
+  const actions = [];
+  for (const { key, capacity, items } of groups) {
+    const owned = items.filter(([item]) => counts.has(item.id));
+    for (let row = 0; row < capacity; row++) {
+      const choice = owned[row];
+      if (choice) {
+        const [item, value] = choice;
+        form.button(`${item.name} ×${counts.get(item.id)}`, itemIcon(item));
+        actions.push({ key, value, item });
+      } else if (row === owned.length && selection[key]) {
+        form.button("Clear slot", CLEAR_ICON);
+        actions.push({ key, value: undefined });
+      } else {
+        form.button(row === 0 ? "No matching items" : " ");
+        actions.push(undefined);
+      }
+    }
   }
-  form.button("Back");
-  const response = await form.show(player);
-  return response.canceled ? undefined : options[response.selection];
+  return actions;
 }
 
 async function showAlchemy(player, dimension, location) {
-  const selection = { reagent: undefined, splash: false, upgrade: undefined, reversed: false };
+  const selection = { base: false, reagent: undefined, splash: false, upgrade: undefined, reversed: false };
   const key = fuelKey(dimension, location);
   let notice = "";
   while (isCauldronModuleActive("alchemy") && tableInReach(player, dimension, location)) {
@@ -146,68 +170,50 @@ async function showAlchemy(player, dimension, location) {
       .filter(item => !counts.get(item.id))
       .map(item => item.name);
     const status = notice || (missing.length ? `Missing: ${missing.join(", ")}` :
+      !selection.base ? "Choose Nether Wart for the base" :
       plan ? (fuel ? "Ready to brew" : "Add blaze powder to brew") : "Choose a primary reagent");
-    const form = new ActionFormData().title(FORM_PREFIX + "Table").body(status);
-    const upgrades = getUpgrades(selection.reagent, selection.reversed);
-    const ingredient = (item) => itemIcon(item) ?? "textures/ui/jagsby_alchemy/add";
+    const form = new ActionFormData().title(FORM_TITLE).body(status);
+    const ingredient = (item) => itemIcon(item) ?? EMPTY_ICON;
     const upgrade = UPGRADES[selection.upgrade];
     // Fixed indices also drive the custom resource-pack slots and meter.
-    form.button("Water Bottle + Nether Wart", ingredient(WART));
-    form.button(selection.reagent?.name ?? "Select reagent", ingredient(selection.reagent));
+    form.button(selection.base ? WART.name : "Select", ingredient(selection.base ? WART : undefined));
+    form.button(selection.reagent?.name ?? "Select", ingredient(selection.reagent));
     form.button(selection.splash ? "Gunpowder" : "Drinkable", ingredient(selection.splash ? GUNPOWDER : undefined));
     form.button(selection.reversed ? EYE.name : "None", ingredient(selection.reversed ? EYE : undefined));
     form.button(upgrade?.name ?? "None", ingredient(upgrade));
     form.button(plan?.name ?? "Select a reagent", plan?.icon ?? "textures/items/potion_bottle_empty");
     form.button(`${fuel} / ${FUEL_CAPACITY}`, `textures/ui/jagsby_alchemy/fuel_${fuel}`);
     form.button(fuel || !counts.get(BLAZE_POWDER.id) ? "Refuel unavailable" : "Refuel");
-    form.button(plan && fuel && !missing.length ? "Brew" : "Brew unavailable");
+    form.button(selection.base && plan && fuel && !missing.length ? "Brew" : "Brew unavailable");
     form.button("Close");
+    const choices = addIngredientChoices(form, counts, selection);
 
     const response = await form.show(player);
-    if (response.canceled) return;
+    if (response.canceled || response.selection === 9) return;
     notice = "";
-    switch (response.selection) {
-      case 0:
-        notice = "Each brew uses one water bottle and one nether wart.";
-        break;
-      case 1: {
-        const reagent = await pick(player, "Reagents", REAGENTS, counts);
-        if (reagent) selection.reagent = reagent;
-        break;
-      }
-      case 2:
-        selection.splash = !selection.splash;
-        break;
-      case 3:
-        if (getReversal(selection.reagent)) selection.reversed = !selection.reversed;
-        else notice = "This reagent has no reversal.";
-        break;
-      case 4: {
-        if (!upgrades.length) {
-          notice = "Choose a potion that supports an upgrade.";
-          break;
-        }
-        const options = [{ name: "None", type: undefined }, ...upgrades.map(type => ({ ...UPGRADES[type], type }))];
-        const chosenUpgrade = await pick(player, "Upgrade", options, counts);
-        if (chosenUpgrade) selection.upgrade = chosenUpgrade.type;
-        break;
-      }
-      case 5:
-      case 6:
-        break;
-      case 7:
-      case 8:
-        if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) {
-          if (player.isValid) player.sendMessage("Stay near the Alchemy Table to brew.");
-          return;
-        }
-        if (response.selection === 7) notice = refuel(player, key);
-        else notice = plan ? brew(player, plan, key) : "Choose a primary reagent.";
-        break;
-      default:
+    if (response.selection === 7 || response.selection === 8) {
+      if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) {
+        if (player.isValid) player.sendMessage("Stay near the Alchemy Table to brew.");
         return;
+      }
+      if (response.selection === 7) notice = refuel(player, key);
+      else if (!selection.base) notice = "Choose Nether Wart for the base.";
+      else notice = plan ? brew(player, plan, key) : "Choose a primary reagent.";
+    } else {
+      const choice = choices[response.selection - CHOICE_START];
+      if (choice) {
+        if (choice.item) {
+          const current = inventorySnapshot(player);
+          if (!current) return;
+          if (!countIngredients(current.slots).has(choice.item.id)) {
+            notice = `Missing ${choice.item.name}.`;
+            continue;
+          }
+        }
+        selection[choice.key] = choice.value;
+        normalizeSelection(selection);
+      }
     }
-    normalizeSelection(selection);
   }
 }
 
