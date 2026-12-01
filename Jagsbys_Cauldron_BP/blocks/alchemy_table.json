@@ -23,7 +23,7 @@
       },
       "minecraft:collision_box": {
         "origin": [-7.75, 0, -7.75],
-        "size": [15.5, 9.6, 15.5]
+        "size": [15.5, 10, 15.5]
       },
       "minecraft:selection_box": {
         "origin": [-7.75, 0, -7.75],
