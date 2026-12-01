@@ -4,6 +4,9 @@ import { isCauldronModuleActive } from "../module_controller.js";
 import { EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, REAGENTS, UPGRADES, WART, WATER } from "./alchemy/recipes.js";
 
 const TABLE = "jagsby:alchemy_table";
+// Frontier leaves its own list hidden for this prefix. The resource pack
+// routes these three Cauldron forms separately from Frontier's Charter forms.
+const FORM_PREFIX = "JF_CHARTER|CauldronAlchemy/";
 const MAX_DISTANCE = 8;
 const FUEL_CAPACITY = 20;
 const BLAZE_POWDER = { id: "minecraft:blaze_powder", name: "Blaze Powder" };
@@ -118,7 +121,7 @@ function normalizeSelection(selection) {
 }
 
 async function pick(player, title, options, counts) {
-  const form = new ActionFormData().title(title);
+  const form = new ActionFormData().title(FORM_PREFIX + title);
   for (const option of options) {
     let label = option.name;
     if (option.id) label += ` · ${counts.get(option.id) ?? 0} owned`;
@@ -144,7 +147,7 @@ async function showAlchemy(player, dimension, location) {
       .map(item => item.name);
     const status = notice || (missing.length ? `Missing: ${missing.join(", ")}` :
       plan ? (fuel ? "Ready to brew" : "Add blaze powder to brew") : "Choose a primary reagent");
-    const form = new ActionFormData().title("Alchemy Table").body(status);
+    const form = new ActionFormData().title(FORM_PREFIX + "Table").body(status);
     const upgrades = getUpgrades(selection.reagent, selection.reversed);
     const ingredient = (item) => itemIcon(item) ?? "textures/ui/jagsby_alchemy/add";
     const upgrade = UPGRADES[selection.upgrade];
@@ -168,7 +171,7 @@ async function showAlchemy(player, dimension, location) {
         notice = "Each brew uses one water bottle and one nether wart.";
         break;
       case 1: {
-        const reagent = await pick(player, "Alchemy Reagents", REAGENTS, counts);
+        const reagent = await pick(player, "Reagents", REAGENTS, counts);
         if (reagent) selection.reagent = reagent;
         break;
       }
@@ -185,7 +188,7 @@ async function showAlchemy(player, dimension, location) {
           break;
         }
         const options = [{ name: "None", type: undefined }, ...upgrades.map(type => ({ ...UPGRADES[type], type }))];
-        const chosenUpgrade = await pick(player, "Alchemy Upgrade", options, counts);
+        const chosenUpgrade = await pick(player, "Upgrade", options, counts);
         if (chosenUpgrade) selection.upgrade = chosenUpgrade.type;
         break;
       }

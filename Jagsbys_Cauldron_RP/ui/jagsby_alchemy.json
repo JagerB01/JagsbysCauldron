@@ -144,6 +144,10 @@
           "keep_ratio": false,
           "bindings": [
             {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
               "binding_type": "collection",
               "binding_collection_name": "form_buttons",
               "binding_name": "#form_button_texture",
@@ -160,7 +164,8 @@
               "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
               "target_property_name": "#visible"
             }
-          ]
+          ],
+          "collection_index": "$slot_index"
         }
       },
       {
@@ -187,12 +192,17 @@
           "layer": 6,
           "bindings": [
             {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
               "binding_type": "collection",
               "binding_collection_name": "form_buttons",
               "binding_name": "#form_button_text",
               "binding_name_override": "#alchemy_label"
             }
-          ]
+          ],
+          "collection_index": "$slot_index"
         }
       }
     ],
@@ -492,6 +502,10 @@
                 "keep_ratio": false,
                 "bindings": [
                   {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
                     "binding_type": "collection",
                     "binding_collection_name": "form_buttons",
                     "binding_name": "#form_button_texture",
@@ -508,7 +522,8 @@
                     "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
                     "target_property_name": "#visible"
                   }
-                ]
+                ],
+                "collection_index": 0
               }
             },
             {
@@ -708,6 +723,10 @@
                 "keep_ratio": false,
                 "bindings": [
                   {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
                     "binding_type": "collection",
                     "binding_collection_name": "form_buttons",
                     "binding_name": "#form_button_texture",
@@ -724,7 +743,8 @@
                     "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
                     "target_property_name": "#visible"
                   }
-                ]
+                ],
+                "collection_index": 5
               }
             },
             {
@@ -751,12 +771,17 @@
                 "layer": 6,
                 "bindings": [
                   {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
                     "binding_type": "collection",
                     "binding_collection_name": "form_buttons",
                     "binding_name": "#form_button_text",
                     "binding_name_override": "#alchemy_label"
                   }
-                ]
+                ],
+                "collection_index": 5
               }
             }
           ]
@@ -850,12 +875,17 @@
                 "layer": 6,
                 "bindings": [
                   {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
                     "binding_type": "collection",
                     "binding_collection_name": "form_buttons",
                     "binding_name": "#form_button_text",
                     "binding_name_override": "#alchemy_label"
                   }
-                ]
+                ],
+                "collection_index": 6
               }
             },
             {
@@ -876,6 +906,10 @@
                 "keep_ratio": false,
                 "bindings": [
                   {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
                     "binding_type": "collection",
                     "binding_collection_name": "form_buttons",
                     "binding_name": "#form_button_texture",
@@ -892,7 +926,8 @@
                     "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
                     "target_property_name": "#visible"
                   }
-                ]
+                ],
+                "collection_index": 6
               }
             }
           ]
@@ -1067,6 +1102,10 @@
                 "alpha": 0.58,
                 "bindings": [
                   {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
                     "binding_type": "collection",
                     "binding_collection_name": "form_buttons",
                     "binding_name": "#form_button_text",
@@ -1077,7 +1116,8 @@
                     "source_property_name": "(not (#alchemy_action = $action_label))",
                     "target_property_name": "#visible"
                   }
-                ]
+                ],
+                "collection_index": 7
               }
             }
           ]
@@ -1252,6 +1292,10 @@
                 "alpha": 0.58,
                 "bindings": [
                   {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
                     "binding_type": "collection",
                     "binding_collection_name": "form_buttons",
                     "binding_name": "#form_button_text",
@@ -1262,7 +1306,8 @@
                     "source_property_name": "(not (#alchemy_action = $action_label))",
                     "target_property_name": "#visible"
                   }
-                ]
+                ],
+                "collection_index": 8
               }
             }
           ]
@@ -1503,7 +1548,7 @@
             215,
             13
           ],
-          "text": "#title_text",
+          "text": "$picker_title",
           "color": [
             0.93,
             0.88,
@@ -1511,13 +1556,7 @@
           ],
           "font_scale_factor": 0.96,
           "text_alignment": "left",
-          "layer": 6,
-          "bindings": [
-            {
-              "binding_name": "#title_text",
-              "binding_type": "none"
-            }
-          ]
+          "layer": 6
         }
       },
       {
@@ -1537,7 +1576,7 @@
           "factory": {
             "name": "buttons",
             "control_ids": {
-              "button": "jagsby_alchemy.picker_button"
+              "button": "@jagsby_alchemy.picker_button"
             }
           },
           "collection_name": "form_buttons",
@@ -1549,7 +1588,8 @@
           ]
         }
       }
-    ]
+    ],
+    "$picker_title|default": "Alchemy Reagents"
   },
   "router": {
     "type": "panel",
@@ -1558,28 +1598,6 @@
       "100%"
     ],
     "controls": [
-      {
-        "other@$fallback": {
-          "visible": false,
-          "enabled": false,
-          "bindings": [
-            {
-              "binding_name": "#title_text",
-              "binding_type": "none"
-            },
-            {
-              "binding_type": "view",
-              "source_property_name": "(not ((#title_text = 'Alchemy Table') or ((#title_text = 'Alchemy Reagents') or (#title_text = 'Alchemy Upgrade'))))",
-              "target_property_name": "#visible"
-            },
-            {
-              "binding_type": "view",
-              "source_property_name": "(not ((#title_text = 'Alchemy Table') or ((#title_text = 'Alchemy Reagents') or (#title_text = 'Alchemy Upgrade'))))",
-              "target_property_name": "#enabled"
-            }
-          ]
-        }
-      },
       {
         "alchemy@jagsby_alchemy.main": {
           "visible": false,
@@ -1591,21 +1609,22 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(#title_text = 'Alchemy Table')",
+              "source_property_name": "(#title_text = 'JF_CHARTER|CauldronAlchemy/Table')",
               "target_property_name": "#visible"
             },
             {
               "binding_type": "view",
-              "source_property_name": "(#title_text = 'Alchemy Table')",
+              "source_property_name": "(#title_text = 'JF_CHARTER|CauldronAlchemy/Table')",
               "target_property_name": "#enabled"
             }
           ]
         }
       },
       {
-        "selector@jagsby_alchemy.picker_panel": {
+        "reagents@jagsby_alchemy.picker_panel": {
           "visible": false,
           "enabled": false,
+          "$picker_title": "Alchemy Reagents",
           "bindings": [
             {
               "binding_name": "#title_text",
@@ -1613,23 +1632,40 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "((#title_text = 'Alchemy Reagents') or (#title_text = 'Alchemy Upgrade'))",
+              "source_property_name": "(#title_text = 'JF_CHARTER|CauldronAlchemy/Reagents')",
               "target_property_name": "#visible"
             },
             {
               "binding_type": "view",
-              "source_property_name": "((#title_text = 'Alchemy Reagents') or (#title_text = 'Alchemy Upgrade'))",
+              "source_property_name": "(#title_text = 'JF_CHARTER|CauldronAlchemy/Reagents')",
+              "target_property_name": "#enabled"
+            }
+          ]
+        }
+      },
+      {
+        "upgrade@jagsby_alchemy.picker_panel": {
+          "visible": false,
+          "enabled": false,
+          "$picker_title": "Alchemy Upgrade",
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_type": "none"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text = 'JF_CHARTER|CauldronAlchemy/Upgrade')",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text = 'JF_CHARTER|CauldronAlchemy/Upgrade')",
               "target_property_name": "#enabled"
             }
           ]
         }
       }
     ]
-  },
-  "vanilla_router@jagsby_alchemy.router": {
-    "$fallback": "server_form.long_form"
-  },
-  "minescape_router@jagsby_alchemy.router": {
-    "$fallback": "server_form.msfm_shared_router"
   }
 }

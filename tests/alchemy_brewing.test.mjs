@@ -247,5 +247,5 @@ await run("Select reagent", "Sugar", form => {
   return close;
 });
 assert.deepEqual(ids(), original);
-assert.equal(forms[0].heading, "Alchemy Table");
+assert.equal(forms[0].heading, "JF_CHARTER|CauldronAlchemy/Table");
 console.log("PASS: fixed alchemy slots, potion preview, instant brewing, table fuel and inventory rechecks.");
