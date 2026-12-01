@@ -78,7 +78,7 @@ for name, expected in inventory['exact_files'].items():
     assert hashlib.sha256(content).hexdigest() == expected, name
 allowed_extras = {
     'textures/item_texture.json': {'jagsbys_cauldron', 'jagsby_hen_house'},
-    'textures/terrain_texture.json': {'apiary_cap', 'jagsby_medieval_chicken_coop'},
+    'textures/terrain_texture.json': {'apiary_cap', 'jagsby_medieval_chicken_coop', 'jagsby_alchemy_table'},
     'sounds/sound_definitions.json': {'apiary.honey_collect'},
 }
 for name, spec in inventory['shared_json'].items():

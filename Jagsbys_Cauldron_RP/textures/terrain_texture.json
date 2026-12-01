@@ -8,6 +8,9 @@
     "jagsby_medieval_chicken_coop": {
       "textures": "textures/blocks/medieval_chicken_coop"
     },
+    "jagsby_alchemy_table": {
+      "textures": "textures/blocks/alchemy_table"
+    },
     "amethyst_ore": {
       "textures": "textures/blocks/amethyst_ore"
     },

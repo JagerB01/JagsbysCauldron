@@ -1,6 +1,7 @@
 tile.apiary:cap.name=Apiary Cap
 item.jagsby:cauldron.name=Jagsby's Cauldron
 item.jagsby:hen_house.name=Hen House
+tile.jagsby:alchemy_table.name=Alchemy Table
 tile.concom:preserved_barrel.name=Preserved Barrel
 tile.concom:preserved_smithing_table.name=Preserved Smithing Table
 tile.concom:preserved_cartography_table.name=Preserved Cartography Table

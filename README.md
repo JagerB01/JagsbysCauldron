@@ -3,10 +3,17 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, and Conquest & Commerce.
 
-[Download v0.0.26 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.26.mcaddon)
+[Download v0.0.27 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.27.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
+
+## Jagsby's Alchemy preview
+
+The Alchemy Table is available in the Creative Construction tab or with
+`/give @s jagsby:alchemy_table`. This preview contains the placeable table.
+The [Blockbench project](art/alchemy_table.bbmodel) and
+[render](art/alchemy_table_preview.png) are included.
 
 ## Installation and module settings
 
