@@ -1613,8 +1613,8 @@
   "router": {
     "type": "panel",
     "size": [
-      "100%",
-      "100%"
+      380,
+      240
     ],
     "controls": [
       {
@@ -1667,7 +1667,15 @@
     "$default_renderer": "jagsby_alchemy.stock_long_form"
   },
   "minescape_router@jagsby_alchemy.router": {
-    "$default_renderer": "server_form.msfm_shared_router"
+    "$default_renderer|default": "server_form.msfm_standard_long_form",
+    "$msfm_standard_long_form|default": "server_form.msfm_standard_long_form",
+    "$msfm_external_modal_form|default": "",
+    "variables": [
+      {
+        "requires": "($msfm_external_modal_form = 'jagsby_frontier.jf_modal_router')",
+        "$default_renderer": "jagsby_frontier.jf_router"
+      }
+    ]
   },
   "stock_long_form@common_dialogs.main_panel_no_buttons": {
     "$title_panel": "common_dialogs.standard_title_label",

@@ -10,23 +10,5 @@
         "alchemy_route@jagsby_alchemy.vanilla_router": {}
       }
     ]
-  },
-  "msfm_main_screen_content": {
-    "type": "panel",
-    "size": [
-      0,
-      0
-    ],
-    "controls": [
-      {
-        "server_form_factory": {
-          "type": "factory",
-          "control_ids": {
-            "long_form": "@jagsby_alchemy.minescape_router",
-            "custom_form": "@server_form.msfm_optional_modal"
-          }
-        }
-      }
-    ]
   }
 }

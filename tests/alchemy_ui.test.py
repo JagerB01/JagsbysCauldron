@@ -59,24 +59,20 @@ def assert_route(bindings, expression):
     assert {b["target_property_name"] for b in bindings[1:]} == {"#visible", "#enabled"}
     assert all(b["source_property_name"] == expression for b in bindings[1:])
 
-assert set(router) == {
-    "namespace", "long_form@common_dialogs.main_panel_no_buttons", "msfm_main_screen_content",
-}
+assert set(router) == {"namespace", "long_form@common_dialogs.main_panel_no_buttons"}
 vanilla = router["long_form@common_dialogs.main_panel_no_buttons"]
 assert vanilla["controls"] == [{"alchemy_route@jagsby_alchemy.vanilla_router": {}}]
-minescape = router["msfm_main_screen_content"]
-assert minescape["type"] == "panel"
-assert minescape["controls"] == [{
-    "server_form_factory": {
-        "type": "factory",
-        "control_ids": {
-            "long_form": "@jagsby_alchemy.minescape_router",
-            "custom_form": "@server_form.msfm_optional_modal",
-        },
-    },
+globals_ui = json.loads((UI / "_global_variables.json").read_text())
+assert globals_ui == {"$msfm_external_long_form": "jagsby_alchemy.minescape_router"}
+minescape = screen["minescape_router@jagsby_alchemy.router"]
+assert minescape["$default_renderer|default"] == "server_form.msfm_standard_long_form"
+assert minescape["$msfm_standard_long_form|default"] == "server_form.msfm_standard_long_form"
+assert minescape["$msfm_external_modal_form|default"] == ""
+assert minescape["variables"] == [{
+    "requires": "($msfm_external_modal_form = 'jagsby_frontier.jf_modal_router')",
+    "$default_renderer": "jagsby_frontier.jf_router",
 }]
 assert screen["vanilla_router@jagsby_alchemy.router"]["$default_renderer"] == "jagsby_alchemy.stock_long_form"
-assert screen["minescape_router@jagsby_alchemy.router"]["$default_renderer"] == "server_form.msfm_shared_router"
 assert screen["stock_long_form@common_dialogs.main_panel_no_buttons"]["$child_control"] == "server_form.long_form_panel"
 
 custom_routes = {name: control for entry in screen["router"]["controls"] for name, control in entry.items()}
@@ -84,4 +80,4 @@ assert set(custom_routes) == {"stock@$default_renderer", "alchemy@jagsby_alchemy
 is_alchemy = f"(#title_text = '{title}')"
 assert_route(custom_routes["alchemy@jagsby_alchemy.main"]["bindings"], is_alchemy)
 assert_route(custom_routes["stock@$default_renderer"]["bindings"], f"(not {is_alchemy})")
-print("PASS: concrete vanilla and MineScape entry points, alchemy/title isolation, dropdown layout and fuel meter states.")
+print("PASS: MineScape external hook and Frontier delegation, alchemy/title isolation, dropdown layout and fuel meter states.")
