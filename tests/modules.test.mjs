@@ -7,7 +7,7 @@ let stored;
 const world={getDynamicProperty:()=>stored,setDynamicProperty:(_,v)=>{stored=v;}};
 globalThis.__world=world;
 const controller=await load(read('module_controller.js').replace('import { world, system } from "@minecraft/server";','const world=globalThis.__world;'));
-assert.deepEqual(controller.loadModuleSettings(),{croft:true,mfs:true,conquest_commerce:true});
+assert.deepEqual(controller.loadModuleSettings(),{croft:true,mfs:true,conquest_commerce:true,alchemy:true});
 for(const enabled of [false,true]){
  stored=JSON.stringify({diplomacy:true,apiary:enabled,mfs:false});
  assert.equal(controller.loadModuleSettings().croft,enabled);
@@ -51,12 +51,12 @@ console.log('PASS: defaults, legacy migration, persistence, restart gating, disa
 
 // Old saves must retain the remaining modules without reviving Diplomacy.
 stored=JSON.stringify({diplomacy:true,croft:false,mfs:true,conquest_commerce:false});
-assert.deepEqual(controller.loadModuleSettings(),{croft:false,mfs:true,conquest_commerce:false});
+assert.deepEqual(controller.loadModuleSettings(),{croft:false,mfs:true,conquest_commerce:false,alchemy:true});
 controller.saveModuleSettings({...controller.getModuleSettings(),diplomacy:true});
-assert.deepEqual(JSON.parse(stored),{croft:false,mfs:true,conquest_commerce:false});
+assert.deepEqual(JSON.parse(stored),{croft:false,mfs:true,conquest_commerce:false,alchemy:true});
 
 // Exercise the actual menu callback to catch shifted toggle positions.
-let itemUse,formLabels=[],formValues=[true,false,true];
+let itemUse,formLabels=[],formValues=[true,false,true,false];
 world.afterEvents.itemUse={subscribe:cb=>{itemUse=cb;}};
 world.afterEvents.playerInteractWithBlock={subscribe:()=>{}};
 world.afterEvents.playerInteractWithEntity={subscribe:()=>{}};
@@ -77,10 +77,13 @@ await load(menu.replace('import { world, system } from "@minecraft/server";','co
 const player={name:'operator',isOp:()=>true,sendMessage:()=>{}};
 itemUse({source:player,itemStack:{typeId:'jagsby:cauldron'}});
 await new Promise(resolve=>setImmediate(resolve));
-assert.deepEqual(formLabels,['Croft','Mob Far Scaling','Conquest & Commerce (scripted haggling)']);
-assert.deepEqual(JSON.parse(stored),{croft:true,mfs:false,conquest_commerce:true});
-formLabels=[];formValues=[false,true,false];globalThis.__system.currentTick+=5;
+assert.deepEqual(formLabels,['Croft','Mob Far Scaling','Conquest & Commerce (scripted haggling)',"Jagsby's Alchemy"]);
+assert.deepEqual(JSON.parse(stored),{croft:true,mfs:false,conquest_commerce:true,alchemy:false});
+assert.equal(controller.isCauldronModuleActive('alchemy'),true);
+controller.loadModuleSettings();
+assert.equal(controller.isCauldronModuleActive('alchemy'),false);
+formLabels=[];formValues=[false,true,false,true];globalThis.__system.currentTick+=5;
 itemUse({source:player,itemStack:{typeId:'jagsby:cauldron'}});
 await new Promise(resolve=>setImmediate(resolve));
-assert.deepEqual(JSON.parse(stored),{croft:false,mfs:true,conquest_commerce:false});
-console.log('PASS: legacy Diplomacy settings ignored and all three menu toggles save correctly.');
+assert.deepEqual(JSON.parse(stored),{croft:false,mfs:true,conquest_commerce:false,alchemy:true});
+console.log('PASS: legacy Diplomacy settings ignored and all four menu toggles save correctly.');

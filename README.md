@@ -1,9 +1,9 @@
 # Jagsby's Cauldron
 
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
-Mob Far Scaling, and Conquest & Commerce.
+Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.29 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.29.mcaddon)
+[Download v0.0.30 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.30.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -15,9 +15,16 @@ ingot, one brewing stand, and one glass bottle in any order. Its recipe is
 always unlocked, and the table faces you when placed. The table is also
 available in the Creative Construction tab.
 
+Interact with the table to open the native brewing menu. Select a primary
+reagent to choose a potion. Every brew uses one water bottle and one nether
+wart from your inventory. Gunpowder makes the potion splash. The Upgrade
+selector takes glowstone dust for potency or redstone for duration, including
+on splash potions. Fermented spider eye reverses supported effects before
+the upgrade is applied. The menu previews the result and shows any missing
+ingredients before you brew. Sneak to place blocks against the table.
+
 The [Blockbench project](art/alchemy_table.bbmodel) and
-[render](art/alchemy_table_preview.png) are included. This version introduces
-the craftable table for the alchemy module.
+[render](art/alchemy_table_preview.png) are included.
 
 ## Installation and module settings
 

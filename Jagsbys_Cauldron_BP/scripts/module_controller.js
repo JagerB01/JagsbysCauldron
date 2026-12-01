@@ -1,7 +1,7 @@
 import { world, system } from "@minecraft/server";
 
 const KEY = "jagsbys_cauldron:module_settings_v1";
-const DEFAULTS = Object.freeze({ croft: true, mfs: true, conquest_commerce: true });
+const DEFAULTS = Object.freeze({ croft: true, mfs: true, conquest_commerce: true, alchemy: true });
 let active = { ...DEFAULTS };
 let planned = { ...DEFAULTS };
 let ready = false;
@@ -24,7 +24,8 @@ export function loadModuleSettings() {
 export function isCauldronModuleActive(name) { return !ready || active[name] === true; }
 export function getModuleSettings() { return { ...planned }; }
 export function saveModuleSettings(settings) {
-  planned = Object.fromEntries(Object.keys(DEFAULTS).map(k => [k, settings[k] === true]));
+  planned = Object.fromEntries(Object.keys(DEFAULTS)
+    .map(k => [k, typeof settings[k] === "boolean" ? settings[k] : planned[k]]));
   world.setDynamicProperty(KEY, JSON.stringify(planned));
 }
 export function settingsRequireRestart() { return Object.keys(DEFAULTS).some(k => active[k] !== planned[k]); }

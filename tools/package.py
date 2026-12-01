@@ -18,6 +18,7 @@ subprocess.run(['node',str(ROOT/'tests/modules.test.mjs')],check=True)
 subprocess.run(['node',str(ROOT/'tests/mob_far_scaling.test.mjs')],check=True)
 subprocess.run([sys.executable,str(ROOT/'tests/conquest_commerce.test.py')],check=True)
 subprocess.run([sys.executable,str(ROOT/'tests/alchemy_table.test.py')],check=True)
+subprocess.run(['node',str(ROOT/'tests/alchemy_brewing.test.mjs')],check=True)
 version='.'.join(map(str,bp['header']['version']))
 out=ROOT/'downloads'/f'Jagsbys_Cauldron_v{version}.mcaddon'
 out.parent.mkdir(exist_ok=True)

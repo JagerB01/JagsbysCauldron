@@ -1,6 +1,7 @@
 // Jagsby's Cauldron startup coordinator.
 import { world, system } from "@minecraft/server";
 import { loadModuleSettings } from "./module_controller.js";
+import "./modules/alchemy.js";
 import "./modules/croft.js";
 import { initialize as startConquestCommerce } from "./modules/conquest_commerce.js";
 import "./modules/mob_far_scaling.js"; // Commands register at early startup; runtime scaling is gated.

@@ -23,7 +23,7 @@ function tryOpenFromCauldron(player, itemStack) {
 async function showMenu(player) {
   const settings = getModuleSettings();
   const op = player.isOp();
-  const names = { croft: 'Croft', mfs: 'Mob Far Scaling', conquest_commerce: 'Conquest & Commerce (scripts)' };
+  const names = { croft: 'Croft', mfs: 'Mob Far Scaling', conquest_commerce: 'Conquest & Commerce (scripts)', alchemy: "Jagsby's Alchemy" };
   const status = Object.entries(settings)
     .map(([key, value]) => `${value ? '§aEnabled' : '§cDisabled'}§r  §f${names[key] ?? key}§r`)
     .join('\n');
@@ -53,6 +53,7 @@ async function showSettings(player) {
     .toggle('Croft', { defaultValue: s.croft })
     .toggle('Mob Far Scaling', { defaultValue: s.mfs })
     .toggle('Conquest & Commerce (scripted haggling)', { defaultValue: s.conquest_commerce })
+    .toggle("Jagsby's Alchemy", { defaultValue: s.alchemy })
     .submitButton('Save for next world load');
 
   const res = await form.show(player);
@@ -61,7 +62,8 @@ async function showSettings(player) {
   saveModuleSettings({
     croft: res.formValues[0] === true,
     mfs: res.formValues[1] === true,
-    conquest_commerce: res.formValues[2] === true
+    conquest_commerce: res.formValues[2] === true,
+    alchemy: res.formValues[3] === true
   });
 
   player.sendMessage("§a[Jagsby\'s Cauldron] Module settings saved. Restart the world to apply changes.");

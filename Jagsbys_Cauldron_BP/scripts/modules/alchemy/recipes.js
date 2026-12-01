@@ -1,0 +1,69 @@
+export const REAGENTS = [
+  { id: "minecraft:golden_carrot", name: "Golden Carrot", effect: "nightvision" },
+  { id: "minecraft:sugar", name: "Sugar", effect: "swiftness" },
+  { id: "minecraft:blaze_powder", name: "Blaze Powder", effect: "strength" },
+  { id: "minecraft:magma_cream", name: "Magma Cream", effect: "fire_resistance" },
+  { id: "minecraft:glistering_melon_slice", name: "Glistering Melon Slice", effect: "healing" },
+  { id: "minecraft:ghast_tear", name: "Ghast Tear", effect: "regeneration" },
+  { id: "minecraft:spider_eye", name: "Spider Eye", effect: "poison" },
+  { id: "minecraft:rabbit_foot", name: "Rabbit's Foot", effect: "leaping" },
+  { id: "minecraft:pufferfish", name: "Pufferfish", effect: "water_breathing" },
+  { id: "minecraft:phantom_membrane", name: "Phantom Membrane", effect: "slow_falling" },
+  { id: "minecraft:turtle_helmet", name: "Turtle Shell", effect: "turtle_master" },
+];
+
+const EFFECTS = {
+  nightvision: { name: "Night Vision", long: true, reversal: "invisibility" },
+  invisibility: { name: "Invisibility", long: true },
+  swiftness: { name: "Swiftness", long: true, strong: "II", reversal: "slowness" },
+  strength: { name: "Strength", long: true, strong: "II" },
+  fire_resistance: { name: "Fire Resistance", long: true },
+  healing: { name: "Healing", strong: "II", reversal: "harming" },
+  harming: { name: "Harming", strong: "II" },
+  regeneration: { name: "Regeneration", long: true, strong: "II" },
+  poison: { name: "Poison", long: true, strong: "II", reversal: "harming" },
+  leaping: { name: "Leaping", long: true, strong: "II", reversal: "slowness" },
+  slowness: { name: "Slowness", long: true, strong: "IV" },
+  water_breathing: { name: "Water Breathing", long: true },
+  slow_falling: { name: "Slow Falling", long: true },
+  turtle_master: { name: "the Turtle Master", long: true, strong: "II" },
+};
+
+export const WATER = { id: "water_bottle", name: "Water Bottle" };
+export const WART = { id: "minecraft:nether_wart", name: "Nether Wart" };
+export const GUNPOWDER = { id: "minecraft:gunpowder", name: "Gunpowder" };
+export const EYE = { id: "minecraft:fermented_spider_eye", name: "Fermented Spider Eye" };
+export const UPGRADES = {
+  strong: { id: "minecraft:glowstone_dust", name: "Glowstone Dust" },
+  long: { id: "minecraft:redstone", name: "Redstone" },
+};
+
+export function getReversal(reagent) {
+  return EFFECTS[reagent?.effect]?.reversal;
+}
+
+export function getUpgrades(reagent, reversed) {
+  const effect = EFFECTS[reversed ? getReversal(reagent) : reagent?.effect];
+  return Object.keys(UPGRADES).filter(upgrade => effect?.[upgrade]);
+}
+
+export function planBrew({ reagent, splash, upgrade, reversed }) {
+  if (!reagent) return;
+  const effect = reversed ? getReversal(reagent) : reagent.effect;
+  const potion = EFFECTS[effect];
+  if (!potion || (upgrade && !potion[upgrade])) return;
+
+  const requirements = [WATER, WART, reagent];
+  if (splash) requirements.push(GUNPOWDER);
+  if (upgrade) requirements.push(UPGRADES[upgrade]);
+  if (reversed) requirements.push(EYE);
+  const prefix = splash ? "Splash Potion" : "Potion";
+  const extended = upgrade === "long" ? " (Extended)" : "";
+  const tier = upgrade === "strong" ? ` ${potion.strong}` : "";
+  return {
+    name: `${prefix} of ${potion.name}${tier}${extended}`,
+    effectId: `minecraft:${upgrade ? `${upgrade}_` : ""}${effect}`,
+    deliveryId: splash ? "ThrownSplash" : "Consume",
+    requirements,
+  };
+}
