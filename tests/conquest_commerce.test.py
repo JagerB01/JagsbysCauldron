@@ -2,10 +2,23 @@
 from pathlib import Path
 import hashlib
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 inventory = json.loads((ROOT / 'docs/conquest_commerce/upstream_inventory.json').read_text())
+RP = ROOT / 'Jagsbys_Cauldron_RP'
+horse_overrides = {
+    'Jagsbys_Cauldron_RP/entity/horse_v3.entity.json',
+    'Jagsbys_Cauldron_RP/models/entity/horse_v1.geo.json',
+    'Jagsbys_Cauldron_RP/models/entity/horse_v2.geo.json',
+    'Jagsbys_Cauldron_RP/models/entity/horse_v3.geo.json',
+    'Jagsbys_Cauldron_RP/render_controllers/horse_v1_and_v2.render_controllers.json',
+    'Jagsbys_Cauldron_RP/render_controllers/horse_v3.render_controllers.json',
+}
 for name, expected in inventory['exact_files'].items():
+    if name in horse_overrides:
+        assert not (ROOT / name).exists(), name
+        continue
     content = (ROOT / name).read_bytes()
     if name == 'Jagsbys_Cauldron_BP/entities/chicken.json':
         # Croft reroutes the three vanilla egg timers through its laying marker.
@@ -76,6 +89,14 @@ for name, expected in inventory['exact_files'].items():
             assert states[state]['transitions'] == [cancel]
         assert states['requested']['transitions'][5:] == [cancel]
     assert hashlib.sha256(content).hexdigest() == expected, name
+
+for folder, pattern in {
+    'entity': rb'"identifier"\s*:\s*"minecraft:horse"',
+    'models': rb'"(?:identifier"\s*:\s*")?geometry\.horse(?:\.[^"]+)?"',
+    'render_controllers': rb'"controller\.render\.horse(?:\.[^"]+)?"\s*:',
+}.items():
+    for path in (RP / folder).rglob('*.json'):
+        assert not re.search(pattern, path.read_bytes()), path
 allowed_extras = {
     'textures/item_texture.json': {'jagsbys_cauldron', 'jagsby_hen_house'},
     'textures/terrain_texture.json': {'apiary_cap', 'jagsby_medieval_chicken_coop', 'jagsby_alchemy_table'},
@@ -92,4 +113,4 @@ for name, expected in inventory['language'].items():
     assert {key: actual[key] for key in expected} == expected, name
 sound = json.loads((ROOT / 'Jagsbys_Cauldron_RP/sounds/sound_definitions.json').read_text())
 assert sound['format_version'] == '1.20.20'
-print(f"PASS: {len(inventory['exact_files'])} upstream files preserve their content (with the documented chicken egg, villager survey and haggling changes checked separately); merged textures, sounds and translations preserve upstream content.")
+print("PASS: upstream Conquest & Commerce content and documented changes, including vanilla horse render compatibility.")

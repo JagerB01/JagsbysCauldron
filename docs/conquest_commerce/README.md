@@ -7,13 +7,18 @@ upload SHA-256, exact content hashes, and shared registry/translation entries.
 
 Conquest & Commerce gameplay definitions, textures, models, UI, audio assets,
 recipes, loot, trades and world generation match this upload apart from the
-documented villager survey and haggling changes. This includes
+documented integration and compatibility changes. This includes
 animal sound-variant properties and cartographer exploration-map functions.
 The sound fix removes the old bulk vanilla sound overrides: only upstream's
 `sparkler.use` and Croft's `apiary.honey_collect` remain in sound definitions.
 Shared texture and translation registries retain Cauldron/Croft entries alongside
 unchanged Conquest & Commerce entries. Cauldron pack manifests, icons, UUIDs and
 current Script API dependencies remain in use. Spreadsheet lock files are excluded.
+
+Cauldron omits the upstream vanilla horse client definition and the five
+bundled copies of stock horse models and render controllers. Bedrock can use
+the current built-in horse visuals or the active horse resource pack, such as
+Actions & Stuff. Horse armor trades still use the vanilla item identifiers.
 
 `original_scripts` retains the upload's scripts byte-for-byte for comparison.
 Only `mta/haggle.js` is imported by upstream's entry point; `fletch.js` remains
