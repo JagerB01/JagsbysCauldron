@@ -1,0 +1,1635 @@
+{
+  "namespace": "jagsby_alchemy",
+  "ingredient_slot": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      44,
+      51
+    ],
+    "collection_index": "$slot_index",
+    "$tts_label": "$slot_name",
+    "$normal": "textures/ui/jagsby_alchemy/slot",
+    "$focus": "textures/ui/jagsby_alchemy/slot_focus",
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "controls": [
+      {
+        "name": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            44,
+            9
+          ],
+          "text": "$slot_name",
+          "color": [
+            0.93,
+            0.88,
+            0.79
+          ],
+          "font_scale_factor": 0.72,
+          "text_alignment": "center",
+          "layer": 6
+        }
+      },
+      {
+        "selection@common.button": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            10
+          ],
+          "size": [
+            34,
+            34
+          ],
+          "$pressed_button_name": "button.form_button_click",
+          "$button_tts_name": "$tts_label",
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  34,
+                  34
+                ],
+                "texture": "$normal",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  34,
+                  34
+                ],
+                "texture": "$focus",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  34,
+                  34
+                ],
+                "texture": "$focus",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            }
+          ],
+          "collection_index": "$slot_index"
+        }
+      },
+      {
+        "ingredient": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            17
+          ],
+          "size": [
+            20,
+            20
+          ],
+          "layer": 5,
+          "bilinear": false,
+          "keep_ratio": false,
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture"
+            },
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "selected": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            -2,
+            45
+          ],
+          "size": [
+            48,
+            9
+          ],
+          "text": "#alchemy_label",
+          "color": [
+            0.93,
+            0.88,
+            0.79
+          ],
+          "font_scale_factor": 0.6,
+          "text_alignment": "center",
+          "layer": 6,
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#alchemy_label"
+            }
+          ]
+        }
+      }
+    ],
+    "$slot_name|default": "",
+    "$slot_index|default": 1
+  },
+  "main": {
+    "type": "panel",
+    "size": [
+      280,
+      163
+    ],
+    "layer": 3,
+    "controls": [
+      {
+        "frame": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            280,
+            163
+          ],
+          "texture": "textures/ui/jagsby_alchemy/panel",
+          "bilinear": false,
+          "keep_ratio": false,
+          "layer": 1
+        }
+      },
+      {
+        "title": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            9
+          ],
+          "size": [
+            190,
+            12
+          ],
+          "text": "Alchemy Table",
+          "color": [
+            0.93,
+            0.88,
+            0.79
+          ],
+          "font_scale_factor": 1,
+          "text_alignment": "left",
+          "layer": 6
+        }
+      },
+      {
+        "close": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            255,
+            8
+          ],
+          "size": [
+            14,
+            14
+          ],
+          "collection_index": 9,
+          "$slot_index": 9,
+          "$tts_label": "X",
+          "$action_label": "Close",
+          "$normal": "textures/ui/jagsby_alchemy/close",
+          "$focus": "textures/ui/jagsby_alchemy/close_focus",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "click@common.button": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  14,
+                  14
+                ],
+                "$pressed_button_name": "button.form_button_click",
+                "$button_tts_name": "$tts_label",
+                "layer": 2,
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        14,
+                        14
+                      ],
+                      "texture": "$normal",
+                      "bilinear": false,
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "image",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        14,
+                        14
+                      ],
+                      "texture": "$focus",
+                      "bilinear": false,
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        14,
+                        14
+                      ],
+                      "texture": "$focus",
+                      "bilinear": false,
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  }
+                ],
+                "collection_index": "$slot_index"
+              }
+            },
+            {
+              "label": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  4
+                ],
+                "size": [
+                  14,
+                  10
+                ],
+                "text": "X",
+                "color": [
+                  0.93,
+                  0.88,
+                  0.79
+                ],
+                "font_scale_factor": 0.76,
+                "text_alignment": "center",
+                "layer": 6
+              }
+            }
+          ]
+        }
+      },
+      {
+        "separator": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            11,
+            25
+          ],
+          "size": [
+            258,
+            1
+          ],
+          "texture": "textures/ui/jagsby_alchemy/solid",
+          "bilinear": false,
+          "keep_ratio": false,
+          "layer": 1,
+          "color": [
+            0.34,
+            0.29,
+            0.25
+          ]
+        }
+      },
+      {
+        "base": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            10,
+            36
+          ],
+          "size": [
+            44,
+            51
+          ],
+          "collection_index": 0,
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "name": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  44,
+                  9
+                ],
+                "text": "Base",
+                "color": [
+                  0.93,
+                  0.88,
+                  0.79
+                ],
+                "font_scale_factor": 0.72,
+                "text_alignment": "center",
+                "layer": 6
+              }
+            },
+            {
+              "frame": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  5,
+                  10
+                ],
+                "size": [
+                  34,
+                  34
+                ],
+                "texture": "textures/ui/jagsby_alchemy/slot",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "ingredient": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  12,
+                  17
+                ],
+                "size": [
+                  20,
+                  20
+                ],
+                "layer": 5,
+                "bilinear": false,
+                "keep_ratio": false,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "selected": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  45
+                ],
+                "size": [
+                  44,
+                  9
+                ],
+                "text": "Nether Wart",
+                "color": [
+                  0.93,
+                  0.88,
+                  0.79
+                ],
+                "font_scale_factor": 0.59,
+                "text_alignment": "center",
+                "layer": 6
+              }
+            }
+          ]
+        }
+      },
+      {
+        "reagent@jagsby_alchemy.ingredient_slot": {
+          "offset": [
+            55,
+            36
+          ],
+          "$slot_index": 1,
+          "$slot_name": "Reagent"
+        }
+      },
+      {
+        "gunpowder@jagsby_alchemy.ingredient_slot": {
+          "offset": [
+            100,
+            36
+          ],
+          "$slot_index": 2,
+          "$slot_name": "Gunpowder"
+        }
+      },
+      {
+        "reversal@jagsby_alchemy.ingredient_slot": {
+          "offset": [
+            145,
+            36
+          ],
+          "$slot_index": 3,
+          "$slot_name": "Reversal"
+        }
+      },
+      {
+        "upgrade_link": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            121,
+            86
+          ],
+          "size": [
+            1,
+            5
+          ],
+          "texture": "textures/ui/jagsby_alchemy/solid",
+          "bilinear": false,
+          "keep_ratio": false,
+          "layer": 1,
+          "color": [
+            0.43,
+            0.34,
+            0.26
+          ]
+        }
+      },
+      {
+        "upgrade@jagsby_alchemy.ingredient_slot": {
+          "offset": [
+            100,
+            91
+          ],
+          "$slot_index": 4,
+          "$slot_name": "Upgrade"
+        }
+      },
+      {
+        "arrow": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            193,
+            60
+          ],
+          "size": [
+            19,
+            12
+          ],
+          "text": ">",
+          "color": [
+            0.72,
+            0.68,
+            0.61
+          ],
+          "font_scale_factor": 0.9,
+          "text_alignment": "center",
+          "layer": 6
+        }
+      },
+      {
+        "result": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            211,
+            32
+          ],
+          "size": [
+            56,
+            70
+          ],
+          "collection_index": 5,
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "name": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  56,
+                  9
+                ],
+                "text": "Output",
+                "color": [
+                  0.93,
+                  0.88,
+                  0.79
+                ],
+                "font_scale_factor": 0.72,
+                "text_alignment": "center",
+                "layer": 6
+              }
+            },
+            {
+              "frame": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  8,
+                  14
+                ],
+                "size": [
+                  40,
+                  40
+                ],
+                "texture": "textures/ui/jagsby_alchemy/output",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "potion": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  14,
+                  20
+                ],
+                "size": [
+                  28,
+                  28
+                ],
+                "layer": 5,
+                "bilinear": false,
+                "keep_ratio": false,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "result_name": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  -8,
+                  56
+                ],
+                "size": [
+                  72,
+                  22
+                ],
+                "text": "#alchemy_label",
+                "color": [
+                  0.93,
+                  0.88,
+                  0.79
+                ],
+                "font_scale_factor": 0.63,
+                "text_alignment": "center",
+                "layer": 6,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_name_override": "#alchemy_label"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "fuel": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            93
+          ],
+          "size": [
+            83,
+            29
+          ],
+          "collection_index": 6,
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "fuel_icon": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  -1
+                ],
+                "size": [
+                  9,
+                  9
+                ],
+                "texture": "textures/items/blaze_powder",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "label": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  12,
+                  0
+                ],
+                "size": [
+                  68,
+                  9
+                ],
+                "text": "Blaze Powder",
+                "color": [
+                  0.93,
+                  0.88,
+                  0.79
+                ],
+                "font_scale_factor": 0.7,
+                "text_alignment": "left",
+                "layer": 6
+              }
+            },
+            {
+              "value": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  6,
+                  19
+                ],
+                "size": [
+                  58,
+                  8
+                ],
+                "text": "#alchemy_label",
+                "color": [
+                  0.93,
+                  0.88,
+                  0.79
+                ],
+                "font_scale_factor": 0.62,
+                "text_alignment": "center",
+                "layer": 6,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_name_override": "#alchemy_label"
+                  }
+                ]
+              }
+            },
+            {
+              "meter": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  10
+                ],
+                "size": [
+                  63,
+                  8
+                ],
+                "layer": 5,
+                "bilinear": false,
+                "keep_ratio": false,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "refuel": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            15,
+            120
+          ],
+          "size": [
+            58,
+            17
+          ],
+          "collection_index": 7,
+          "$slot_index": 7,
+          "$tts_label": "Refuel",
+          "$action_label": "Refuel",
+          "$normal": "textures/ui/jagsby_alchemy/button",
+          "$focus": "textures/ui/jagsby_alchemy/button_focus",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "click@common.button": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  58,
+                  17
+                ],
+                "$pressed_button_name": "button.form_button_click",
+                "$button_tts_name": "$tts_label",
+                "layer": 2,
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_name_override": "#alchemy_action"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#alchemy_action = $action_label)",
+                    "target_property_name": "#enabled"
+                  }
+                ],
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        58,
+                        17
+                      ],
+                      "texture": "$normal",
+                      "bilinear": false,
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "image",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        58,
+                        17
+                      ],
+                      "texture": "$focus",
+                      "bilinear": false,
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        58,
+                        17
+                      ],
+                      "texture": "$focus",
+                      "bilinear": false,
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  }
+                ],
+                "collection_index": "$slot_index"
+              }
+            },
+            {
+              "label": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  4
+                ],
+                "size": [
+                  58,
+                  13
+                ],
+                "text": "Refuel",
+                "color": [
+                  0.93,
+                  0.88,
+                  0.79
+                ],
+                "font_scale_factor": 0.76,
+                "text_alignment": "center",
+                "layer": 6
+              }
+            },
+            {
+              "disabled_overlay": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  58,
+                  17
+                ],
+                "texture": "textures/ui/jagsby_alchemy/solid",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 9,
+                "color": [
+                  0.12,
+                  0.12,
+                  0.13
+                ],
+                "alpha": 0.58,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_name_override": "#alchemy_action"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#alchemy_action = $action_label))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "brew": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            210,
+            112
+          ],
+          "size": [
+            58,
+            17
+          ],
+          "collection_index": 8,
+          "$slot_index": 8,
+          "$tts_label": "Brew",
+          "$action_label": "Brew",
+          "$normal": "textures/ui/jagsby_alchemy/brew",
+          "$focus": "textures/ui/jagsby_alchemy/brew_focus",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "click@common.button": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  58,
+                  17
+                ],
+                "$pressed_button_name": "button.form_button_click",
+                "$button_tts_name": "$tts_label",
+                "layer": 2,
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_name_override": "#alchemy_action"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#alchemy_action = $action_label)",
+                    "target_property_name": "#enabled"
+                  }
+                ],
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        58,
+                        17
+                      ],
+                      "texture": "$normal",
+                      "bilinear": false,
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "image",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        58,
+                        17
+                      ],
+                      "texture": "$focus",
+                      "bilinear": false,
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        58,
+                        17
+                      ],
+                      "texture": "$focus",
+                      "bilinear": false,
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  }
+                ],
+                "collection_index": "$slot_index"
+              }
+            },
+            {
+              "label": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  4
+                ],
+                "size": [
+                  58,
+                  13
+                ],
+                "text": "Brew",
+                "color": [
+                  0.93,
+                  0.88,
+                  0.79
+                ],
+                "font_scale_factor": 0.76,
+                "text_alignment": "center",
+                "layer": 6
+              }
+            },
+            {
+              "disabled_overlay": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  58,
+                  17
+                ],
+                "texture": "textures/ui/jagsby_alchemy/solid",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 9,
+                "color": [
+                  0.12,
+                  0.12,
+                  0.13
+                ],
+                "alpha": 0.58,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_name_override": "#alchemy_action"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#alchemy_action = $action_label))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "status": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            149
+          ],
+          "size": [
+            258,
+            10
+          ],
+          "text": "#form_text",
+          "color": [
+            0.72,
+            0.68,
+            0.61
+          ],
+          "font_scale_factor": 0.66,
+          "text_alignment": "left",
+          "layer": 6,
+          "bindings": [
+            {
+              "binding_name": "#form_text",
+              "binding_type": "none"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "picker_button": {
+    "type": "panel",
+    "size": [
+      208,
+      12
+    ],
+    "$tts_label": "accessibility.button.tts.title",
+    "$normal": "textures/ui/jagsby_alchemy/picker_row",
+    "$focus": "textures/ui/jagsby_alchemy/picker_focus",
+    "controls": [
+      {
+        "click@common.button": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            208,
+            11
+          ],
+          "$pressed_button_name": "button.form_button_click",
+          "$button_tts_name": "$tts_label",
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  208,
+                  11
+                ],
+                "texture": "$normal",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  208,
+                  11
+                ],
+                "texture": "$focus",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  208,
+                  11
+                ],
+                "texture": "$focus",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "icon": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            1
+          ],
+          "size": [
+            9,
+            9
+          ],
+          "layer": 5,
+          "bilinear": false,
+          "keep_ratio": false,
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture"
+            },
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "text": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            19,
+            2
+          ],
+          "size": [
+            184,
+            8
+          ],
+          "text": "#alchemy_label",
+          "color": [
+            0.93,
+            0.88,
+            0.79
+          ],
+          "font_scale_factor": 0.7,
+          "text_alignment": "left",
+          "layer": 6,
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#alchemy_label"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "picker_panel": {
+    "type": "panel",
+    "size": [
+      240,
+      177
+    ],
+    "layer": 3,
+    "controls": [
+      {
+        "frame": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            240,
+            177
+          ],
+          "texture": "textures/ui/jagsby_alchemy/picker",
+          "bilinear": false,
+          "keep_ratio": false,
+          "layer": 1
+        }
+      },
+      {
+        "title": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            9
+          ],
+          "size": [
+            215,
+            13
+          ],
+          "text": "#title_text",
+          "color": [
+            0.93,
+            0.88,
+            0.79
+          ],
+          "font_scale_factor": 0.96,
+          "text_alignment": "left",
+          "layer": 6,
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_type": "none"
+            }
+          ]
+        }
+      },
+      {
+        "choices": {
+          "type": "stack_panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            16,
+            28
+          ],
+          "size": [
+            208,
+            "100%c"
+          ],
+          "orientation": "vertical",
+          "factory": {
+            "name": "buttons",
+            "control_ids": {
+              "button": "jagsby_alchemy.picker_button"
+            }
+          },
+          "collection_name": "form_buttons",
+          "bindings": [
+            {
+              "binding_name": "#form_button_contents",
+              "binding_name_override": "#collection_length"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "router": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "other@$fallback": {
+          "visible": false,
+          "enabled": false,
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_type": "none"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text = 'Alchemy Table') or ((#title_text = 'Alchemy Reagents') or (#title_text = 'Alchemy Upgrade'))))",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text = 'Alchemy Table') or ((#title_text = 'Alchemy Reagents') or (#title_text = 'Alchemy Upgrade'))))",
+              "target_property_name": "#enabled"
+            }
+          ]
+        }
+      },
+      {
+        "alchemy@jagsby_alchemy.main": {
+          "visible": false,
+          "enabled": false,
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_type": "none"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text = 'Alchemy Table')",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text = 'Alchemy Table')",
+              "target_property_name": "#enabled"
+            }
+          ]
+        }
+      },
+      {
+        "selector@jagsby_alchemy.picker_panel": {
+          "visible": false,
+          "enabled": false,
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_type": "none"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text = 'Alchemy Reagents') or (#title_text = 'Alchemy Upgrade'))",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text = 'Alchemy Reagents') or (#title_text = 'Alchemy Upgrade'))",
+              "target_property_name": "#enabled"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "vanilla_router@jagsby_alchemy.router": {
+    "$fallback": "server_form.long_form"
+  },
+  "minescape_router@jagsby_alchemy.router": {
+    "$fallback": "server_form.msfm_shared_router"
+  }
+}

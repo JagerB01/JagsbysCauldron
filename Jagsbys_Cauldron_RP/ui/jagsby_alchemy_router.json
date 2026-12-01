@@ -1,0 +1,65 @@
+{
+  "namespace": "server_form",
+  "main_screen_content": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "where": {
+          "control_name": "server_form_factory"
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "server_form_factory": {
+              "type": "factory",
+              "control_ids": {
+                "long_form": "@jagsby_alchemy.vanilla_router",
+                "custom_form": "@server_form.custom_form"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "msfm_main_screen_content": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "where": {
+          "control_name": "server_form_factory"
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "server_form_factory": {
+              "type": "factory",
+              "control_ids": {
+                "long_form": "@jagsby_alchemy.minescape_router",
+                "custom_form": "@server_form.msfm_optional_modal"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

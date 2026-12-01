@@ -18,9 +18,13 @@ let interact;
 let enabled = true;
 const pending = [];
 const responses = [];
+const close = { canceled: true };
 const messages = [];
 const forms = [];
 const resolved = [];
+const tableFuel = new Map();
+const blockChanged = {};
+const storageKey = "jagsby:alchemy_fuel:minecraft:overworld:0,64,0";
 const dimension = {
   id: "minecraft:overworld",
   getBlock: () => table,
@@ -65,9 +69,10 @@ function ids() {
 }
 class ActionFormData {
   buttons = [];
+  icons = [];
   title(text) { this.heading = text; return this; }
   body(text) { this.message = text; return this; }
-  button(text) { this.buttons.push(text); return this; }
+  button(text, icon) { this.buttons.push(text); this.icons.push(icon); return this; }
   async show() {
     forms.push(this);
     const response = responses.shift();
@@ -80,7 +85,17 @@ class ActionFormData {
   }
 }
 globalThis.alchemyMocks = {
-  world: { beforeEvents: { playerInteractWithBlock: { subscribe(callback) { interact = callback; } } } },
+  world: {
+    beforeEvents: { playerInteractWithBlock: { subscribe(callback) { interact = callback; } } },
+    afterEvents: Object.fromEntries(["playerPlaceBlock", "playerBreakBlock"].map(name => [
+      name, { subscribe(callback) { blockChanged[name] = callback; } },
+    ])),
+    getDynamicProperty(key) { return tableFuel.get(key); },
+    setDynamicProperty(key, value) {
+      if (value === undefined) tableFuel.delete(key);
+      else tableFuel.set(key, value);
+    },
+  },
   system: { run(callback) { pending.push(callback); } },
   Potions: {
     resolve(effectId, deliveryId) {
@@ -121,20 +136,38 @@ assert.equal(click(), false);
 player.isSneaking = false;
 assert.equal(pending.length, 0);
 
-// A full inventory can reuse the consumed water bottle's slot.
+// Refueling consumes one powder, and a full inventory can reuse the bottle slot.
 slots = [
   item("minecraft:potion", 1, "minecraft:water"),
   item("minecraft:nether_wart", 2),
-  item("minecraft:blaze_powder", 2),
+  item("minecraft:blaze_powder", 3),
   item("minecraft:gunpowder", 2),
   item("minecraft:glowstone_dust", 2),
   item("minecraft:stone", 64),
 ];
-await run("Primary Reagent", "Blaze Powder", "Delivery", "Upgrade", "Glowstone Dust", "Brew", form => {
+await run(form => {
+  assert.deepEqual(form.buttons, [
+    "Water Bottle + Nether Wart", "Select reagent", "Drinkable", "None", "None",
+    "Select a reagent", "0 / 20", "Refuel", "Brew unavailable", "Close",
+  ]);
+  assert.equal(form.icons[6], "textures/ui/jagsby_alchemy/fuel_0");
+  return { selection: 7 };
+}, form => {
+  assert.equal(form.buttons[6], "20 / 20");
+  assert.equal(form.buttons[7], "Refuel unavailable");
+  return { selection: 1 };
+}, "Blaze Powder", "Drinkable", () => ({ selection: 4 }), "Glowstone Dust", form => {
+  assert.equal(form.buttons[5], "Splash Potion of Strength II");
+  assert.equal(form.icons[5], "textures/items/potion_bottle_splash_damageBoost");
+  assert.equal(form.buttons[8], "Brew");
+  return { selection: 8 };
+}, form => {
   assert.match(form.message, /Brewed Splash Potion of Strength II/);
-  assert.ok(!form.buttons.includes("Brew"));
-  return { canceled: true };
+  assert.equal(form.buttons[6], "19 / 20");
+  assert.equal(form.buttons[8], "Brew unavailable");
+  return close;
 });
+assert.equal(tableFuel.get(storageKey), 19);
 assert.deepEqual(resolved.at(-1), { effectId: "minecraft:strong_strength", deliveryId: "ThrownSplash" });
 assert.deepEqual(ids(), [
   ["minecraft:splash_potion", 1, "minecraft:strong_strength"],
@@ -152,12 +185,13 @@ slots = [
   item("minecraft:fermented_spider_eye"),
   item("minecraft:redstone"),
 ];
-await run("Primary Reagent", "Golden Carrot", "Reversal", "Upgrade", form => {
+await run("Select reagent", "Golden Carrot", () => ({ selection: 3 }), () => ({ selection: 4 }), form => {
   assert.deepEqual(form.buttons, ["None", "Redstone · 1 owned", "Back"]);
   return { selection: 1 };
 }, "Brew", null);
 assert.deepEqual(resolved.at(-1), { effectId: "minecraft:long_invisibility", deliveryId: "Consume" });
 assert.equal(slots.filter(Boolean).length, 1);
+assert.equal(tableFuel.get(storageKey), 18);
 
 slots = [
   item("minecraft:potion", 1, "minecraft:water"),
@@ -166,18 +200,19 @@ slots = [
 ];
 const original = ids();
 const brewed = resolved.length;
-await run("Primary Reagent", "Sugar", form => {
+await run("Select reagent", "Sugar", form => {
   slots[1] = undefined; // Inventory changed while the preview was open.
   return { selection: form.buttons.indexOf("Brew") };
 }, form => {
   assert.match(form.message, /Missing Nether Wart/);
-  return { canceled: true };
+  return close;
 });
 assert.equal(resolved.length, brewed);
+assert.equal(tableFuel.get(storageKey), 18);
 slots[1] = item("minecraft:nether_wart");
 assert.deepEqual(ids(), original);
 
-await run("Primary Reagent", "Sugar", form => {
+await run("Select reagent", "Sugar", form => {
   player.location = { x: 100, y: 64, z: 100 };
   return { selection: form.buttons.indexOf("Brew") };
 });
@@ -188,7 +223,7 @@ player.location = { x: 1, y: 64, z: 1 };
 const warn = console.warn;
 console.warn = () => {};
 try {
-  await run("Primary Reagent", "Sugar", form => {
+  await run("Select reagent", "Sugar", form => {
     rejectSlot = 2;
     return { selection: form.buttons.indexOf("Brew") };
   });
@@ -196,6 +231,21 @@ try {
   console.warn = warn;
 }
 assert.deepEqual(ids(), original);
+assert.equal(tableFuel.get(storageKey), 18);
 assert.match(messages.at(-1), /ran into a problem/);
+
+blockChanged.playerBreakBlock({ block: table, brokenBlockPermutation: { type: { id: table.typeId } } });
+assert.equal(tableFuel.has(storageKey), false);
+tableFuel.set(storageKey, 8);
+blockChanged.playerPlaceBlock({ block: table });
+assert.equal(tableFuel.has(storageKey), false);
+await run("Select reagent", "Sugar", form => {
+  assert.equal(form.buttons[8], "Brew unavailable");
+  return { selection: 8 };
+}, form => {
+  assert.match(form.message, /Add blaze powder/);
+  return close;
+});
+assert.deepEqual(ids(), original);
 assert.equal(forms[0].heading, "Alchemy Table");
-console.log("PASS: Alchemy interaction, splash + glowstone, reversal + redstone, reach, ingredient recheck and inventory rollback.");
+console.log("PASS: fixed alchemy slots, potion preview, instant brewing, table fuel and inventory rechecks.");

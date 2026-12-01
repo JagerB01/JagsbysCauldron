@@ -29,6 +29,14 @@ const EFFECTS = {
   turtle_master: { name: "the Turtle Master", long: true, strong: "II" },
 };
 
+const POTION_TEXTURES = {
+  nightvision: "nightVision", invisibility: "invisibility", swiftness: "moveSpeed",
+  strength: "damageBoost", fire_resistance: "fireResistance", healing: "heal",
+  harming: "harm", regeneration: "regeneration", poison: "poison", leaping: "jump",
+  slowness: "moveSlowdown", water_breathing: "waterBreathing", slow_falling: "slowFall",
+  turtle_master: "turtleMaster",
+};
+
 export const WATER = { id: "water_bottle", name: "Water Bottle" };
 export const WART = { id: "minecraft:nether_wart", name: "Nether Wart" };
 export const GUNPOWDER = { id: "minecraft:gunpowder", name: "Gunpowder" };
@@ -64,6 +72,7 @@ export function planBrew({ reagent, splash, upgrade, reversed }) {
     name: `${prefix} of ${potion.name}${tier}${extended}`,
     effectId: `minecraft:${upgrade ? `${upgrade}_` : ""}${effect}`,
     deliveryId: splash ? "ThrownSplash" : "Consume",
+    icon: `textures/items/potion_bottle_${splash ? "splash_" : ""}${POTION_TEXTURES[effect]}`,
     requirements,
   };
 }

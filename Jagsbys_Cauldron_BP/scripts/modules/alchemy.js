@@ -5,7 +5,29 @@ import { EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, REAGENTS, UPGRADES,
 
 const TABLE = "jagsby:alchemy_table";
 const MAX_DISTANCE = 8;
+const FUEL_CAPACITY = 20;
+const BLAZE_POWDER = { id: "minecraft:blaze_powder", name: "Blaze Powder" };
+const ITEM_ICONS = {
+  "minecraft:golden_carrot": "carrot_golden",
+  "minecraft:glistering_melon_slice": "melon_speckled",
+  "minecraft:pufferfish": "fish_pufferfish_raw",
+  "minecraft:fermented_spider_eye": "spider_eye_fermented",
+  "minecraft:redstone": "redstone_dust",
+};
 const openMenus = new Set();
+
+function itemIcon(ingredient) {
+  return ingredient ? `textures/items/${ITEM_ICONS[ingredient.id] ?? ingredient.id.split(":")[1]}` : undefined;
+}
+
+function fuelKey(dimension, { x, y, z }) {
+  return `jagsby:alchemy_fuel:${dimension.id}:${x},${y},${z}`;
+}
+
+function fuelLevel(key) {
+  const value = world.getDynamicProperty(key);
+  return Number.isInteger(value) && value > 0 && value <= FUEL_CAPACITY ? value : 0;
+}
 
 function ingredientId(item) {
   if (item?.typeId !== "minecraft:potion") return item?.typeId;
@@ -37,35 +59,55 @@ function tableInReach(player, dimension, location) {
   return distance <= MAX_DISTANCE && dimension.getBlock(location)?.typeId === TABLE;
 }
 
-function brew(player, plan) {
-  const snapshot = inventorySnapshot(player);
-  if (!snapshot) return "Your inventory is unavailable.";
-  const { inventory, slots } = snapshot;
+function takeIngredients(slots, requirements) {
   const changes = new Map();
-  for (const ingredient of plan.requirements) {
-    const slot = slots.findIndex((item, index) => !changes.has(index) && ingredientId(item) === ingredient.id);
-    if (slot === -1) return `Missing ${ingredient.name}.`;
-    const item = slots[slot];
+  for (const ingredient of requirements) {
+    const slot = slots.findIndex((item, index) => ingredientId(changes.has(index) ? changes.get(index) : item) === ingredient.id);
+    if (slot === -1) return { missing: ingredient.name };
+    const item = changes.has(slot) ? changes.get(slot) : slots[slot];
     const remaining = item.amount > 1 ? item.clone() : undefined;
     if (remaining) remaining.amount--;
     changes.set(slot, remaining);
   }
+  return { changes };
+}
 
-  const outputSlot = slots.findIndex((item, index) => changes.has(index) ? !changes.get(index) : !item);
-  if (outputSlot === -1) return "Make room in your inventory for the potion.";
-  changes.set(outputSlot, Potions.resolve(plan.effectId, plan.deliveryId));
-
+function commitBrew({ inventory, slots }, changes, key, fuel) {
   const written = [];
   try {
     for (const [slot, item] of changes) {
       written.push(slot);
       inventory.setItem(slot, item);
     }
+    world.setDynamicProperty(key, fuel || undefined);
   } catch (error) {
     for (const slot of written.reverse()) inventory.setItem(slot, slots[slot]);
     throw error;
   }
+}
+
+function brew(player, plan, key) {
+  const fuel = fuelLevel(key);
+  if (!fuel) return "Add blaze powder to brew.";
+  const snapshot = inventorySnapshot(player);
+  if (!snapshot) return "Your inventory is unavailable.";
+  const { changes, missing } = takeIngredients(snapshot.slots, plan.requirements);
+  if (missing) return `Missing ${missing}.`;
+  const outputSlot = snapshot.slots.findIndex((item, index) => changes.has(index) ? !changes.get(index) : !item);
+  if (outputSlot === -1) return "Make room in your inventory for the potion.";
+  changes.set(outputSlot, Potions.resolve(plan.effectId, plan.deliveryId));
+  commitBrew(snapshot, changes, key, fuel - 1);
   return `Brewed ${plan.name}.`;
+}
+
+function refuel(player, key) {
+  if (fuelLevel(key)) return "The table still has fuel.";
+  const snapshot = inventorySnapshot(player);
+  if (!snapshot) return "Your inventory is unavailable.";
+  const { changes, missing } = takeIngredients(snapshot.slots, [BLAZE_POWDER]);
+  if (missing) return `Missing ${missing}.`;
+  commitBrew(snapshot, changes, key, FUEL_CAPACITY);
+  return "Added 20 brews of fuel.";
 }
 
 function normalizeSelection(selection) {
@@ -80,7 +122,7 @@ async function pick(player, title, options, counts) {
   for (const option of options) {
     let label = option.name;
     if (option.id) label += ` · ${counts.get(option.id) ?? 0} owned`;
-    form.button(label);
+    form.button(label, itemIcon(option.id ? option : undefined));
   }
   form.button("Back");
   const response = await form.show(player);
@@ -89,63 +131,75 @@ async function pick(player, title, options, counts) {
 
 async function showAlchemy(player, dimension, location) {
   const selection = { reagent: undefined, splash: false, upgrade: undefined, reversed: false };
+  const key = fuelKey(dimension, location);
   let notice = "";
   while (isCauldronModuleActive("alchemy") && tableInReach(player, dimension, location)) {
     const snapshot = inventorySnapshot(player);
     if (!snapshot) return;
     const counts = countIngredients(snapshot.slots);
     const plan = planBrew(selection);
+    const fuel = fuelLevel(key);
     const missing = (plan?.requirements ?? [WATER, WART])
       .filter(item => !counts.get(item.id))
       .map(item => item.name);
-    const body = [
-      "Base · 1 Water Bottle + 1 Nether Wart",
-      plan ? `Result · ${plan.name}` : "Choose a primary reagent to preview a potion.",
-    ];
-    if (missing.length) body.push(`Missing · ${missing.join(", ")}`);
-    if (notice) body.push(notice);
-
-    const form = new ActionFormData().title("Alchemy Table").body(body.join("\n\n"));
-    const actions = [];
-    const button = (label, action) => {
-      form.button(label);
-      actions.push(action);
-    };
-
-    button(`Primary Reagent · ${selection.reagent?.name ?? "Choose"}`, "reagent");
-    button(`Delivery · ${selection.splash ? GUNPOWDER.name : "Drinkable"}`, "splash");
+    const status = notice || (missing.length ? `Missing: ${missing.join(", ")}` :
+      plan ? (fuel ? "Ready to brew" : "Add blaze powder to brew") : "Choose a primary reagent");
+    const form = new ActionFormData().title("Alchemy Table").body(status);
     const upgrades = getUpgrades(selection.reagent, selection.reversed);
-    if (upgrades.length) button(`Upgrade · ${UPGRADES[selection.upgrade]?.name ?? "None"}`, "upgrade");
-    if (getReversal(selection.reagent)) button(`Reversal · ${selection.reversed ? EYE.name : "None"}`, "reversal");
-    if (plan && !missing.length) button("Brew", "brew");
+    const ingredient = (item) => itemIcon(item) ?? "textures/ui/jagsby_alchemy/add";
+    const upgrade = UPGRADES[selection.upgrade];
+    // Fixed indices also drive the custom resource-pack slots and meter.
+    form.button("Water Bottle + Nether Wart", ingredient(WART));
+    form.button(selection.reagent?.name ?? "Select reagent", ingredient(selection.reagent));
+    form.button(selection.splash ? "Gunpowder" : "Drinkable", ingredient(selection.splash ? GUNPOWDER : undefined));
+    form.button(selection.reversed ? EYE.name : "None", ingredient(selection.reversed ? EYE : undefined));
+    form.button(upgrade?.name ?? "None", ingredient(upgrade));
+    form.button(plan?.name ?? "Select a reagent", plan?.icon ?? "textures/items/potion_bottle_empty");
+    form.button(`${fuel} / ${FUEL_CAPACITY}`, `textures/ui/jagsby_alchemy/fuel_${fuel}`);
+    form.button(fuel || !counts.get(BLAZE_POWDER.id) ? "Refuel unavailable" : "Refuel");
+    form.button(plan && fuel && !missing.length ? "Brew" : "Brew unavailable");
+    form.button("Close");
 
     const response = await form.show(player);
     if (response.canceled) return;
     notice = "";
-    switch (actions[response.selection]) {
-      case "reagent": {
-        const reagent = await pick(player, "Primary Reagent", REAGENTS, counts);
+    switch (response.selection) {
+      case 0:
+        notice = "Each brew uses one water bottle and one nether wart.";
+        break;
+      case 1: {
+        const reagent = await pick(player, "Alchemy Reagents", REAGENTS, counts);
         if (reagent) selection.reagent = reagent;
         break;
       }
-      case "splash":
+      case 2:
         selection.splash = !selection.splash;
         break;
-      case "upgrade": {
+      case 3:
+        if (getReversal(selection.reagent)) selection.reversed = !selection.reversed;
+        else notice = "This reagent has no reversal.";
+        break;
+      case 4: {
+        if (!upgrades.length) {
+          notice = "Choose a potion that supports an upgrade.";
+          break;
+        }
         const options = [{ name: "None", type: undefined }, ...upgrades.map(type => ({ ...UPGRADES[type], type }))];
-        const upgrade = await pick(player, "Upgrade", options, counts);
-        if (upgrade) selection.upgrade = upgrade.type;
+        const chosenUpgrade = await pick(player, "Alchemy Upgrade", options, counts);
+        if (chosenUpgrade) selection.upgrade = chosenUpgrade.type;
         break;
       }
-      case "reversal":
-        selection.reversed = !selection.reversed;
+      case 5:
+      case 6:
         break;
-      case "brew":
+      case 7:
+      case 8:
         if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) {
           if (player.isValid) player.sendMessage("Stay near the Alchemy Table to brew.");
           return;
         }
-        notice = brew(player, plan);
+        if (response.selection === 7) notice = refuel(player, key);
+        else notice = plan ? brew(player, plan, key) : "Choose a primary reagent.";
         break;
       default:
         return;
@@ -153,6 +207,19 @@ async function showAlchemy(player, dimension, location) {
     normalizeSelection(selection);
   }
 }
+
+function clearFuel(block) {
+  const key = fuelKey(block.dimension, block.location);
+  if (fuelLevel(key)) world.setDynamicProperty(key, undefined);
+}
+
+world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
+  if (block.typeId === TABLE) clearFuel(block);
+});
+
+world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation }) => {
+  if (brokenBlockPermutation.type.id === TABLE) clearFuel(block);
+});
 
 world.beforeEvents.playerInteractWithBlock.subscribe(event => {
   const { player, block, isFirstEvent } = event;
