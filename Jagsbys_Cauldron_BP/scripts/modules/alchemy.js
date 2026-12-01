@@ -4,8 +4,7 @@ import { isCauldronModuleActive } from "../module_controller.js";
 import { EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, REAGENTS, UPGRADES, WART, WATER } from "./alchemy/recipes.js";
 
 const TABLE = "jagsby:alchemy_table";
-// The prefix lets Frontier keep its standard-form renderer hidden for this form.
-const FORM_TITLE = "JF_CHARTER|CauldronAlchemy/Table";
+const FORM_TITLE = "JC_ALCHEMY|Table";
 const CHOICE_START = 10;
 const EMPTY_ICON = "textures/ui/jagsby_alchemy/add";
 const CLEAR_ICON = "textures/ui/jagsby_alchemy/close";

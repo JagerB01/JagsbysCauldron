@@ -25,8 +25,7 @@ router = json.loads((UI / "server_form.json").read_text())
 assert router["namespace"] == "server_form"
 script = (ROOT / "Jagsbys_Cauldron_BP/scripts/modules/alchemy.js").read_text()
 title = re.search(r'const FORM_TITLE = "([^"]+)";', script)[1]
-prefix = title.rsplit("/", 1)[0] + "/"
-assert prefix.startswith("JF_CHARTER|")
+assert title == "JC_ALCHEMY|Table"
 assert script.count("new ActionFormData()") == 1
 assert 'title(FORM_TITLE)' in script
 
@@ -60,26 +59,29 @@ def assert_route(bindings, expression):
     assert {b["target_property_name"] for b in bindings[1:]} == {"#visible", "#enabled"}
     assert all(b["source_property_name"] == expression for b in bindings[1:])
 
-for root, stock_renderer in (
-    ("main_screen_content", "long_form"),
-    ("msfm_main_screen_content", "msfm_shared_router"),
-):
-    (insert,) = router[root]["modifications"]
-    assert insert["array_name"] == "controls" and insert["operation"] == "insert_back"
-    assert insert["value"] == [{
-        "jagsby_alchemy_factory": {
-            "type": "panel",
-            "factory": {
-                "name": "server_form_factory",
-                "control_ids": {"long_form": "@jagsby_alchemy.router"},
-            },
-        }
-    }]
-    (gate,) = router[stock_renderer]["modifications"]
-    assert gate["array_name"] == "bindings" and gate["operation"] == "insert_back"
-    assert_route(gate["value"], f"((#title_text - '{prefix}') = #title_text)")
+assert set(router) == {
+    "namespace", "long_form@common_dialogs.main_panel_no_buttons", "msfm_main_screen_content",
+}
+vanilla = router["long_form@common_dialogs.main_panel_no_buttons"]
+assert vanilla["controls"] == [{"alchemy_route@jagsby_alchemy.vanilla_router": {}}]
+minescape = router["msfm_main_screen_content"]
+assert minescape["type"] == "panel"
+assert minescape["controls"] == [{
+    "server_form_factory": {
+        "type": "factory",
+        "control_ids": {
+            "long_form": "@jagsby_alchemy.minescape_router",
+            "custom_form": "@server_form.msfm_optional_modal",
+        },
+    },
+}]
+assert screen["vanilla_router@jagsby_alchemy.router"]["$default_renderer"] == "jagsby_alchemy.stock_long_form"
+assert screen["minescape_router@jagsby_alchemy.router"]["$default_renderer"] == "server_form.msfm_shared_router"
+assert screen["stock_long_form@common_dialogs.main_panel_no_buttons"]["$child_control"] == "server_form.long_form_panel"
 
 custom_routes = {name: control for entry in screen["router"]["controls"] for name, control in entry.items()}
-assert set(custom_routes) == {"alchemy@jagsby_alchemy.main"}
-assert_route(custom_routes["alchemy@jagsby_alchemy.main"]["bindings"], f"(#title_text = '{title}')")
-print("PASS: workbench dropdown controls and indices, form routing, layout and fuel meter states.")
+assert set(custom_routes) == {"stock@$default_renderer", "alchemy@jagsby_alchemy.main"}
+is_alchemy = f"(#title_text = '{title}')"
+assert_route(custom_routes["alchemy@jagsby_alchemy.main"]["bindings"], is_alchemy)
+assert_route(custom_routes["stock@$default_renderer"]["bindings"], f"(not {is_alchemy})")
+print("PASS: concrete vanilla and MineScape entry points, alchemy/title isolation, dropdown layout and fuel meter states.")

@@ -11,9 +11,7 @@
       { "item": "minecraft:brewing_stand" },
       { "item": "minecraft:glass_bottle" }
     ],
-    "unlock": [
-      { "context": "AlwaysUnlocked" }
-    ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "jagsby:alchemy_table",
       "count": 1

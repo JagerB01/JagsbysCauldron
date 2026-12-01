@@ -16,7 +16,7 @@ assert description["menu_category"]["category"] == "construction"
 
 recipe = json.loads((BP / "recipes/alchemy_table.json").read_text())["minecraft:recipe_shapeless"]
 assert recipe["tags"] == ["crafting_table"]
-assert recipe["unlock"] == [{"context": "AlwaysUnlocked"}]
+assert recipe["unlock"] == {"context": "AlwaysUnlocked"}
 assert recipe["result"] == {"item": block_id, "count": 1}
 ingredients = Counter()
 for ingredient in recipe["ingredients"]:

@@ -268,5 +268,5 @@ await run(form => {
   assert.equal(form.buttons[5], "Select a reagent");
   return close;
 });
-assert.ok(forms.every(form => form.heading === "JF_CHARTER|CauldronAlchemy/Table"));
+assert.ok(forms.every(form => form.heading === "JC_ALCHEMY|Table"));
 console.log("PASS: inventory-only choices on one workbench, potion preview, instant brewing, fuel and inventory rechecks.");
