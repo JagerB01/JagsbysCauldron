@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.36 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.36.mcaddon)
+[Download v0.0.37 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.37.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -17,19 +17,20 @@ available in the Creative Construction tab.
 
 Interact with the table to open its brewing screen. The top row has Base,
 Reagent, Gunpowder and Reversal. Upgrade sits beneath Gunpowder. Click any slot
-to open its dropdown on the workbench and choose an ingredient you own. Open
-the slot again to clear it. Choose Nether Wart for the base. Each brew also
+to open its dropdown on the workbench and choose an ingredient you own. Your
+choices stay on the workbench until you brew or close it. Select the first
+dropdown entry to clear a slot. Choose Nether Wart for the base. Each brew also
 uses one water bottle. Gunpowder makes the potion splash. Choose glowstone
 dust for potency or redstone for duration. Fermented spider eye reverses
 supported effects before the upgrade is applied.
 
-Refuel an empty table with one blaze powder for 20 brews. The output slot
-previews the potion and the fuel meter shows the remaining charges. Brew
-delivers the potion instantly. Sneak to place blocks against the table.
+The output slot previews the potion and the fuel meter shows the remaining
+charges. Brew delivers the potion instantly and uses one blaze powder to
+charge an empty table for 20 brews. Sneak to place blocks against the table.
 
 With MineScape and Frontier active, put Cauldron above Frontier in the
 **Resource Packs** stack. This lets Cauldron route the Alchemy Table through
-MineScape and forward other external forms to Frontier's renderer.
+MineScape and forward Frontier's dialog forms to Frontier's renderer.
 
 The [Blockbench project](art/alchemy_table.bbmodel) and
 [render](art/alchemy_table_preview.png) are included.

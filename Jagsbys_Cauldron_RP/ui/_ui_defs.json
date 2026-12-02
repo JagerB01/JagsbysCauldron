@@ -1,5 +1,6 @@
 {
   "ui_defs": [
-    "ui/jagsby_alchemy.json"
+    "ui/jagsby_alchemy.json",
+    "ui/jagsby_alchemy_preview.json"
   ]
 }
