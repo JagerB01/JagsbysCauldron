@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const recipeSource = new URL("../Jagsbys_Cauldron_BP/scripts/modules/alchemy/recipes.js", import.meta.url);
 const output = new URL("../Jagsbys_Cauldron_RP/ui/jagsby_alchemy_preview.json", import.meta.url);
 const source = Buffer.from(readFileSync(recipeSource)).toString("base64");
-const { brewVariants, EMPTY_INGREDIENTS, EYE, GUNPOWDER, POTIONS_PER_BREW, REAGENTS, UPGRADES, WART } = await import(`data:text/javascript;base64,${source}`);
+const { BREWABLE_RECIPES_LABEL, brewVariants, DURATION_FIELD_WIDTH, durationText, EMPTY_INGREDIENTS, EYE, GUNPOWDER, POTIONS_PER_BREW, REAGENTS, UPGRADES, WART } = await import(`data:text/javascript;base64,${source}`);
 
 const anchor = { anchor_from: "top_left", anchor_to: "top_left" };
 const image = (texture, size, offset) => ({
@@ -91,17 +91,20 @@ bindings.push(view(`(${countChunks.join(" + ")})`, "#match_count"));
 bindings.push(view(`((${rowChunks.join(" + ")}) * (#match_count = 1))`, "#selected_row"));
 
 const previewSize = [78, 82];
-function durationText(seconds, splash) {
-  if (!seconds) return "Instant";
-  const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-  return splash ? `Up to ${clock}` : clock;
+function durationBindings(index, plan) {
+  if (!plan.durationSeconds) return [];
+  // The form sends one fixed-width duration for each preview row before the availability flags.
+  const start = BREWABLE_RECIPES_LABEL.length + DURATION_FIELD_WIDTH * index;
+  const end = start + DURATION_FIELD_WIDTH;
+  return [view(`(('%.${end}s' * #available) - ('%.${start}s' * #available))`, "#duration", "alchemy_recipe_lookup")];
 }
 
-const previewControls = variants.map(({ index, plan, splash }) => ({
+const previewControls = variants.map(({ index, plan }) => ({
   [`potion_${index}@jagsby_alchemy_preview.potion`]: {
     "$recipe_name": plan.name.replace(" of ", " of\n"),
     "$recipe_icon": plan.icon,
-    "$recipe_duration": durationText(plan.durationSeconds, splash),
+    "$recipe_duration": durationText(plan.durationSeconds),
+    "$duration_bindings": durationBindings(index, plan),
     bindings: [view(`(#selected_row = ${index + 1})`, "#visible", "alchemy_recipe_lookup")],
   },
 }));
@@ -123,7 +126,11 @@ const ui = {
       { icon: { ...image("$recipe_icon", [24, 24], [27, 8]), layer: 5 } },
       { count: { ...label(`×${POTIONS_PER_BREW}`, [17, 8], [44, 27], .7), layer: 6 } },
       { name: label("$recipe_name", [78, 26], [0, 43], .67) },
-      { duration: label("$recipe_duration", [78, 10], [0, 71], .65) },
+      { duration: {
+        ...label("#duration", [78, 10], [0, 71], .65),
+        property_bag: { "#duration": "$recipe_duration" },
+        bindings: "$duration_bindings",
+      } },
     ],
   },
   recipes: {

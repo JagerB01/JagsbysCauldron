@@ -1,7 +1,7 @@
 import { Potions, system, world } from "@minecraft/server";
 import { ModalFormData } from "@minecraft/server-ui";
 import { isCauldronModuleActive } from "../module_controller.js";
-import { BREWABLE_RECIPES_LABEL, brewVariants, EMPTY_INGREDIENTS, EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, POTIONS_PER_BREW, REAGENTS, UPGRADES, WART } from "./alchemy/recipes.js";
+import { BREWABLE_RECIPES_LABEL, brewVariants, DURATION_FIELD_WIDTH, durationText, EMPTY_INGREDIENTS, EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, POTIONS_PER_BREW, REAGENTS, UPGRADES, WART } from "./alchemy/recipes.js";
 
 const TABLE = "jagsby:alchemy_table";
 const FORM_TITLE = "JC_ALCHEMY|Table";
@@ -9,6 +9,22 @@ const MAX_DISTANCE = 8;
 const FUEL_CAPACITY = 20;
 const BLAZE_POWDER = { id: "minecraft:blaze_powder", name: "Blaze Powder" };
 const openMenus = new Set();
+const variants = [...brewVariants()];
+let previewDurations;
+
+function potionDurationText(plan) {
+  if (plan.durationSeconds === 0) return "";
+  try {
+    const ticks = Potions.getEffectType(plan.effectId)?.durationTicks;
+    if (Number.isFinite(ticks) && ticks >= 20) {
+      const text = durationText(Math.floor(ticks / 20));
+      if (text.length <= DURATION_FIELD_WIDTH) return text;
+    }
+  } catch {
+    // Keep the vanilla reference duration when the effect registry is unavailable.
+  }
+  return durationText(plan.durationSeconds);
+}
 
 function fuelKey(dimension, { x, y, z }) {
   return `jagsby:alchemy_fuel:${dimension.id}:${x},${y},${z}`;
@@ -165,8 +181,9 @@ async function showAlchemy(player, dimension, location) {
     }
     form.label(`Fuel: ${fuel} / ${FUEL_CAPACITY}`);
     form.label(notice ?? brewStatus(counts, fuel));
-    const available = [...brewVariants()].filter(({ plan }) => !prepareBrew(snapshot, plan, fuel).error);
-    form.label(`${BREWABLE_RECIPES_LABEL}|${available.map(({ index }) => index).join("|")}|`);
+    const available = variants.filter(({ plan }) => !prepareBrew(snapshot, plan, fuel).error);
+    previewDurations ??= variants.map(({ plan }) => potionDurationText(plan).padEnd(DURATION_FIELD_WIDTH)).join("");
+    form.label(`${BREWABLE_RECIPES_LABEL}${previewDurations}|${available.map(({ index }) => index).join("|")}|`);
 
     let response = await form.show(player);
     if (notice && response.canceled && response.cancelationReason === "UserBusy") {

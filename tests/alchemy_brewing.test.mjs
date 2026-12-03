@@ -5,8 +5,15 @@ const moduleDir = new URL("../Jagsbys_Cauldron_BP/scripts/modules/", import.meta
 const source = (file) => fs.readFileSync(new URL(file, moduleDir), "utf8");
 const dataModule = (code) => `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`;
 const recipesModule = dataModule(source("alchemy/recipes.js"));
-const { brewVariants, planBrew, REAGENTS } = await import(recipesModule);
+const { BREWABLE_RECIPES_LABEL, brewVariants, DURATION_FIELD_WIDTH, durationText, planBrew, REAGENTS } = await import(recipesModule);
+const variants = [...brewVariants()];
 const reagent = (effect) => REAGENTS.find(recipe => recipe.effect === effect);
+const availabilityOffset = BREWABLE_RECIPES_LABEL.length + variants.length * DURATION_FIELD_WIDTH;
+
+function previewDuration(payload, index) {
+  const start = BREWABLE_RECIPES_LABEL.length + index * DURATION_FIELD_WIDTH;
+  return payload.slice(start, start + DURATION_FIELD_WIDTH).trim();
+}
 
 assert.equal(planBrew({ reagent: reagent("nightvision"), upgrade: "strong" }), undefined);
 assert.equal(planBrew({ reagent: reagent("strength"), reversed: true }), undefined);
@@ -15,10 +22,13 @@ assert.equal(planBrew({ reagent: reagent("swiftness"), reversed: true, upgrade: 
 assert.equal(planBrew({ reagent: reagent("swiftness"), splash: true, upgrade: "long" }).effectId, "minecraft:long_swiftness");
 assert.equal(planBrew({ reagent: reagent("swiftness") }).durationSeconds, 180);
 assert.equal(planBrew({ reagent: reagent("swiftness"), reversed: true, upgrade: "long" }).durationSeconds, 240);
-assert.equal(planBrew({ reagent: reagent("swiftness"), reversed: true, upgrade: "strong", splash: true }).durationSeconds, 15);
-assert.equal(planBrew({ reagent: reagent("regeneration"), splash: true, upgrade: "long" }).durationSeconds, 90);
+assert.equal(planBrew({ reagent: reagent("swiftness"), reversed: true, upgrade: "strong", splash: true }).durationSeconds, 20);
+assert.equal(planBrew({ reagent: reagent("regeneration"), splash: true, upgrade: "long" }).durationSeconds, 120);
 assert.equal(planBrew({ reagent: reagent("healing"), reversed: true, upgrade: "strong", splash: true }).durationSeconds, 0);
-assert.ok([...brewVariants()].every(({ plan }) => Number.isInteger(plan.durationSeconds) && plan.durationSeconds >= 0));
+for (const { plan, reagent, reversed, upgrade } of variants) {
+  assert.ok(Number.isInteger(plan.durationSeconds) && plan.durationSeconds >= 0);
+  assert.equal(plan.durationSeconds, planBrew({ reagent, reversed, upgrade }).durationSeconds);
+}
 
 let interact;
 let start;
@@ -111,6 +121,11 @@ globalThis.alchemyMocks = {
     async waitTicks(ticks) { retryWaits.push(ticks); },
   },
   Potions: {
+    getEffectType(effectId) {
+      // A distinct duration checks that the preview uses the runtime's data over its reference value.
+      if (effectId === "minecraft:long_slow_falling") return { durationTicks: 2380 };
+      if (effectId === "minecraft:strong_slowness") return { durationTicks: 400 };
+    },
     resolve(effectId, deliveryId) {
       resolved.push({ effectId, deliveryId });
       const id = deliveryId === "ThrownSplash" ? "minecraft:splash_potion" : "minecraft:potion";
@@ -191,7 +206,12 @@ await run([form => {
   const expected = [...brewVariants()]
     .filter(({ reagent, upgrade }) => reagent.effect === "strength" && upgrade !== "long")
     .map(({ index }) => index);
-  assert.deepEqual(form.labels[2], `Recipes: |${expected.join("|")}|`);
+  assert.ok(form.labels[2].startsWith(BREWABLE_RECIPES_LABEL));
+  assert.equal(form.labels[2].slice(availabilityOffset), `|${expected.join("|")}|`);
+  for (const { index, plan } of variants) {
+    const expectedTime = plan.effectId === "minecraft:long_slow_falling" ? "1:59" : durationText(plan.durationSeconds);
+    assert.equal(previewDuration(form.labels[2], index), expectedTime, plan.name);
+  }
   return { formValues: [1, 1, 1, 0, 1] };
 }, form => {
   assert.deepEqual(form.dropdowns.map(entry => entry.options.defaultValueIndex), [1, 1, 1, 0, 1]);
@@ -290,7 +310,7 @@ assert.equal(tableFuel.has(storageKey), false);
 slots = [item("minecraft:potion", 1, "minecraft:water"), item("minecraft:nether_wart"), item("minecraft:blaze_powder")];
 const beforeFuelFailure = ids();
 await run([form => {
-  assert.equal(form.labels[2], "Recipes: ||");
+  assert.equal(form.labels[2].slice(availabilityOffset), "||");
   return swiftness;
 }, close]);
 assert.match(forms.at(-1).labels[1], /Missing Blaze Powder/);
@@ -319,7 +339,7 @@ slots = [
 ];
 const beforeCapacityFailure = ids();
 await run([form => {
-  assert.equal(form.labels[2], "Recipes: ||");
+  assert.equal(form.labels[2].slice(availabilityOffset), "||");
   return swiftness;
 }, close]);
 assert.match(forms.at(-1).labels[1], /Make room.*3 potions/);

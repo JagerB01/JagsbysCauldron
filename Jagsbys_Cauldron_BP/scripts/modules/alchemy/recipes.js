@@ -47,7 +47,13 @@ export const UPGRADES = {
 };
 export const EMPTY_INGREDIENTS = ["Select Nether Wart", "Select a reagent", "Drinkable", "No reversal", "No upgrade"];
 export const BREWABLE_RECIPES_LABEL = "Recipes: ";
+export const DURATION_FIELD_WIDTH = 5;
 export const POTIONS_PER_BREW = 3;
+
+export function durationText(seconds) {
+  if (!seconds) return "";
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
 
 export function getReversal(reagent) {
   return EFFECTS[reagent?.effect]?.reversal;
@@ -77,7 +83,7 @@ export function planBrew({ reagent, splash, upgrade, reversed }) {
     effectId: `minecraft:${upgrade ? `${upgrade}_` : ""}${effect}`,
     deliveryId: splash ? "ThrownSplash" : "Consume",
     icon: `textures/items/potion_bottle_${splash ? "splash_" : ""}${POTION_TEXTURES[effect]}`,
-    durationSeconds: splash ? Math.floor(duration * 0.75) : duration,
+    durationSeconds: duration,
     requirements,
   };
 }

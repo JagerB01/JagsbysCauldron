@@ -95,7 +95,14 @@ for index, control in enumerate(viewport["controls"]):
     assert clauses[5] == f"(not ((#available - '|{index}|') = #available))"
     recipe_examples[row["$recipe_name"]] = row["$recipe_icon"]
     duration = row["$recipe_duration"]
-    assert re.fullmatch(r"Instant|(?:Up to )?\d+:[0-5]\d", duration)
+    if duration:
+        assert re.fullmatch(r"\d+:[0-5]\d", duration)
+        start = len("Recipes: ") + 5 * index
+        binding, = row["$duration_bindings"]
+        assert binding["source_property_name"] == f"(('%.{start + 5}s' * #available) - ('%.{start}s' * #available))"
+        assert binding["target_property_name"] == "#duration"
+    else:
+        assert row["$duration_bindings"] == []
     duration_examples[row["$recipe_name"]] = duration
 for field_prefixes in prefixes.values():
     assert all(not name.startswith(other) for name in field_prefixes for other in field_prefixes - {name})
@@ -103,8 +110,8 @@ assert recipe_examples["Potion of\nSwiftness"] == "textures/items/potion_bottle_
 assert recipe_examples["Splash Potion of\nInvisibility"] == "textures/items/potion_bottle_splash_invisibility"
 assert recipe_examples["Splash Potion of\nStrength"] == "textures/items/potion_bottle_splash_damageBoost"
 assert duration_examples["Potion of\nSwiftness (Extended)"] == "8:00"
-assert duration_examples["Splash Potion of\nSlowness IV"] == "Up to 0:15"
-assert duration_examples["Splash Potion of\nHarming II"] == "Instant"
+assert duration_examples["Splash Potion of\nSlowness IV"] == "0:20"
+assert duration_examples["Splash Potion of\nHarming II"] == ""
 for level in range(21):
     assert (RP / f"textures/ui/jagsby_alchemy/fuel_{level}.png").is_file()
 
