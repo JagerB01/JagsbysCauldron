@@ -1,18 +1,18 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Jagsby's Cauldron v0.0.41",
+    "name": "Jagsby's Cauldron v0.0.42",
     "description": "Croft, Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.",
     "uuid": "5b864eeb-7ebf-447a-83b8-d896ee6fbda5",
     "version": [
       0,
       0,
-      41
+      42
     ],
     "min_engine_version": [
       1,
       26,
-      41
+      42
     ]
   },
   "modules": [
@@ -22,7 +22,7 @@
       "version": [
         0,
         0,
-        41
+        42
       ]
     },
     {
@@ -32,7 +32,7 @@
       "version": [
         0,
         0,
-        41
+        42
       ],
       "entry": "scripts/main.js"
     }
@@ -51,7 +51,7 @@
       "version": [
         0,
         0,
-        41
+        42
       ]
     }
   ],

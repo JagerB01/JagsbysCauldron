@@ -20,6 +20,7 @@ let workbench;
 let enabled = true;
 const pending = [];
 const responses = [];
+const retryWaits = [];
 const close = { canceled: true };
 const messages = [];
 const forms = [];
@@ -101,6 +102,7 @@ globalThis.alchemyMocks = {
   system: {
     beforeEvents: { startup: { subscribe(callback) { start = callback; } } },
     run(callback) { pending.push(callback); },
+    async waitTicks(ticks) { retryWaits.push(ticks); },
   },
   Potions: {
     resolve(effectId, deliveryId) {
@@ -134,14 +136,15 @@ function click(block = table, isFirstEvent = true, itemStack) {
   return event.cancel;
 }
 async function run(response, itemStack) {
-  responses.push(response);
+  const steps = Array.isArray(response) ? response : [response];
+  responses.push(...steps);
   assert.equal(click(table, true, itemStack), false);
   assert.equal(click(table, true, itemStack), false);
   assert.equal(click(table, false), true);
   assert.equal(pending.length, 1);
   const initialCount = forms.length;
   await pending.shift()();
-  assert.equal(forms.length, initialCount + 1, "All five choices must use one form.");
+  assert.equal(forms.length, initialCount + steps.length, "The workbench returns only after a submission.");
   assert.deepEqual(responses, []);
 }
 
@@ -165,7 +168,7 @@ slots = [
   item("minecraft:glowstone_dust", 2),
   item("minecraft:stone", 64),
 ];
-await run(form => {
+await run([form => {
   assert.equal(form.submit, "Brew");
   assert.deepEqual(form.dropdowns.map(entry => entry.name), ["Base", "Reagent", "Gunpowder", "Reversal", "Upgrade"]);
   assert.deepEqual(form.dropdowns.map(entry => entry.items), [
@@ -182,7 +185,12 @@ await run(form => {
     .map(({ index }) => index);
   assert.deepEqual(form.labels[2], `Recipes: |${expected.join("|")}|`);
   return { formValues: [1, 1, 1, 0, 1] };
-});
+}, form => {
+  assert.deepEqual(form.dropdowns.map(entry => entry.options.defaultValueIndex), [1, 1, 1, 0, 1]);
+  assert.equal(form.labels[0], "Fuel: 19 / 20");
+  assert.match(form.labels[1], /Brewed Splash Potion of Strength II/);
+  return close;
+}]);
 assert.equal(tableFuel.get(storageKey), 19);
 assert.deepEqual(resolved.at(-1), { effectId: "minecraft:strong_strength", deliveryId: "ThrownSplash" });
 assert.deepEqual(ids(), [
@@ -201,11 +209,14 @@ slots = [
   item("minecraft:fermented_spider_eye"),
   item("minecraft:redstone"),
 ];
-await run(form => {
+await run([form => {
   assert.deepEqual(form.dropdowns[3].items, ["No reversal", "Fermented Spider Eye ×1"]);
   assert.deepEqual(form.dropdowns[4].items, ["No upgrade", "Redstone ×1"]);
   return { formValues: [1, 1, 0, 1, 1, undefined, undefined] };
-});
+}, form => {
+  assert.deepEqual(form.dropdowns.map(entry => entry.options.defaultValueIndex), [0, 0, 0, 0, 0]);
+  return close;
+}]);
 assert.deepEqual(resolved.at(-1), { effectId: "minecraft:long_invisibility", deliveryId: "Consume" });
 assert.equal(slots.filter(Boolean).length, 2);
 assert.equal(slots[0].effectId, "minecraft:water");
@@ -223,11 +234,11 @@ await run(close);
 await run({ formValues: [1, 3, 0, 0, 0] });
 assert.deepEqual(ids(), original);
 
-await run(() => {
+await run([() => {
   slots[1] = undefined; // Inventory changed while the modal was open.
   return swiftness;
-});
-assert.match(messages.at(-1), /Missing Nether Wart/);
+}, close]);
+assert.match(forms.at(-1).labels[1], /Missing Nether Wart/);
 assert.equal(resolved.length, brewed);
 assert.equal(tableFuel.get(storageKey), 18);
 slots[1] = item("minecraft:nether_wart");
@@ -256,7 +267,7 @@ assert.equal(tableFuel.get(storageKey), 18);
 assert.match(messages.at(-1), /ran into a problem/);
 
 slots.push(item("minecraft:glowstone_dust"));
-await run({ formValues: [1, 1, 0, 0, 1] }); // Sugar supports Glowstone.
+await run([{ formValues: [1, 1, 0, 0, 1] }, close]); // Sugar supports Glowstone.
 assert.equal(resolved.at(-1).effectId, "minecraft:strong_swiftness");
 
 blockChanged.playerBreakBlock({ block: table, brokenBlockPermutation: { type: { id: table.typeId } } });
@@ -266,11 +277,11 @@ blockChanged.playerPlaceBlock({ block: table });
 assert.equal(tableFuel.has(storageKey), false);
 slots = [item("minecraft:potion", 1, "minecraft:water"), item("minecraft:nether_wart"), item("minecraft:blaze_powder")];
 const beforeFuelFailure = ids();
-await run(form => {
+await run([form => {
   assert.equal(form.labels[2], "Recipes: ||");
   return swiftness;
-});
-assert.match(messages.at(-1), /Missing Blaze Powder/);
+}, close]);
+assert.match(forms.at(-1).labels[1], /Missing Blaze Powder/);
 assert.deepEqual(ids(), beforeFuelFailure);
 assert.equal(tableFuel.has(storageKey), false);
 
@@ -282,8 +293,8 @@ slots = [
   item("minecraft:glowstone_dust"),
 ];
 const incompatible = ids();
-await run({ formValues: [1, 1, 0, 0, 1] });
-assert.match(messages.at(-1), /does not support that upgrade/);
+await run([{ formValues: [1, 1, 0, 0, 1] }, close]);
+assert.match(forms.at(-1).labels[1], /does not support that upgrade/);
 assert.deepEqual(ids(), incompatible);
 
 // A full inventory with no stack freed prevents the preview and the brew.
@@ -292,11 +303,11 @@ slots = [
   item("minecraft:sugar", 2),
   item("minecraft:blaze_powder", 3),
 ];
-await run(form => {
+await run([form => {
   assert.equal(form.labels[2], "Recipes: ||");
   return swiftness;
-});
-assert.match(messages.at(-1), /Make room/);
+}, close]);
+assert.match(forms.at(-1).labels[1], /Make room/);
 
 // Sneak-use charges the table from the held stack without opening a form.
 slots = [item("minecraft:blaze_powder", 1), item("minecraft:blaze_powder", 2)];
@@ -315,8 +326,24 @@ assert.equal(click(table, true, slots[1]), true);
 await pending.shift()();
 assert.deepEqual(slots.map(stack => stack.amount), [1, 1]);
 
-assert.deepEqual(brewSounds, [19, 18, 17].map(fuel => ({
+player.isSneaking = false;
+slots = [undefined, undefined, item("minecraft:nether_wart", 2), item("minecraft:sugar", 2)];
+await run([
+  swiftness,
+  { canceled: true, cancelationReason: "UserBusy" },
+  form => {
+    assert.equal(form.labels[0], "Fuel: 19 / 20");
+    assert.deepEqual(form.dropdowns.map(entry => entry.options.defaultValueIndex), [1, 1, 0, 0, 0]);
+    return swiftness;
+  },
+  close,
+]);
+assert.deepEqual(retryWaits, [1]);
+assert.equal(tableFuel.get(storageKey), 18);
+assert.deepEqual(slots.slice(0, 2).map(stack => stack.effectId), ["minecraft:swiftness", "minecraft:swiftness"]);
+
+assert.deepEqual(brewSounds, [19, 18, 17, 19, 18].map(fuel => ({
   name: "random.potion.brewed", location: { x: 0.5, y: 64.5, z: 0.5 }, fuel,
 })));
 assert.ok(forms.every(form => form.heading === "JC_ALCHEMY|Table"));
-console.log("PASS: uncancelled workbench clicks, one menu per visit, instant brewing, and separate refueling.");
+console.log("PASS: uncancelled workbench clicks, repeated brewing, saved choices, and separate refueling.");

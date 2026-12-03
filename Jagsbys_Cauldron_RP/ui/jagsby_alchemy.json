@@ -110,7 +110,7 @@
     "anchor_to": "top_left",
     "size": [
       44,
-      52
+      63
     ],
     "$slot_name|default": "",
     "$choice_list_size|default": [
@@ -172,7 +172,8 @@
             {
               "binding_type": "view",
               "source_property_name": "((#selection - ' ×') = #selection)",
-              "target_property_name": "#visible"
+              "target_property_name": "#visible",
+              "binding_condition": "always"
             }
           ]
         }
@@ -205,15 +206,15 @@
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "size": [
-            52,
+            44,
             18
           ],
           "offset": [
-            -4,
+            0,
             45
           ],
-          "text": "#selection",
-          "font_scale_factor": 0.63,
+          "text": "$empty_summary",
+          "font_scale_factor": 0.62,
           "text_alignment": "center",
           "color": [
             0.93,
@@ -226,17 +227,23 @@
               "binding_type": "collection",
               "binding_collection_name": "custom_form",
               "binding_name": "#dropdown_option_text",
-              "binding_name_override": "#selection",
+              "binding_name_override": "#selection"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#selection - ' ×') = #selection)",
+              "target_property_name": "#visible",
               "binding_condition": "always"
             }
           ],
           "max_size": [
-            52,
+            44,
             18
           ]
         }
       }
-    ]
+    ],
+    "$empty_summary|default": "None"
   },
   "modal_field": {
     "type": "panel",
@@ -250,7 +257,7 @@
       {
         "base@jagsby_alchemy.ingredient_slot": {
           "offset": [
-            10,
+            12,
             36
           ],
           "$slot_name": "Base",
@@ -278,13 +285,14 @@
             }
           ],
           "visible": false,
-          "enabled": false
+          "enabled": false,
+          "$empty_summary": "Choose Wart"
         }
       },
       {
         "reagent@jagsby_alchemy.ingredient_slot": {
           "offset": [
-            55,
+            58,
             36
           ],
           "$slot_name": "Reagent",
@@ -312,13 +320,14 @@
             }
           ],
           "visible": false,
-          "enabled": false
+          "enabled": false,
+          "$empty_summary": "Choose Item"
         }
       },
       {
         "gunpowder@jagsby_alchemy.ingredient_slot": {
           "offset": [
-            100,
+            104,
             36
           ],
           "$slot_name": "Gunpowder",
@@ -346,13 +355,14 @@
             }
           ],
           "visible": false,
-          "enabled": false
+          "enabled": false,
+          "$empty_summary": "Drinkable"
         }
       },
       {
         "reversal@jagsby_alchemy.ingredient_slot": {
           "offset": [
-            145,
+            150,
             36
           ],
           "$slot_name": "Reversal",
@@ -380,14 +390,15 @@
             }
           ],
           "visible": false,
-          "enabled": false
+          "enabled": false,
+          "$empty_summary": "None"
         }
       },
       {
         "upgrade@jagsby_alchemy.ingredient_slot": {
           "offset": [
-            100,
-            91
+            104,
+            94
           ],
           "$slot_name": "Upgrade",
           "$choice_list_size": [
@@ -414,7 +425,8 @@
             }
           ],
           "visible": false,
-          "enabled": false
+          "enabled": false,
+          "$empty_summary": "None"
         }
       }
     ]
@@ -435,7 +447,7 @@
           "anchor_to": "top_left",
           "offset": [
             12,
-            105
+            108
           ],
           "size": [
             87,
@@ -579,12 +591,12 @@
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "size": [
-            258,
+            262,
             10
           ],
           "offset": [
             12,
-            152
+            158
           ],
           "text": "#line",
           "font_scale_factor": 0.69,
@@ -608,6 +620,10 @@
               "source_property_name": "(not ((('%.6s' * #line) = 'Fuel: ') or (('%.9s' * #line) = 'Recipes: ')))",
               "target_property_name": "#visible"
             }
+          ],
+          "max_size": [
+            262,
+            10
           ]
         }
       }
@@ -782,8 +798,8 @@
   "main": {
     "type": "panel",
     "size": [
-      280,
-      163
+      286,
+      169
     ],
     "layer": 3,
     "controls": [
@@ -797,8 +813,8 @@
             0
           ],
           "size": [
-            280,
-            163
+            286,
+            169
           ],
           "texture": "textures/ui/jagsby_alchemy/panel",
           "bilinear": false,
@@ -840,7 +856,7 @@
             25
           ],
           "size": [
-            258,
+            264,
             1
           ],
           "texture": "textures/ui/jagsby_alchemy/solid",
@@ -860,8 +876,8 @@
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
-            121,
-            86
+            125,
+            89
           ],
           "size": [
             1,
@@ -884,11 +900,11 @@
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
-            193,
+            194,
             60
           ],
           "size": [
-            19,
+            10,
             12
           ],
           "text": ">",
@@ -908,7 +924,7 @@
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
-            255,
+            261,
             8
           ],
           "size": [
@@ -1028,12 +1044,12 @@
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
-            201,
+            202,
             32
           ],
           "size": [
-            73,
-            116
+            78,
+            122
           ],
           "controls": [
             {
@@ -1042,7 +1058,7 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "size": [
-                  73,
+                  78,
                   9
                 ],
                 "offset": [
@@ -1070,7 +1086,7 @@
                   40
                 ],
                 "offset": [
-                  16,
+                  19,
                   12
                 ],
                 "texture": "textures/ui/jagsby_alchemy/output",
@@ -1088,8 +1104,8 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  7,
-                  99
+                  10,
+                  104
                 ],
                 "size": [
                   58,
@@ -1138,6 +1154,41 @@
                       "layer": 6
                     }
                   }
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "alchemy_recipe_lookup",
+                    "source_property_name": "(#selected_row = 0)",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always"
+                  }
+                ]
+              }
+            },
+            {
+              "brew@jagsby_alchemy.brew_button": {
+                "offset": [
+                  10,
+                  104
+                ],
+                "visible": false,
+                "enabled": false,
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "alchemy_recipe_lookup",
+                    "source_property_name": "(#selected_row > 0)",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "alchemy_recipe_lookup",
+                    "source_property_name": "(#selected_row > 0)",
+                    "target_property_name": "#enabled",
+                    "binding_condition": "always"
+                  }
                 ]
               }
             }
@@ -1151,7 +1202,7 @@
           "anchor_to": "top_left",
           "offset": [
             12,
-            134
+            137
           ],
           "size": [
             90,
@@ -1175,6 +1226,9 @@
       },
       {
         "fields@jagsby_alchemy.form_fields": {}
+      },
+      {
+        "alchemy_recipe_lookup@jagsby_alchemy_preview.lookup": {}
       }
     ]
   },

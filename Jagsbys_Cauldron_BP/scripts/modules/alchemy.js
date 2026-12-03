@@ -143,45 +143,52 @@ function brewStatus(counts, fuel) {
 }
 
 async function showAlchemy(player, dimension, location) {
-  if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) return;
-  const snapshot = inventorySnapshot(player);
-  if (!snapshot) return;
-
-  const counts = countIngredients(snapshot.slots);
   const key = fuelKey(dimension, location);
-  const fuel = fuelLevel(key);
-  const fields = brewingFields(counts);
-  const form = new ModalFormData().title(FORM_TITLE).submitButton("Brew");
-  for (const { name, choices } of fields) {
-    form.dropdown(name, choices.map(choice => choice.label), { defaultValueIndex: 0 });
-  }
-  form.label(`Fuel: ${fuel} / ${FUEL_CAPACITY}`);
-  form.label(brewStatus(counts, fuel));
-  const available = [...brewVariants()].filter(({ plan }) => !prepareBrew(snapshot, plan, fuel).error);
-  form.label(`${BREWABLE_RECIPES_LABEL}|${available.map(({ index }) => index).join("|")}|`);
-  const response = await form.show(player);
-  if (response.canceled) return;
-  if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) {
-    if (player.isValid) player.sendMessage("Stay near the Alchemy Table to brew.");
-    return;
-  }
+  let selections = [];
+  let notice;
+  while (isCauldronModuleActive("alchemy") && tableInReach(player, dimension, location)) {
+    const snapshot = inventorySnapshot(player);
+    if (!snapshot) return;
 
-  const choices = fields.map(({ choices }, index) => {
-    const selected = response.formValues?.[index];
-    return Number.isInteger(selected) ? choices[selected] : undefined;
-  });
-  if (choices.some(choice => !choice)) return;
-  const [base, reagent, splash, reversed, upgrade] = choices.map(choice => choice.value);
-  let message;
-  if (!base) message = "Choose Nether Wart for the base.";
-  else if (!reagent) message = "Choose a primary reagent.";
-  else if (reversed && !getReversal(reagent)) message = "This reagent cannot be reversed.";
-  else if (upgrade && !getUpgrades(reagent, reversed).includes(upgrade)) message = "This potion does not support that upgrade.";
-  else {
-    const plan = planBrew({ reagent, splash, reversed, upgrade });
-    message = brew(player, plan, key, location);
+    const counts = countIngredients(snapshot.slots);
+    const fuel = fuelLevel(key);
+    const fields = brewingFields(counts);
+    const form = new ModalFormData().title(FORM_TITLE).submitButton("Brew");
+    for (const [index, { name, choices }] of fields.entries()) {
+      const selectedIndex = choices.findIndex(choice => choice.value === selections[index]);
+      form.dropdown(name, choices.map(choice => choice.label), { defaultValueIndex: Math.max(0, selectedIndex) });
+    }
+    form.label(`Fuel: ${fuel} / ${FUEL_CAPACITY}`);
+    form.label(notice ?? brewStatus(counts, fuel));
+    const available = [...brewVariants()].filter(({ plan }) => !prepareBrew(snapshot, plan, fuel).error);
+    form.label(`${BREWABLE_RECIPES_LABEL}|${available.map(({ index }) => index).join("|")}|`);
+
+    let response = await form.show(player);
+    if (notice && response.canceled && response.cancelationReason === "UserBusy") {
+      // The client can still be finishing the previous form's exit transition.
+      await system.waitTicks(1);
+      if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) return;
+      response = await form.show(player);
+    }
+    if (response.canceled) return;
+    if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) {
+      if (player.isValid) player.sendMessage("Stay near the Alchemy Table to brew.");
+      return;
+    }
+
+    const choices = fields.map(({ choices }, index) => {
+      const selected = response.formValues?.[index];
+      return Number.isInteger(selected) ? choices[selected] : undefined;
+    });
+    if (choices.some(choice => !choice)) return;
+    selections = choices.map(choice => choice.value);
+    const [base, reagent, splash, reversed, upgrade] = selections;
+    if (!base) notice = "Choose Nether Wart for the base.";
+    else if (!reagent) notice = "Choose a primary reagent.";
+    else if (reversed && !getReversal(reagent)) notice = "This reagent cannot be reversed.";
+    else if (upgrade && !getUpgrades(reagent, reversed).includes(upgrade)) notice = "This potion does not support that upgrade.";
+    else notice = brew(player, planBrew({ reagent, splash, reversed, upgrade }), key, location);
   }
-  player.sendMessage(message);
 }
 
 function clearFuel(block) {

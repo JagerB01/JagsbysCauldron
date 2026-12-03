@@ -5,16 +5,23 @@ const output = new URL("../Jagsbys_Cauldron_RP/ui/jagsby_alchemy_preview.json", 
 const source = Buffer.from(readFileSync(recipeSource)).toString("base64");
 const { brewVariants, EMPTY_INGREDIENTS, EYE, GUNPOWDER, REAGENTS, UPGRADES, WART } = await import(`data:text/javascript;base64,${source}`);
 
-const textureRoot = "textures/ui/jagsby_alchemy/";
 const anchor = { anchor_from: "top_left", anchor_to: "top_left" };
 const image = (texture, size, offset) => ({
   type: "image", ...anchor, texture, size, offset, bilinear: false, keep_ratio: false,
+});
+const view = (source_property_name, target_property_name, source) => ({
+  binding_type: "view", source_property_name, target_property_name, binding_condition: "always",
+  ...(source ? { source_control_name: source } : {}),
 });
 const beginsWith = (property, label) => {
   // A prefix without literal quotes can be used even for Rabbit's Foot.
   const prefix = label.split("'")[0];
   return `(('%.${prefix.length}s' * #${property}) = '${prefix}')`;
 };
+const label = (text, size, offset, scale) => ({
+  type: "label", ...anchor, text, size, max_size: size, offset,
+  text_alignment: "center", font_scale_factor: scale, color: [.93, .88, .79],
+});
 
 const itemIcons = {
   "minecraft:golden_carrot": "carrot_golden",
@@ -23,72 +30,106 @@ const itemIcons = {
   "minecraft:fermented_spider_eye": "spider_eye_fermented",
   "minecraft:redstone": "redstone_dust",
 };
-
-const controls = Array.from(brewVariants(), ({ index, reagent, reversed, upgrade, splash, plan }) => {
-  const when = [
-    beginsWith("base", WART.name),
-    beginsWith("reagent", reagent.name),
-    beginsWith("splash", splash ? GUNPOWDER.name : EMPTY_INGREDIENTS[2]),
-    beginsWith("reversed", reversed ? EYE.name : EMPTY_INGREDIENTS[3]),
-    beginsWith("upgrade", upgrade ? UPGRADES[upgrade].name : EMPTY_INGREDIENTS[4]),
-    `(not ((#available - '|${index}|') = #available))`,
-  ];
-  return {
-    [`potion_${index}@jagsby_alchemy_preview.recipe_gate`]: {
-      "$recipe_name": plan.name.replace(" of ", " of\n"),
-      "$recipe_icon": plan.icon,
-      bindings: [{
-        binding_type: "view", source_control_name: "alchemy_preview_state",
-        source_property_name: `(1 * (${when.join(" and ")}))`,
-        target_property_name: "#maximum_grid_items", binding_condition: "always",
-      }],
-    },
-  };
-});
-
-const sprite = {
-  ...image("$ingredient_texture", [20, 20], [12, 17]),
-  visible: false,
+const summaryNames = {
+  "minecraft:glistering_melon_slice": "Glistering\nMelon Slice",
+  "minecraft:fermented_spider_eye": "Fermented\nSpider Eye",
+  "minecraft:phantom_membrane": "Phantom\nMembrane",
 };
+
 const ingredients = [WART, ...REAGENTS, GUNPOWDER, EYE, ...Object.values(UPGRADES)];
-const icons = ingredients.map((item, index) => ({
-  [`ingredient_${index}@jagsby_alchemy_preview.ingredient_sprite`]: {
+const ingredientControls = ingredients.map((item, index) => ({
+  [`ingredient_${index}@jagsby_alchemy_preview.ingredient`]: {
     "$ingredient_texture": `textures/items/${itemIcons[item.id] ?? item.id.split(":")[1]}`,
+    "$ingredient_name": summaryNames[item.id] ?? item.name,
     bindings: [
       {
         binding_type: "collection", binding_collection_name: "custom_form",
         binding_name: "#dropdown_option_text", binding_name_override: "#ingredient",
         binding_condition: "always",
       },
-      {
-        binding_type: "view", source_property_name: beginsWith("ingredient", item.name),
-        target_property_name: "#visible",
-      },
+      view(beginsWith("ingredient", item.name), "#visible"),
     ],
+  },
+}));
+
+const fields = ["base", "reagent", "splash", "reversed", "upgrade", "available"];
+const property_bag = Object.fromEntries(fields.map(field => [`#${field}`, ""]));
+const bindings = fields.map(field => ({
+  ...view(`#${field}`, `#${field}`, "alchemy_preview_state"), resolve_sibling_scope: true,
+}));
+const variants = [...brewVariants()];
+const countChunks = [];
+const rowChunks = [];
+for (let start = 0; start < variants.length; start += 8) {
+  const chunk = variants.slice(start, start + 8);
+  const chunkCount = `#count_${start}`;
+  const chunkRow = `#row_${start}`;
+  const matches = [];
+  const rows = [];
+  for (const { index, reagent, reversed, upgrade, splash } of chunk) {
+    const key = `#match_${index}`;
+    const conditions = [
+      beginsWith("base", WART.name),
+      beginsWith("reagent", reagent.name),
+      beginsWith("splash", splash ? GUNPOWDER.name : EMPTY_INGREDIENTS[2]),
+      beginsWith("reversed", reversed ? EYE.name : EMPTY_INGREDIENTS[3]),
+      beginsWith("upgrade", upgrade ? UPGRADES[upgrade].name : EMPTY_INGREDIENTS[4]),
+      `(not ((#available - '|${index}|') = #available))`,
+    ];
+    property_bag[key] = 0;
+    bindings.push(view(`(1 * (${conditions.join(" and ")}))`, key));
+    matches.push(key);
+    rows.push(`(${key} * ${index + 1})`);
+  }
+  property_bag[chunkCount] = property_bag[chunkRow] = 0;
+  bindings.push(view(`(${matches.join(" + ")})`, chunkCount), view(`(${rows.join(" + ")})`, chunkRow));
+  countChunks.push(chunkCount);
+  rowChunks.push(chunkRow);
+}
+property_bag["#match_count"] = property_bag["#selected_row"] = 0;
+bindings.push(view(`(${countChunks.join(" + ")})`, "#match_count"));
+bindings.push(view(`((${rowChunks.join(" + ")}) * (#match_count = 1))`, "#selected_row"));
+
+const rowSize = [78, 82];
+const rowHeight = rowSize[1];
+const rowControls = variants.map(({ index, plan }) => ({
+  [`potion_${index}@jagsby_alchemy_preview.potion`]: {
+    offset: [0, (index + 1) * rowHeight],
+    "$recipe_name": plan.name.replace(" of ", " of\n"),
+    "$recipe_icon": plan.icon,
+    bindings: [view(`(#selected_row = ${index + 1})`, "#visible", "alchemy_recipe_lookup")],
   },
 }));
 
 const ui = {
   namespace: "jagsby_alchemy_preview",
-  ingredient_sprite: sprite,
-  ingredient_icons: { type: "panel", ...anchor, layer: 5, size: [44, 51], controls: icons },
-  recipe_gate: {
-    type: "grid", ...anchor, size: [73, 116], grid_dimensions: [1, 1],
-    grid_rescaling_type: "none", grid_item_template: "jagsby_alchemy_preview.potion",
-    maximum_grid_items: 0, precached_grid_item_count: 0,
-  },
-  potion: {
-    type: "panel", ...anchor, size: [73, 116],
+  ingredient: {
+    type: "panel", ...anchor, size: [44, 62], visible: false,
     controls: [
-      { icon: { ...image("$recipe_icon", [24, 24], [24, 20]), layer: 5 } },
-      { name: {
-        type: "label", ...anchor, text: "$recipe_name", size: [73, 38], max_size: [73, 38],
-        offset: [0, 56], text_alignment: "center", font_scale_factor: .66, color: [.93, .88, .79],
-      } },
-      { "brew@jagsby_alchemy.brew_button": { offset: [7, 99] } },
+      { icon: image("$ingredient_texture", [20, 20], [12, 17]) },
+      { name: label("$ingredient_name", [44, 18], [0, 45], .62) },
     ],
   },
-  recipes: { type: "panel", ...anchor, layer: 10, size: [73, 116], controls },
+  ingredient_icons: { type: "panel", ...anchor, layer: 5, size: [44, 62], clips_children: true, controls: ingredientControls },
+  lookup: { type: "panel", size: [0, 0], property_bag, bindings },
+  potion: {
+    type: "panel", ...anchor, size: rowSize, visible: false,
+    controls: [
+      { icon: { ...image("$recipe_icon", [24, 24], [27, 8]), layer: 5 } },
+      { name: label("$recipe_name", [78, 39], [0, 43], .67) },
+    ],
+  },
+  recipes: {
+    type: "panel", ...anchor, layer: 10, offset: [0, 12], size: rowSize, clips_children: true,
+    controls: [{
+      rows: {
+        type: "panel", ...anchor, size: [rowSize[0], rowHeight * (variants.length + 1)],
+        use_anchored_offset: true, property_bag: { "#anchored_offset_value_y": 0 },
+        bindings: [view(`(0 - (#selected_row * ${rowHeight}))`, "#anchored_offset_value_y", "alchemy_recipe_lookup")],
+        controls: rowControls,
+      },
+    }],
+  },
 };
 const json = JSON.stringify(ui, null, 2) + "\n";
 if (process.argv.includes("--check")) {

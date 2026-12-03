@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.41 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.41.mcaddon)
+[Download v0.0.42 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.42.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -18,8 +18,9 @@ available in the Creative Construction tab.
 Interact with the table to open its brewing screen. The top row has Base,
 Reagent, Gunpowder and Reversal. Upgrade sits beneath Gunpowder. Click any slot
 to open its dropdown on the workbench and choose an ingredient you own. Your
-choices stay on the workbench until you brew or close it. Select the first
-dropdown entry to clear a slot. Choose Nether Wart for the base. Gunpowder
+choices stay on the workbench, and the workbench returns after a brew with the
+ingredients you still have selected. Select the first dropdown entry to clear
+a slot. Choose Nether Wart for the base. Gunpowder
 makes the potion splash. Choose glowstone
 dust for potency or redstone for duration. Fermented spider eye reverses
 supported effects before the upgrade is applied.
