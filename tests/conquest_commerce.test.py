@@ -98,7 +98,10 @@ for folder, pattern in {
     for path in (RP / folder).rglob('*.json'):
         assert not re.search(pattern, path.read_bytes()), path
 allowed_extras = {
-    'textures/item_texture.json': {'jagsbys_cauldron', 'jagsby_hen_house'},
+    'textures/item_texture.json': {
+        'jagsbys_cauldron', 'jagsby_hen_house',
+        'jagsby_potion_pouch_brown', 'jagsby_potion_pouch_black', 'jagsby_potion_pouch_white',
+    },
     'textures/terrain_texture.json': {'apiary_cap', 'jagsby_medieval_chicken_coop', 'jagsby_alchemy_table'},
     'sounds/sound_definitions.json': {'apiary.honey_collect'},
 }

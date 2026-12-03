@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "jagsby:pouch_lingering_potion",
+      "materials": {
+        "default": "lingering_potion_enchanted"
+      },
+      "textures": {
+        "bottle_0": "textures/items/potion_bottle_lingering",
+        "bottle_1": "textures/items/potion_bottle_lingering_nightVision",
+        "bottle_2": "textures/items/potion_bottle_lingering_invisibility",
+        "bottle_3": "textures/items/potion_bottle_lingering_jump",
+        "bottle_4": "textures/items/potion_bottle_lingering_fireResistance",
+        "bottle_5": "textures/items/potion_bottle_lingering_moveSpeed",
+        "bottle_6": "textures/items/potion_bottle_lingering_moveSlowdown",
+        "bottle_7": "textures/items/potion_bottle_lingering_waterBreathing",
+        "bottle_8": "textures/items/potion_bottle_lingering_heal",
+        "bottle_9": "textures/items/potion_bottle_lingering_harm",
+        "bottle_10": "textures/items/potion_bottle_lingering_poison",
+        "bottle_11": "textures/items/potion_bottle_lingering_regeneration",
+        "bottle_12": "textures/items/potion_bottle_lingering_damageBoost",
+        "bottle_13": "textures/items/potion_bottle_lingering_weakness",
+        "bottle_14": "textures/items/potion_bottle_lingering_wither",
+        "bottle_15": "textures/items/potion_bottle_lingering_turtleMaster",
+        "bottle_16": "textures/items/potion_bottle_lingering_slowFall",
+        "bottle_17": "textures/items/potion_bottle_lingering_windCharged",
+        "bottle_18": "textures/items/potion_bottle_lingering_weaving",
+        "bottle_19": "textures/items/potion_bottle_lingering_oozing",
+        "bottle_20": "textures/items/potion_bottle_lingering_infested",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.item_sprite"
+      },
+      "render_controllers": [
+        "controller.render.jagsby.pouch_potion"
+      ],
+      "animations": {
+        "flying": "animation.actor.billboard"
+      },
+      "scripts": {
+        "animate": [
+          "flying"
+        ]
+      }
+    }
+  }
+}

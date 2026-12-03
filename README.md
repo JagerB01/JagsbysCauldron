@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.45 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.45.mcaddon)
+[Download v0.0.46 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.46.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -39,6 +39,18 @@ MineScape and forward Frontier's dialog forms to Frontier's renderer.
 
 The [Blockbench project](art/alchemy_table.bbmodel) and
 [render](art/alchemy_table_preview.png) are included.
+
+### Potion Pouch
+
+At a crafting table, place an empty glass bottle above a bundle in the center
+and fill the seven other slots with leather. The recipe makes a brown Potion
+Pouch. When the pouch is empty, its menu also lets you choose white or black.
+
+Sneak-use an empty pouch to choose a potion from your inventory. It loads up
+to 16 doses. Sneak-use a loaded pouch to refill it with the same potion,
+including the same potency, duration and delivery type. Use it normally to
+spend one dose. Drinkable potions take effect immediately. Splash and lingering
+potions are thrown. The pouch becomes empty again after the last dose.
 
 ## Installation and module settings
 

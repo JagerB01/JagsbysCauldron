@@ -5,6 +5,15 @@
     "jagsbys_cauldron": {
       "textures": "textures/items/jagsbys_cauldron"
     },
+    "jagsby_potion_pouch_brown": {
+      "textures": "textures/items/potion_pouch_brown"
+    },
+    "jagsby_potion_pouch_black": {
+      "textures": "textures/items/potion_pouch_black"
+    },
+    "jagsby_potion_pouch_white": {
+      "textures": "textures/items/potion_pouch_white"
+    },
     "jagsby_hen_house": {
       "textures": "textures/items/hen_house"
     },

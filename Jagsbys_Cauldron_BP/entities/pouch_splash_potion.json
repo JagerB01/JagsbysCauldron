@@ -1,0 +1,1315 @@
+{
+  "format_version": "1.26.45",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "jagsby:pouch_splash_potion",
+      "runtime_identifier": "minecraft:splash_potion",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "jagsby:potion_0": {
+        "minecraft:variant": {
+          "value": 0
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 0,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 0
+            }
+          }
+        }
+      },
+      "jagsby:potion_1": {
+        "minecraft:variant": {
+          "value": 0
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 1,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 1
+            }
+          }
+        }
+      },
+      "jagsby:potion_2": {
+        "minecraft:variant": {
+          "value": 0
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 2,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 2
+            }
+          }
+        }
+      },
+      "jagsby:potion_3": {
+        "minecraft:variant": {
+          "value": 0
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 3,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 3
+            }
+          }
+        }
+      },
+      "jagsby:potion_4": {
+        "minecraft:variant": {
+          "value": 0
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 4,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 4
+            }
+          }
+        }
+      },
+      "jagsby:potion_5": {
+        "minecraft:variant": {
+          "value": 1
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 5,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 5
+            }
+          }
+        }
+      },
+      "jagsby:potion_6": {
+        "minecraft:variant": {
+          "value": 1
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 6,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 6
+            }
+          }
+        }
+      },
+      "jagsby:potion_7": {
+        "minecraft:variant": {
+          "value": 2
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 7,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 7
+            }
+          }
+        }
+      },
+      "jagsby:potion_8": {
+        "minecraft:variant": {
+          "value": 2
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 8,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 8
+            }
+          }
+        }
+      },
+      "jagsby:potion_9": {
+        "minecraft:variant": {
+          "value": 3
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 9,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 9
+            }
+          }
+        }
+      },
+      "jagsby:potion_10": {
+        "minecraft:variant": {
+          "value": 3
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 10,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 10
+            }
+          }
+        }
+      },
+      "jagsby:potion_11": {
+        "minecraft:variant": {
+          "value": 3
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 11,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 11
+            }
+          }
+        }
+      },
+      "jagsby:potion_12": {
+        "minecraft:variant": {
+          "value": 4
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 12,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 12
+            }
+          }
+        }
+      },
+      "jagsby:potion_13": {
+        "minecraft:variant": {
+          "value": 4
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 13,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 13
+            }
+          }
+        }
+      },
+      "jagsby:potion_14": {
+        "minecraft:variant": {
+          "value": 5
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 14,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 14
+            }
+          }
+        }
+      },
+      "jagsby:potion_15": {
+        "minecraft:variant": {
+          "value": 5
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 15,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 15
+            }
+          }
+        }
+      },
+      "jagsby:potion_16": {
+        "minecraft:variant": {
+          "value": 5
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 16,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 16
+            }
+          }
+        }
+      },
+      "jagsby:potion_17": {
+        "minecraft:variant": {
+          "value": 6
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 17,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 17
+            }
+          }
+        }
+      },
+      "jagsby:potion_18": {
+        "minecraft:variant": {
+          "value": 6
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 18,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 18
+            }
+          }
+        }
+      },
+      "jagsby:potion_19": {
+        "minecraft:variant": {
+          "value": 7
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 19,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 19
+            }
+          }
+        }
+      },
+      "jagsby:potion_20": {
+        "minecraft:variant": {
+          "value": 7
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 20,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 20
+            }
+          }
+        }
+      },
+      "jagsby:potion_21": {
+        "minecraft:variant": {
+          "value": 8
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 21,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 21
+            }
+          }
+        }
+      },
+      "jagsby:potion_22": {
+        "minecraft:variant": {
+          "value": 8
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 22,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 22
+            }
+          }
+        }
+      },
+      "jagsby:potion_23": {
+        "minecraft:variant": {
+          "value": 9
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 23,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 23
+            }
+          }
+        }
+      },
+      "jagsby:potion_24": {
+        "minecraft:variant": {
+          "value": 9
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 24,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 24
+            }
+          }
+        }
+      },
+      "jagsby:potion_25": {
+        "minecraft:variant": {
+          "value": 10
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 25,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 25
+            }
+          }
+        }
+      },
+      "jagsby:potion_26": {
+        "minecraft:variant": {
+          "value": 10
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 26,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 26
+            }
+          }
+        }
+      },
+      "jagsby:potion_27": {
+        "minecraft:variant": {
+          "value": 10
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 27,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 27
+            }
+          }
+        }
+      },
+      "jagsby:potion_28": {
+        "minecraft:variant": {
+          "value": 11
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 28,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 28
+            }
+          }
+        }
+      },
+      "jagsby:potion_29": {
+        "minecraft:variant": {
+          "value": 11
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 29,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 29
+            }
+          }
+        }
+      },
+      "jagsby:potion_30": {
+        "minecraft:variant": {
+          "value": 11
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 30,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 30
+            }
+          }
+        }
+      },
+      "jagsby:potion_31": {
+        "minecraft:variant": {
+          "value": 12
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 31,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 31
+            }
+          }
+        }
+      },
+      "jagsby:potion_32": {
+        "minecraft:variant": {
+          "value": 12
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 32,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 32
+            }
+          }
+        }
+      },
+      "jagsby:potion_33": {
+        "minecraft:variant": {
+          "value": 12
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 33,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 33
+            }
+          }
+        }
+      },
+      "jagsby:potion_34": {
+        "minecraft:variant": {
+          "value": 13
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 34,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 34
+            }
+          }
+        }
+      },
+      "jagsby:potion_35": {
+        "minecraft:variant": {
+          "value": 13
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 35,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 35
+            }
+          }
+        }
+      },
+      "jagsby:potion_36": {
+        "minecraft:variant": {
+          "value": 14
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 36,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 36
+            }
+          }
+        }
+      },
+      "jagsby:potion_37": {
+        "minecraft:variant": {
+          "value": 15
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 37,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 37
+            }
+          }
+        }
+      },
+      "jagsby:potion_38": {
+        "minecraft:variant": {
+          "value": 15
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 38,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 38
+            }
+          }
+        }
+      },
+      "jagsby:potion_39": {
+        "minecraft:variant": {
+          "value": 15
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 39,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 39
+            }
+          }
+        }
+      },
+      "jagsby:potion_40": {
+        "minecraft:variant": {
+          "value": 16
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 40,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 40
+            }
+          }
+        }
+      },
+      "jagsby:potion_41": {
+        "minecraft:variant": {
+          "value": 16
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 41,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 41
+            }
+          }
+        }
+      },
+      "jagsby:potion_42": {
+        "minecraft:variant": {
+          "value": 6
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 42,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 42
+            }
+          }
+        }
+      },
+      "jagsby:potion_43": {
+        "minecraft:variant": {
+          "value": 17
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 43,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 43
+            }
+          }
+        }
+      },
+      "jagsby:potion_44": {
+        "minecraft:variant": {
+          "value": 18
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 44,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 44
+            }
+          }
+        }
+      },
+      "jagsby:potion_45": {
+        "minecraft:variant": {
+          "value": 19
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 45,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 45
+            }
+          }
+        }
+      },
+      "jagsby:potion_46": {
+        "minecraft:variant": {
+          "value": 20
+        },
+        "minecraft:projectile": {
+          "angle_offset": -20,
+          "gravity": 0.05,
+          "hit_sound": "glass",
+          "power": 0.5,
+          "potion_effect": 46,
+          "isolated_physics": false,
+          "on_hit": {
+            "douse_fire": {},
+            "remove_on_hit": {},
+            "thrown_potion_effect": {
+              "effect": 46
+            }
+          }
+        }
+      },
+      "jagsby:expire": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "projectile",
+          "splash_potion"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:physics": {},
+      "minecraft:timer": {
+        "time": 10,
+        "looping": false,
+        "time_down_event": {
+          "event": "jagsby:expire",
+          "target": "self"
+        }
+      }
+    },
+    "events": {
+      "jagsby:potion_0": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_0"
+          ]
+        }
+      },
+      "jagsby:potion_1": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_1"
+          ]
+        }
+      },
+      "jagsby:potion_2": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_2"
+          ]
+        }
+      },
+      "jagsby:potion_3": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_3"
+          ]
+        }
+      },
+      "jagsby:potion_4": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_4"
+          ]
+        }
+      },
+      "jagsby:potion_5": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_5"
+          ]
+        }
+      },
+      "jagsby:potion_6": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_6"
+          ]
+        }
+      },
+      "jagsby:potion_7": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_7"
+          ]
+        }
+      },
+      "jagsby:potion_8": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_8"
+          ]
+        }
+      },
+      "jagsby:potion_9": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_9"
+          ]
+        }
+      },
+      "jagsby:potion_10": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_10"
+          ]
+        }
+      },
+      "jagsby:potion_11": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_11"
+          ]
+        }
+      },
+      "jagsby:potion_12": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_12"
+          ]
+        }
+      },
+      "jagsby:potion_13": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_13"
+          ]
+        }
+      },
+      "jagsby:potion_14": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_14"
+          ]
+        }
+      },
+      "jagsby:potion_15": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_15"
+          ]
+        }
+      },
+      "jagsby:potion_16": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_16"
+          ]
+        }
+      },
+      "jagsby:potion_17": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_17"
+          ]
+        }
+      },
+      "jagsby:potion_18": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_18"
+          ]
+        }
+      },
+      "jagsby:potion_19": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_19"
+          ]
+        }
+      },
+      "jagsby:potion_20": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_20"
+          ]
+        }
+      },
+      "jagsby:potion_21": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_21"
+          ]
+        }
+      },
+      "jagsby:potion_22": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_22"
+          ]
+        }
+      },
+      "jagsby:potion_23": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_23"
+          ]
+        }
+      },
+      "jagsby:potion_24": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_24"
+          ]
+        }
+      },
+      "jagsby:potion_25": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_25"
+          ]
+        }
+      },
+      "jagsby:potion_26": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_26"
+          ]
+        }
+      },
+      "jagsby:potion_27": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_27"
+          ]
+        }
+      },
+      "jagsby:potion_28": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_28"
+          ]
+        }
+      },
+      "jagsby:potion_29": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_29"
+          ]
+        }
+      },
+      "jagsby:potion_30": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_30"
+          ]
+        }
+      },
+      "jagsby:potion_31": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_31"
+          ]
+        }
+      },
+      "jagsby:potion_32": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_32"
+          ]
+        }
+      },
+      "jagsby:potion_33": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_33"
+          ]
+        }
+      },
+      "jagsby:potion_34": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_34"
+          ]
+        }
+      },
+      "jagsby:potion_35": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_35"
+          ]
+        }
+      },
+      "jagsby:potion_36": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_36"
+          ]
+        }
+      },
+      "jagsby:potion_37": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_37"
+          ]
+        }
+      },
+      "jagsby:potion_38": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_38"
+          ]
+        }
+      },
+      "jagsby:potion_39": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_39"
+          ]
+        }
+      },
+      "jagsby:potion_40": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_40"
+          ]
+        }
+      },
+      "jagsby:potion_41": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_41"
+          ]
+        }
+      },
+      "jagsby:potion_42": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_42"
+          ]
+        }
+      },
+      "jagsby:potion_43": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_43"
+          ]
+        }
+      },
+      "jagsby:potion_44": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_44"
+          ]
+        }
+      },
+      "jagsby:potion_45": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_45"
+          ]
+        }
+      },
+      "jagsby:potion_46": {
+        "add": {
+          "component_groups": [
+            "jagsby:potion_46"
+          ]
+        }
+      },
+      "jagsby:expire": {
+        "add": {
+          "component_groups": [
+            "jagsby:expire"
+          ]
+        }
+      }
+    }
+  }
+}

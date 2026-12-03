@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.jagsby.pouch_potion": {
+      "arrays": {
+        "textures": {
+          "Array.bottles": [
+            "Texture.bottle_0",
+            "Texture.bottle_1",
+            "Texture.bottle_2",
+            "Texture.bottle_3",
+            "Texture.bottle_4",
+            "Texture.bottle_5",
+            "Texture.bottle_6",
+            "Texture.bottle_7",
+            "Texture.bottle_8",
+            "Texture.bottle_9",
+            "Texture.bottle_10",
+            "Texture.bottle_11",
+            "Texture.bottle_12",
+            "Texture.bottle_13",
+            "Texture.bottle_14",
+            "Texture.bottle_15",
+            "Texture.bottle_16",
+            "Texture.bottle_17",
+            "Texture.bottle_18",
+            "Texture.bottle_19",
+            "Texture.bottle_20"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.bottles[query.variant]",
+        "Texture.enchanted"
+      ],
+      "filter_lighting": true
+    }
+  }
+}

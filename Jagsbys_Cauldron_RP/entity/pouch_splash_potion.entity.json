@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "jagsby:pouch_splash_potion",
+      "materials": {
+        "default": "splash_potion_enchanted"
+      },
+      "textures": {
+        "bottle_0": "textures/items/potion_bottle_splash",
+        "bottle_1": "textures/items/potion_bottle_splash_nightVision",
+        "bottle_2": "textures/items/potion_bottle_splash_invisibility",
+        "bottle_3": "textures/items/potion_bottle_splash_jump",
+        "bottle_4": "textures/items/potion_bottle_splash_fireResistance",
+        "bottle_5": "textures/items/potion_bottle_splash_moveSpeed",
+        "bottle_6": "textures/items/potion_bottle_splash_moveSlowdown",
+        "bottle_7": "textures/items/potion_bottle_splash_waterBreathing",
+        "bottle_8": "textures/items/potion_bottle_splash_heal",
+        "bottle_9": "textures/items/potion_bottle_splash_harm",
+        "bottle_10": "textures/items/potion_bottle_splash_poison",
+        "bottle_11": "textures/items/potion_bottle_splash_regeneration",
+        "bottle_12": "textures/items/potion_bottle_splash_damageBoost",
+        "bottle_13": "textures/items/potion_bottle_splash_weakness",
+        "bottle_14": "textures/items/potion_bottle_splash_wither",
+        "bottle_15": "textures/items/potion_bottle_splash_turtleMaster",
+        "bottle_16": "textures/items/potion_bottle_splash_slowFall",
+        "bottle_17": "textures/items/potion_bottle_splash_windCharged",
+        "bottle_18": "textures/items/potion_bottle_splash_weaving",
+        "bottle_19": "textures/items/potion_bottle_splash_oozing",
+        "bottle_20": "textures/items/potion_bottle_splash_infested",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.item_sprite"
+      },
+      "render_controllers": [
+        "controller.render.jagsby.pouch_potion"
+      ],
+      "animations": {
+        "flying": "animation.actor.billboard"
+      },
+      "scripts": {
+        "animate": [
+          "flying"
+        ]
+      }
+    }
+  }
+}
