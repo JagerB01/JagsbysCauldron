@@ -50,12 +50,8 @@ assert components["minecraft:collision_box"]["size"][1] == max(
 atlas = json.loads((RP / "textures/terrain_texture.json").read_text())["texture_data"]
 texture = components["minecraft:material_instances"]["*"]["texture"]
 assert (RP / (atlas[texture]["textures"] + ".png")).is_file()
-animation = json.loads((RP / "animations/alchemy_table.animation.json").read_text())["animations"]
 script = (BP / "scripts/modules/alchemy.js").read_text()
-swing = animation[re.search(r'const TABLE_SWING = "([^"]+)";', script)[1]]
-ticks = int(re.search(r"const TABLE_SWING_TICKS = (\d+);", script)[1])
-assert not swing["loop"] and swing["animation_length"] * 20 == ticks
-assert set(swing["bones"]) == {"rightarm", "rightitem"}
-assert all(keyframes[str(swing["animation_length"])] == [0, 0, 0]
-           for bone in swing["bones"].values() for keyframes in bone.values())
-print("PASS: Alchemy Table recipe, placement, geometry, texture and interaction animation.")
+assert components["jagsby:alchemy_workbench"] == {}
+assert 'registerCustomComponent("jagsby:alchemy_workbench"' in script
+assert "playAnimation" not in script
+print("PASS: Alchemy Table recipe, placement, geometry, texture and interaction component.")

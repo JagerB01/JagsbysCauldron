@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.40 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.40.mcaddon)
+[Download v0.0.41 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.41.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -15,7 +15,7 @@ ingot, one brewing stand, and one glass bottle in any order. Its recipe is
 always unlocked, and the table faces you when placed. The table is also
 available in the Creative Construction tab.
 
-Interact with the table to swing your hand and open its brewing screen. The top row has Base,
+Interact with the table to open its brewing screen. The top row has Base,
 Reagent, Gunpowder and Reversal. Upgrade sits beneath Gunpowder. Click any slot
 to open its dropdown on the workbench and choose an ingredient you own. Your
 choices stay on the workbench until you brew or close it. Select the first

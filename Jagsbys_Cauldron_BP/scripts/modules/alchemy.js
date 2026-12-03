@@ -5,8 +5,6 @@ import { BREWABLE_RECIPES_LABEL, brewVariants, EMPTY_INGREDIENTS, EYE, getRevers
 
 const TABLE = "jagsby:alchemy_table";
 const FORM_TITLE = "JC_ALCHEMY|Table";
-const TABLE_SWING = "animation.jagsby.alchemy_table.interact";
-const TABLE_SWING_TICKS = 8;
 const MAX_DISTANCE = 8;
 const FUEL_CAPACITY = 20;
 const BLAZE_POWDER = { id: "minecraft:blaze_powder", name: "Blaze Powder" };
@@ -146,18 +144,6 @@ function brewStatus(counts, fuel) {
 
 async function showAlchemy(player, dimension, location) {
   if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) return;
-
-  try {
-    player.playAnimation(TABLE_SWING, {
-      controller: "jagsby_alchemy_table_interact",
-      stopExpression: "query.any_animation_finished",
-    });
-    await system.waitTicks(TABLE_SWING_TICKS);
-  } catch (error) {
-    console.warn(`[Jagsby's Alchemy] Could not play the table interaction: ${error}`);
-  }
-
-  if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) return;
   const snapshot = inventorySnapshot(player);
   if (!snapshot) return;
 
@@ -211,21 +197,15 @@ world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation })
   if (brokenBlockPermutation.type.id === TABLE) clearFuel(block);
 });
 
-world.beforeEvents.playerInteractWithBlock.subscribe(event => {
-  const { player, block, isFirstEvent, itemStack } = event;
-  if (event.cancel || block.typeId !== TABLE || !isCauldronModuleActive("alchemy")) return;
-  const refueling = player.isSneaking && itemStack?.typeId === BLAZE_POWDER.id;
-  if (player.isSneaking && !refueling) return;
-  event.cancel = true;
+function runTableAction(player, block, action) {
   const playerId = player.id;
-  if (!isFirstEvent || openMenus.has(playerId)) return;
+  if (openMenus.has(playerId)) return;
 
   const { dimension, location } = block;
   openMenus.add(playerId);
   system.run(async () => {
     try {
-      if (refueling) refuel(player, dimension, location);
-      else await showAlchemy(player, dimension, location);
+      await action(player, dimension, location);
     } catch (error) {
       console.warn(`[Jagsby's Alchemy] ${error}`);
       if (player.isValid) player.sendMessage("The Alchemy Table ran into a problem.");
@@ -233,4 +213,34 @@ world.beforeEvents.playerInteractWithBlock.subscribe(event => {
       openMenus.delete(playerId);
     }
   });
+}
+
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
+  blockComponentRegistry.registerCustomComponent("jagsby:alchemy_workbench", {
+    onPlayerInteract({ block, player }) {
+      if (!player || player.isSneaking || !isCauldronModuleActive("alchemy")) return;
+      runTableAction(player, block, showAlchemy);
+    },
+  });
+});
+
+world.beforeEvents.playerInteractWithBlock.subscribe(event => {
+  const { player, block, isFirstEvent, itemStack } = event;
+  if (event.cancel || block.typeId !== TABLE || !isCauldronModuleActive("alchemy")) return;
+
+  if (player.isSneaking) {
+    if (itemStack?.typeId !== BLAZE_POWDER.id) return;
+    event.cancel = true;
+    if (isFirstEvent) runTableAction(player, block, refuel);
+    return;
+  }
+
+  // Held use repeats do not start a new menu after a player closes the first one.
+  if (!isFirstEvent) {
+    event.cancel = true;
+    return;
+  }
+
+  // Bedrock skips custom block interaction callbacks when the hand holds an empty bucket.
+  if (itemStack?.typeId === "minecraft:bucket") runTableAction(player, block, showAlchemy);
 });

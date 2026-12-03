@@ -15,13 +15,14 @@ assert.equal(planBrew({ reagent: reagent("swiftness"), reversed: true, upgrade: 
 assert.equal(planBrew({ reagent: reagent("swiftness"), splash: true, upgrade: "long" }).effectId, "minecraft:long_swiftness");
 
 let interact;
+let start;
+let workbench;
 let enabled = true;
 const pending = [];
 const responses = [];
 const close = { canceled: true };
 const messages = [];
 const forms = [];
-const openSequence = [];
 const resolved = [];
 const brewSounds = [];
 const tableFuel = new Map();
@@ -54,7 +55,6 @@ const player = {
   dimension,
   location: { x: 1, y: 64, z: 1 },
   getComponent(name) { return name === "minecraft:inventory" ? { container: inventory } : undefined; },
-  playAnimation(name) { openSequence.push(name); },
   sendMessage(message) { messages.push(message); },
 };
 
@@ -81,7 +81,6 @@ class ModalFormData {
   label(text) { this.labels.push(text); return this; }
   async show() {
     forms.push(this);
-    openSequence.push("menu");
     const response = responses.shift();
     assert.ok(response, "Unexpected form: " + this.heading);
     return typeof response === "function" ? response(this) : response;
@@ -100,8 +99,8 @@ globalThis.alchemyMocks = {
     },
   },
   system: {
+    beforeEvents: { startup: { subscribe(callback) { start = callback; } } },
     run(callback) { pending.push(callback); },
-    async waitTicks(ticks) { openSequence.push(ticks); },
   },
   Potions: {
     resolve(effectId, deliveryId) {
@@ -117,23 +116,32 @@ await import(dataModule(source("alchemy.js")
   .replace(/^import .* from "(?:@minecraft\/server(?:-ui)?|\.\.\/module_controller\.js)";\n/gm, "")
   .replace('"./alchemy/recipes.js"', JSON.stringify(recipesModule))
   .replace(/^/, "const { world, system, Potions, ModalFormData, isCauldronModuleActive } = globalThis.alchemyMocks;\n")));
+start({
+  blockComponentRegistry: {
+    registerCustomComponent(name, handlers) {
+      assert.equal(name, "jagsby:alchemy_workbench");
+      workbench = handlers;
+    },
+  },
+});
 
 function click(block = table, isFirstEvent = true, itemStack) {
   const event = { player, block, isFirstEvent, itemStack, cancel: false };
   interact(event);
+  if (!event.cancel && block === table && itemStack?.typeId !== "minecraft:bucket") {
+    workbench.onPlayerInteract({ block, player });
+  }
   return event.cancel;
 }
-async function run(response) {
+async function run(response, itemStack) {
   responses.push(response);
-  assert.equal(click(), true);
-  assert.equal(click(), true);
+  assert.equal(click(table, true, itemStack), false);
+  assert.equal(click(table, true, itemStack), false);
   assert.equal(click(table, false), true);
   assert.equal(pending.length, 1);
   const initialCount = forms.length;
-  const initialSequence = openSequence.length;
   await pending.shift()();
   assert.equal(forms.length, initialCount + 1, "All five choices must use one form.");
-  assert.deepEqual(openSequence.slice(initialSequence), ["animation.jagsby.alchemy_table.interact", 8, "menu"]);
   assert.deepEqual(responses, []);
 }
 
@@ -145,6 +153,8 @@ player.isSneaking = true;
 assert.equal(click(), false);
 player.isSneaking = false;
 assert.equal(pending.length, 0);
+await run(close, item("minecraft:stone"));
+await run(close, item("minecraft:bucket"));
 
 // An empty table charges and brews atomically, including when the reagent is also blaze powder.
 slots = [
@@ -309,4 +319,4 @@ assert.deepEqual(brewSounds, [19, 18, 17].map(fuel => ({
   name: "random.potion.brewed", location: { x: 0.5, y: 64.5, z: 0.5 }, fuel,
 })));
 assert.ok(forms.every(form => form.heading === "JC_ALCHEMY|Table"));
-console.log("PASS: one native modal per visit, inventory choices, instant brewing, atomic fuel and inventory rechecks.");
+console.log("PASS: uncancelled workbench clicks, one menu per visit, instant brewing, and separate refueling.");
