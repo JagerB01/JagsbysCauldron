@@ -91,10 +91,17 @@ bindings.push(view(`(${countChunks.join(" + ")})`, "#match_count"));
 bindings.push(view(`((${rowChunks.join(" + ")}) * (#match_count = 1))`, "#selected_row"));
 
 const previewSize = [78, 82];
-const previewControls = variants.map(({ index, plan }) => ({
+function durationText(seconds, splash) {
+  if (!seconds) return "Instant";
+  const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  return splash ? `Up to ${clock}` : clock;
+}
+
+const previewControls = variants.map(({ index, plan, splash }) => ({
   [`potion_${index}@jagsby_alchemy_preview.potion`]: {
     "$recipe_name": plan.name.replace(" of ", " of\n"),
     "$recipe_icon": plan.icon,
+    "$recipe_duration": durationText(plan.durationSeconds, splash),
     bindings: [view(`(#selected_row = ${index + 1})`, "#visible", "alchemy_recipe_lookup")],
   },
 }));
@@ -115,7 +122,8 @@ const ui = {
     controls: [
       { icon: { ...image("$recipe_icon", [24, 24], [27, 8]), layer: 5 } },
       { count: { ...label(`×${POTIONS_PER_BREW}`, [17, 8], [44, 27], .7), layer: 6 } },
-      { name: label("$recipe_name", [78, 39], [0, 43], .67) },
+      { name: label("$recipe_name", [78, 26], [0, 43], .67) },
+      { duration: label("$recipe_duration", [78, 10], [0, 71], .65) },
     ],
   },
   recipes: {

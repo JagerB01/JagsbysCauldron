@@ -13,6 +13,12 @@ assert.equal(planBrew({ reagent: reagent("strength"), reversed: true }), undefin
 assert.equal(planBrew({ reagent: reagent("poison"), reversed: true, upgrade: "long" }), undefined);
 assert.equal(planBrew({ reagent: reagent("swiftness"), reversed: true, upgrade: "strong" }).effectId, "minecraft:strong_slowness");
 assert.equal(planBrew({ reagent: reagent("swiftness"), splash: true, upgrade: "long" }).effectId, "minecraft:long_swiftness");
+assert.equal(planBrew({ reagent: reagent("swiftness") }).durationSeconds, 180);
+assert.equal(planBrew({ reagent: reagent("swiftness"), reversed: true, upgrade: "long" }).durationSeconds, 240);
+assert.equal(planBrew({ reagent: reagent("swiftness"), reversed: true, upgrade: "strong", splash: true }).durationSeconds, 15);
+assert.equal(planBrew({ reagent: reagent("regeneration"), splash: true, upgrade: "long" }).durationSeconds, 90);
+assert.equal(planBrew({ reagent: reagent("healing"), reversed: true, upgrade: "strong", splash: true }).durationSeconds, 0);
+assert.ok([...brewVariants()].every(({ plan }) => Number.isInteger(plan.durationSeconds) && plan.durationSeconds >= 0));
 
 let interact;
 let start;

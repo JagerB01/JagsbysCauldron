@@ -1250,11 +1250,11 @@
           "text": "$recipe_name",
           "size": [
             78,
-            39
+            26
           ],
           "max_size": [
             78,
-            39
+            26
           ],
           "offset": [
             0,
@@ -1262,6 +1262,33 @@
           ],
           "text_alignment": "center",
           "font_scale_factor": 0.67,
+          "color": [
+            0.93,
+            0.88,
+            0.79
+          ]
+        }
+      },
+      {
+        "duration": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "text": "$recipe_duration",
+          "size": [
+            78,
+            10
+          ],
+          "max_size": [
+            78,
+            10
+          ],
+          "offset": [
+            0,
+            71
+          ],
+          "text_alignment": "center",
+          "font_scale_factor": 0.65,
           "color": [
             0.93,
             0.88,
@@ -1290,6 +1317,7 @@
         "potion_0@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nNight Vision",
           "$recipe_icon": "textures/items/potion_bottle_nightVision",
+          "$recipe_duration": "3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1305,6 +1333,7 @@
         "potion_1@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nNight Vision",
           "$recipe_icon": "textures/items/potion_bottle_splash_nightVision",
+          "$recipe_duration": "Up to 2:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -1320,6 +1349,7 @@
         "potion_2@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nNight Vision (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_nightVision",
+          "$recipe_duration": "8:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1335,6 +1365,7 @@
         "potion_3@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nNight Vision (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_nightVision",
+          "$recipe_duration": "Up to 6:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1350,6 +1381,7 @@
         "potion_4@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nInvisibility",
           "$recipe_icon": "textures/items/potion_bottle_invisibility",
+          "$recipe_duration": "3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1365,6 +1397,7 @@
         "potion_5@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nInvisibility",
           "$recipe_icon": "textures/items/potion_bottle_splash_invisibility",
+          "$recipe_duration": "Up to 2:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -1380,6 +1413,7 @@
         "potion_6@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nInvisibility (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_invisibility",
+          "$recipe_duration": "8:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1395,6 +1429,7 @@
         "potion_7@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nInvisibility (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_invisibility",
+          "$recipe_duration": "Up to 6:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1410,6 +1445,7 @@
         "potion_8@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSwiftness",
           "$recipe_icon": "textures/items/potion_bottle_moveSpeed",
+          "$recipe_duration": "3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1425,6 +1461,7 @@
         "potion_9@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSwiftness",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSpeed",
+          "$recipe_duration": "Up to 2:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -1440,6 +1477,7 @@
         "potion_10@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSwiftness II",
           "$recipe_icon": "textures/items/potion_bottle_moveSpeed",
+          "$recipe_duration": "1:30",
           "bindings": [
             {
               "binding_type": "view",
@@ -1455,6 +1493,7 @@
         "potion_11@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSwiftness II",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSpeed",
+          "$recipe_duration": "Up to 1:07",
           "bindings": [
             {
               "binding_type": "view",
@@ -1470,6 +1509,7 @@
         "potion_12@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSwiftness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_moveSpeed",
+          "$recipe_duration": "8:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1485,6 +1525,7 @@
         "potion_13@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSwiftness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSpeed",
+          "$recipe_duration": "Up to 6:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1500,6 +1541,7 @@
         "potion_14@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSlowness",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
+          "$recipe_duration": "1:30",
           "bindings": [
             {
               "binding_type": "view",
@@ -1515,6 +1557,7 @@
         "potion_15@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSlowness",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
+          "$recipe_duration": "Up to 1:07",
           "bindings": [
             {
               "binding_type": "view",
@@ -1530,6 +1573,7 @@
         "potion_16@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSlowness IV",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
+          "$recipe_duration": "0:20",
           "bindings": [
             {
               "binding_type": "view",
@@ -1545,6 +1589,7 @@
         "potion_17@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSlowness IV",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
+          "$recipe_duration": "Up to 0:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -1560,6 +1605,7 @@
         "potion_18@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSlowness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
+          "$recipe_duration": "4:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1575,6 +1621,7 @@
         "potion_19@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSlowness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
+          "$recipe_duration": "Up to 3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1590,6 +1637,7 @@
         "potion_20@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nStrength",
           "$recipe_icon": "textures/items/potion_bottle_damageBoost",
+          "$recipe_duration": "3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1605,6 +1653,7 @@
         "potion_21@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nStrength",
           "$recipe_icon": "textures/items/potion_bottle_splash_damageBoost",
+          "$recipe_duration": "Up to 2:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -1620,6 +1669,7 @@
         "potion_22@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nStrength II",
           "$recipe_icon": "textures/items/potion_bottle_damageBoost",
+          "$recipe_duration": "1:30",
           "bindings": [
             {
               "binding_type": "view",
@@ -1635,6 +1685,7 @@
         "potion_23@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nStrength II",
           "$recipe_icon": "textures/items/potion_bottle_splash_damageBoost",
+          "$recipe_duration": "Up to 1:07",
           "bindings": [
             {
               "binding_type": "view",
@@ -1650,6 +1701,7 @@
         "potion_24@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nStrength (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_damageBoost",
+          "$recipe_duration": "8:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1665,6 +1717,7 @@
         "potion_25@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nStrength (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_damageBoost",
+          "$recipe_duration": "Up to 6:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1680,6 +1733,7 @@
         "potion_26@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nFire Resistance",
           "$recipe_icon": "textures/items/potion_bottle_fireResistance",
+          "$recipe_duration": "3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1695,6 +1749,7 @@
         "potion_27@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nFire Resistance",
           "$recipe_icon": "textures/items/potion_bottle_splash_fireResistance",
+          "$recipe_duration": "Up to 2:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -1710,6 +1765,7 @@
         "potion_28@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nFire Resistance (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_fireResistance",
+          "$recipe_duration": "8:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1725,6 +1781,7 @@
         "potion_29@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nFire Resistance (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_fireResistance",
+          "$recipe_duration": "Up to 6:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1740,6 +1797,7 @@
         "potion_30@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nHealing",
           "$recipe_icon": "textures/items/potion_bottle_heal",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -1755,6 +1813,7 @@
         "potion_31@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nHealing",
           "$recipe_icon": "textures/items/potion_bottle_splash_heal",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -1770,6 +1829,7 @@
         "potion_32@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nHealing II",
           "$recipe_icon": "textures/items/potion_bottle_heal",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -1785,6 +1845,7 @@
         "potion_33@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nHealing II",
           "$recipe_icon": "textures/items/potion_bottle_splash_heal",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -1800,6 +1861,7 @@
         "potion_34@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nHarming",
           "$recipe_icon": "textures/items/potion_bottle_harm",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -1815,6 +1877,7 @@
         "potion_35@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nHarming",
           "$recipe_icon": "textures/items/potion_bottle_splash_harm",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -1830,6 +1893,7 @@
         "potion_36@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nHarming II",
           "$recipe_icon": "textures/items/potion_bottle_harm",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -1845,6 +1909,7 @@
         "potion_37@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nHarming II",
           "$recipe_icon": "textures/items/potion_bottle_splash_harm",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -1860,6 +1925,7 @@
         "potion_38@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nRegeneration",
           "$recipe_icon": "textures/items/potion_bottle_regeneration",
+          "$recipe_duration": "0:45",
           "bindings": [
             {
               "binding_type": "view",
@@ -1875,6 +1941,7 @@
         "potion_39@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nRegeneration",
           "$recipe_icon": "textures/items/potion_bottle_splash_regeneration",
+          "$recipe_duration": "Up to 0:33",
           "bindings": [
             {
               "binding_type": "view",
@@ -1890,6 +1957,7 @@
         "potion_40@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nRegeneration II",
           "$recipe_icon": "textures/items/potion_bottle_regeneration",
+          "$recipe_duration": "0:22",
           "bindings": [
             {
               "binding_type": "view",
@@ -1905,6 +1973,7 @@
         "potion_41@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nRegeneration II",
           "$recipe_icon": "textures/items/potion_bottle_splash_regeneration",
+          "$recipe_duration": "Up to 0:16",
           "bindings": [
             {
               "binding_type": "view",
@@ -1920,6 +1989,7 @@
         "potion_42@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nRegeneration (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_regeneration",
+          "$recipe_duration": "2:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -1935,6 +2005,7 @@
         "potion_43@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nRegeneration (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_regeneration",
+          "$recipe_duration": "Up to 1:30",
           "bindings": [
             {
               "binding_type": "view",
@@ -1950,6 +2021,7 @@
         "potion_44@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nPoison",
           "$recipe_icon": "textures/items/potion_bottle_poison",
+          "$recipe_duration": "0:45",
           "bindings": [
             {
               "binding_type": "view",
@@ -1965,6 +2037,7 @@
         "potion_45@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nPoison",
           "$recipe_icon": "textures/items/potion_bottle_splash_poison",
+          "$recipe_duration": "Up to 0:33",
           "bindings": [
             {
               "binding_type": "view",
@@ -1980,6 +2053,7 @@
         "potion_46@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nPoison II",
           "$recipe_icon": "textures/items/potion_bottle_poison",
+          "$recipe_duration": "0:22",
           "bindings": [
             {
               "binding_type": "view",
@@ -1995,6 +2069,7 @@
         "potion_47@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nPoison II",
           "$recipe_icon": "textures/items/potion_bottle_splash_poison",
+          "$recipe_duration": "Up to 0:16",
           "bindings": [
             {
               "binding_type": "view",
@@ -2010,6 +2085,7 @@
         "potion_48@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nPoison (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_poison",
+          "$recipe_duration": "2:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2025,6 +2101,7 @@
         "potion_49@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nPoison (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_poison",
+          "$recipe_duration": "Up to 1:30",
           "bindings": [
             {
               "binding_type": "view",
@@ -2040,6 +2117,7 @@
         "potion_50@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nHarming",
           "$recipe_icon": "textures/items/potion_bottle_harm",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -2055,6 +2133,7 @@
         "potion_51@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nHarming",
           "$recipe_icon": "textures/items/potion_bottle_splash_harm",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -2070,6 +2149,7 @@
         "potion_52@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nHarming II",
           "$recipe_icon": "textures/items/potion_bottle_harm",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -2085,6 +2165,7 @@
         "potion_53@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nHarming II",
           "$recipe_icon": "textures/items/potion_bottle_splash_harm",
+          "$recipe_duration": "Instant",
           "bindings": [
             {
               "binding_type": "view",
@@ -2100,6 +2181,7 @@
         "potion_54@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nLeaping",
           "$recipe_icon": "textures/items/potion_bottle_jump",
+          "$recipe_duration": "3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2115,6 +2197,7 @@
         "potion_55@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nLeaping",
           "$recipe_icon": "textures/items/potion_bottle_splash_jump",
+          "$recipe_duration": "Up to 2:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -2130,6 +2213,7 @@
         "potion_56@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nLeaping II",
           "$recipe_icon": "textures/items/potion_bottle_jump",
+          "$recipe_duration": "1:30",
           "bindings": [
             {
               "binding_type": "view",
@@ -2145,6 +2229,7 @@
         "potion_57@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nLeaping II",
           "$recipe_icon": "textures/items/potion_bottle_splash_jump",
+          "$recipe_duration": "Up to 1:07",
           "bindings": [
             {
               "binding_type": "view",
@@ -2160,6 +2245,7 @@
         "potion_58@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nLeaping (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_jump",
+          "$recipe_duration": "8:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2175,6 +2261,7 @@
         "potion_59@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nLeaping (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_jump",
+          "$recipe_duration": "Up to 6:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2190,6 +2277,7 @@
         "potion_60@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSlowness",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
+          "$recipe_duration": "1:30",
           "bindings": [
             {
               "binding_type": "view",
@@ -2205,6 +2293,7 @@
         "potion_61@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSlowness",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
+          "$recipe_duration": "Up to 1:07",
           "bindings": [
             {
               "binding_type": "view",
@@ -2220,6 +2309,7 @@
         "potion_62@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSlowness IV",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
+          "$recipe_duration": "0:20",
           "bindings": [
             {
               "binding_type": "view",
@@ -2235,6 +2325,7 @@
         "potion_63@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSlowness IV",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
+          "$recipe_duration": "Up to 0:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -2250,6 +2341,7 @@
         "potion_64@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSlowness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
+          "$recipe_duration": "4:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2265,6 +2357,7 @@
         "potion_65@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSlowness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
+          "$recipe_duration": "Up to 3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2280,6 +2373,7 @@
         "potion_66@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nWater Breathing",
           "$recipe_icon": "textures/items/potion_bottle_waterBreathing",
+          "$recipe_duration": "3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2295,6 +2389,7 @@
         "potion_67@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nWater Breathing",
           "$recipe_icon": "textures/items/potion_bottle_splash_waterBreathing",
+          "$recipe_duration": "Up to 2:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -2310,6 +2405,7 @@
         "potion_68@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nWater Breathing (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_waterBreathing",
+          "$recipe_duration": "8:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2325,6 +2421,7 @@
         "potion_69@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nWater Breathing (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_waterBreathing",
+          "$recipe_duration": "Up to 6:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2340,6 +2437,7 @@
         "potion_70@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSlow Falling",
           "$recipe_icon": "textures/items/potion_bottle_slowFall",
+          "$recipe_duration": "1:30",
           "bindings": [
             {
               "binding_type": "view",
@@ -2355,6 +2453,7 @@
         "potion_71@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSlow Falling",
           "$recipe_icon": "textures/items/potion_bottle_splash_slowFall",
+          "$recipe_duration": "Up to 1:07",
           "bindings": [
             {
               "binding_type": "view",
@@ -2370,6 +2469,7 @@
         "potion_72@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nSlow Falling (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_slowFall",
+          "$recipe_duration": "4:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2385,6 +2485,7 @@
         "potion_73@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nSlow Falling (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_slowFall",
+          "$recipe_duration": "Up to 3:00",
           "bindings": [
             {
               "binding_type": "view",
@@ -2400,6 +2501,7 @@
         "potion_74@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nthe Turtle Master",
           "$recipe_icon": "textures/items/potion_bottle_turtleMaster",
+          "$recipe_duration": "0:20",
           "bindings": [
             {
               "binding_type": "view",
@@ -2415,6 +2517,7 @@
         "potion_75@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nthe Turtle Master",
           "$recipe_icon": "textures/items/potion_bottle_splash_turtleMaster",
+          "$recipe_duration": "Up to 0:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -2430,6 +2533,7 @@
         "potion_76@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nthe Turtle Master II",
           "$recipe_icon": "textures/items/potion_bottle_turtleMaster",
+          "$recipe_duration": "0:20",
           "bindings": [
             {
               "binding_type": "view",
@@ -2445,6 +2549,7 @@
         "potion_77@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nthe Turtle Master II",
           "$recipe_icon": "textures/items/potion_bottle_splash_turtleMaster",
+          "$recipe_duration": "Up to 0:15",
           "bindings": [
             {
               "binding_type": "view",
@@ -2460,6 +2565,7 @@
         "potion_78@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Potion of\nthe Turtle Master (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_turtleMaster",
+          "$recipe_duration": "0:40",
           "bindings": [
             {
               "binding_type": "view",
@@ -2475,6 +2581,7 @@
         "potion_79@jagsby_alchemy_preview.potion": {
           "$recipe_name": "Splash Potion of\nthe Turtle Master (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_turtleMaster",
+          "$recipe_duration": "Up to 0:30",
           "bindings": [
             {
               "binding_type": "view",

@@ -12,21 +12,22 @@ export const REAGENTS = [
   { id: "minecraft:turtle_helmet", name: "Turtle Shell", effect: "turtle_master" },
 ];
 
+// Vanilla Bedrock drinkable potion durations in seconds. Healing and harming are instant.
 const EFFECTS = {
-  nightvision: { name: "Night Vision", long: true, reversal: "invisibility" },
-  invisibility: { name: "Invisibility", long: true },
-  swiftness: { name: "Swiftness", long: true, strong: "II", reversal: "slowness" },
-  strength: { name: "Strength", long: true, strong: "II" },
-  fire_resistance: { name: "Fire Resistance", long: true },
-  healing: { name: "Healing", strong: "II", reversal: "harming" },
-  harming: { name: "Harming", strong: "II" },
-  regeneration: { name: "Regeneration", long: true, strong: "II" },
-  poison: { name: "Poison", long: true, strong: "II", reversal: "harming" },
-  leaping: { name: "Leaping", long: true, strong: "II", reversal: "slowness" },
-  slowness: { name: "Slowness", long: true, strong: "IV" },
-  water_breathing: { name: "Water Breathing", long: true },
-  slow_falling: { name: "Slow Falling", long: true },
-  turtle_master: { name: "the Turtle Master", long: true, strong: "II" },
+  nightvision: { name: "Night Vision", duration: 180, long: 480, reversal: "invisibility" },
+  invisibility: { name: "Invisibility", duration: 180, long: 480 },
+  swiftness: { name: "Swiftness", duration: 180, long: 480, strong: "II", strongDuration: 90, reversal: "slowness" },
+  strength: { name: "Strength", duration: 180, long: 480, strong: "II", strongDuration: 90 },
+  fire_resistance: { name: "Fire Resistance", duration: 180, long: 480 },
+  healing: { name: "Healing", duration: 0, strong: "II", strongDuration: 0, reversal: "harming" },
+  harming: { name: "Harming", duration: 0, strong: "II", strongDuration: 0 },
+  regeneration: { name: "Regeneration", duration: 45, long: 120, strong: "II", strongDuration: 22 },
+  poison: { name: "Poison", duration: 45, long: 120, strong: "II", strongDuration: 22, reversal: "harming" },
+  leaping: { name: "Leaping", duration: 180, long: 480, strong: "II", strongDuration: 90, reversal: "slowness" },
+  slowness: { name: "Slowness", duration: 90, long: 240, strong: "IV", strongDuration: 20 },
+  water_breathing: { name: "Water Breathing", duration: 180, long: 480 },
+  slow_falling: { name: "Slow Falling", duration: 90, long: 240 },
+  turtle_master: { name: "the Turtle Master", duration: 20, long: 40, strong: "II", strongDuration: 20 },
 };
 
 const POTION_TEXTURES = {
@@ -70,11 +71,13 @@ export function planBrew({ reagent, splash, upgrade, reversed }) {
   const prefix = splash ? "Splash Potion" : "Potion";
   const extended = upgrade === "long" ? " (Extended)" : "";
   const tier = upgrade === "strong" ? ` ${potion.strong}` : "";
+  const duration = upgrade === "long" ? potion.long : upgrade === "strong" ? potion.strongDuration : potion.duration;
   return {
     name: `${prefix} of ${potion.name}${tier}${extended}`,
     effectId: `minecraft:${upgrade ? `${upgrade}_` : ""}${effect}`,
     deliveryId: splash ? "ThrownSplash" : "Consume",
     icon: `textures/items/potion_bottle_${splash ? "splash_" : ""}${POTION_TEXTURES[effect]}`,
+    durationSeconds: splash ? Math.floor(duration * 0.75) : duration,
     requirements,
   };
 }

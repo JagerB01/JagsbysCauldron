@@ -63,8 +63,10 @@ potion = {name: value for control in preview["potion"]["controls"] for name, val
 assert preview["potion"]["visible"] is False
 assert potion["count"]["text"] == "×3"
 name_bottom = potion["name"]["offset"][1] + potion["name"]["size"][1]
-assert name_bottom <= height
-assert viewport["offset"][1] + name_bottom < result["brew@jagsby_alchemy.brew_button"]["offset"][1]
+duration_top = potion["duration"]["offset"][1]
+duration_bottom = duration_top + potion["duration"]["size"][1]
+assert name_bottom <= duration_top < duration_bottom <= height
+assert viewport["offset"][1] + duration_bottom < result["brew@jagsby_alchemy.brew_button"]["offset"][1]
 lookup = preview["lookup"]
 assert lookup["property_bag"]["#selected_row"] == 0
 assert lookup["bindings"][-1]["target_property_name"] == "#selected_row"
@@ -73,6 +75,7 @@ matches = {binding["target_property_name"]: binding for binding in lookup["bindi
 selection_keys = set()
 prefixes = {}
 recipe_examples = {}
+duration_examples = {}
 for index, control in enumerate(viewport["controls"]):
     row = control[f"potion_{index}@jagsby_alchemy_preview.potion"]
     assert "offset" not in row
@@ -91,11 +94,17 @@ for index, control in enumerate(viewport["controls"]):
         prefixes.setdefault(field, set()).add(match[2])
     assert clauses[5] == f"(not ((#available - '|{index}|') = #available))"
     recipe_examples[row["$recipe_name"]] = row["$recipe_icon"]
+    duration = row["$recipe_duration"]
+    assert re.fullmatch(r"Instant|(?:Up to )?\d+:[0-5]\d", duration)
+    duration_examples[row["$recipe_name"]] = duration
 for field_prefixes in prefixes.values():
     assert all(not name.startswith(other) for name in field_prefixes for other in field_prefixes - {name})
 assert recipe_examples["Potion of\nSwiftness"] == "textures/items/potion_bottle_moveSpeed"
 assert recipe_examples["Splash Potion of\nInvisibility"] == "textures/items/potion_bottle_splash_invisibility"
 assert recipe_examples["Splash Potion of\nStrength"] == "textures/items/potion_bottle_splash_damageBoost"
+assert duration_examples["Potion of\nSwiftness (Extended)"] == "8:00"
+assert duration_examples["Splash Potion of\nSlowness IV"] == "Up to 0:15"
+assert duration_examples["Splash Potion of\nHarming II"] == "Instant"
 for level in range(21):
     assert (RP / f"textures/ui/jagsby_alchemy/fuel_{level}.png").is_file()
 
