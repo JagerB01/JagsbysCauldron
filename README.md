@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.38 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.38.mcaddon)
+[Download v0.0.39 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.39.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -25,8 +25,9 @@ dust for potency or redstone for duration. Fermented spider eye reverses
 supported effects before the upgrade is applied.
 
 The output slot previews the potion and the fuel meter shows the remaining
-charges. Brew delivers the potion instantly and uses one blaze powder to
-charge an empty table for 20 brews. Sneak to place blocks against the table.
+charges. Brew delivers the potion instantly and plays the vanilla brewing
+sound. An empty table uses one blaze powder to charge for 20 brews. Sneak to
+place blocks against the table.
 
 With MineScape and Frontier active, put Cauldron above Frontier in the
 **Resource Packs** stack. This lets Cauldron route the Alchemy Table through

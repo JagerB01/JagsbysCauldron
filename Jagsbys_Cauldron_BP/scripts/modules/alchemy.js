@@ -78,7 +78,7 @@ function commitBrew({ inventory, slots }, changes, key, fuel) {
   }
 }
 
-function brew(player, plan, key) {
+function brew(player, plan, key, location) {
   const fuel = fuelLevel(key);
   const snapshot = inventorySnapshot(player);
   if (!snapshot) return "Your inventory is unavailable.";
@@ -89,6 +89,13 @@ function brew(player, plan, key) {
   if (outputSlot === -1) return "Make room in your inventory for the potion.";
   changes.set(outputSlot, Potions.resolve(plan.effectId, plan.deliveryId));
   commitBrew(snapshot, changes, key, (fuel || FUEL_CAPACITY) - 1);
+  try {
+    player.dimension.playSound("random.potion.brewed", {
+      x: location.x + 0.5, y: location.y + 0.5, z: location.z + 0.5,
+    });
+  } catch (error) {
+    console.warn(`[Jagsby's Alchemy] Could not play the brewing sound: ${error}`);
+  }
   return `Brewed ${plan.name}.`;
 }
 
@@ -165,7 +172,7 @@ async function showAlchemy(player, dimension, location) {
   else if (upgrade && !getUpgrades(reagent, reversed).includes(upgrade)) message = "This potion does not support that upgrade.";
   else {
     const plan = planBrew({ reagent, splash, reversed, upgrade });
-    message = brew(player, plan, key);
+    message = brew(player, plan, key, location);
   }
   player.sendMessage(message);
 }

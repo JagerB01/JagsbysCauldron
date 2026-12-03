@@ -23,12 +23,14 @@ const messages = [];
 const forms = [];
 const openSequence = [];
 const resolved = [];
+const brewSounds = [];
 const tableFuel = new Map();
 const blockChanged = {};
 const storageKey = "jagsby:alchemy_fuel:minecraft:overworld:0,64,0";
 const dimension = {
   id: "minecraft:overworld",
   getBlock: () => table,
+  playSound(name, location) { brewSounds.push({ name, location, fuel: tableFuel.get(storageKey) }); },
 };
 const table = { typeId: "jagsby:alchemy_table", dimension, location: { x: 0, y: 64, z: 0 } };
 let slots = [];
@@ -265,5 +267,8 @@ await run({ formValues: [1, 1, 0, 0, 1] });
 assert.match(messages.at(-1), /does not support that upgrade/);
 assert.deepEqual(ids(), incompatible);
 
+assert.deepEqual(brewSounds, [19, 18, 17].map(fuel => ({
+  name: "random.potion.brewed", location: { x: 0.5, y: 64.5, z: 0.5 }, fuel,
+})));
 assert.ok(forms.every(form => form.heading === "JC_ALCHEMY|Table"));
 console.log("PASS: one native modal per visit, inventory choices, instant brewing, atomic fuel and inventory rechecks.");
