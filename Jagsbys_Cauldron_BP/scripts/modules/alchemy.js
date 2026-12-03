@@ -5,6 +5,8 @@ import { EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, REAGENTS, UPGRADES,
 
 const TABLE = "jagsby:alchemy_table";
 const FORM_TITLE = "JC_ALCHEMY|Table";
+const TABLE_SWING = "animation.jagsby.alchemy_table.interact";
+const TABLE_SWING_TICKS = 4;
 const MAX_DISTANCE = 8;
 const FUEL_CAPACITY = 20;
 const BLAZE_POWDER = { id: "minecraft:blaze_powder", name: "Blaze Powder" };
@@ -117,6 +119,18 @@ function brewStatus(counts, fuel) {
 }
 
 async function showAlchemy(player, dimension, location) {
+  if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) return;
+
+  try {
+    player.playAnimation(TABLE_SWING, {
+      controller: "jagsby_alchemy_table_interact",
+      stopExpression: "query.any_animation_finished",
+    });
+    await system.waitTicks(TABLE_SWING_TICKS);
+  } catch (error) {
+    console.warn(`[Jagsby's Alchemy] Could not play the table interaction: ${error}`);
+  }
+
   if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) return;
   const snapshot = inventorySnapshot(player);
   if (!snapshot) return;

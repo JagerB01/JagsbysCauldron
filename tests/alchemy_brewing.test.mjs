@@ -21,6 +21,7 @@ const responses = [];
 const close = { canceled: true };
 const messages = [];
 const forms = [];
+const openSequence = [];
 const resolved = [];
 const tableFuel = new Map();
 const blockChanged = {};
@@ -50,6 +51,7 @@ const player = {
   dimension,
   location: { x: 1, y: 64, z: 1 },
   getComponent(name) { return name === "minecraft:inventory" ? { container: inventory } : undefined; },
+  playAnimation(name) { openSequence.push(name); },
   sendMessage(message) { messages.push(message); },
 };
 
@@ -76,6 +78,7 @@ class ModalFormData {
   label(text) { this.labels.push(text); return this; }
   async show() {
     forms.push(this);
+    openSequence.push("menu");
     const response = responses.shift();
     assert.ok(response, "Unexpected form: " + this.heading);
     return typeof response === "function" ? response(this) : response;
@@ -93,7 +96,10 @@ globalThis.alchemyMocks = {
       else tableFuel.set(key, value);
     },
   },
-  system: { run(callback) { pending.push(callback); } },
+  system: {
+    run(callback) { pending.push(callback); },
+    async waitTicks(ticks) { openSequence.push(ticks); },
+  },
   Potions: {
     resolve(effectId, deliveryId) {
       resolved.push({ effectId, deliveryId });
@@ -121,8 +127,10 @@ async function run(response) {
   assert.equal(click(table, false), true);
   assert.equal(pending.length, 1);
   const initialCount = forms.length;
+  const initialSequence = openSequence.length;
   await pending.shift()();
   assert.equal(forms.length, initialCount + 1, "All five choices must use one form.");
+  assert.deepEqual(openSequence.slice(initialSequence), ["animation.jagsby.alchemy_table.interact", 4, "menu"]);
   assert.deepEqual(responses, []);
 }
 
