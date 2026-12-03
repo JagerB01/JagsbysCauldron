@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const recipeSource = new URL("../Jagsbys_Cauldron_BP/scripts/modules/alchemy/recipes.js", import.meta.url);
 const output = new URL("../Jagsbys_Cauldron_RP/ui/jagsby_alchemy_preview.json", import.meta.url);
 const source = Buffer.from(readFileSync(recipeSource)).toString("base64");
-const { brewVariants, EMPTY_INGREDIENTS, EYE, GUNPOWDER, REAGENTS, UPGRADES, WART } = await import(`data:text/javascript;base64,${source}`);
+const { brewVariants, EMPTY_INGREDIENTS, EYE, GUNPOWDER, POTIONS_PER_BREW, REAGENTS, UPGRADES, WART } = await import(`data:text/javascript;base64,${source}`);
 
 const anchor = { anchor_from: "top_left", anchor_to: "top_left" };
 const image = (texture, size, offset) => ({
@@ -90,11 +90,9 @@ property_bag["#match_count"] = property_bag["#selected_row"] = 0;
 bindings.push(view(`(${countChunks.join(" + ")})`, "#match_count"));
 bindings.push(view(`((${rowChunks.join(" + ")}) * (#match_count = 1))`, "#selected_row"));
 
-const rowSize = [78, 82];
-const rowHeight = rowSize[1];
-const rowControls = variants.map(({ index, plan }) => ({
+const previewSize = [78, 82];
+const previewControls = variants.map(({ index, plan }) => ({
   [`potion_${index}@jagsby_alchemy_preview.potion`]: {
-    offset: [0, (index + 1) * rowHeight],
     "$recipe_name": plan.name.replace(" of ", " of\n"),
     "$recipe_icon": plan.icon,
     bindings: [view(`(#selected_row = ${index + 1})`, "#visible", "alchemy_recipe_lookup")],
@@ -113,22 +111,16 @@ const ui = {
   ingredient_icons: { type: "panel", ...anchor, layer: 5, size: [44, 62], clips_children: true, controls: ingredientControls },
   lookup: { type: "panel", size: [0, 0], property_bag, bindings },
   potion: {
-    type: "panel", ...anchor, size: rowSize, visible: false,
+    type: "panel", ...anchor, size: previewSize, visible: false,
     controls: [
       { icon: { ...image("$recipe_icon", [24, 24], [27, 8]), layer: 5 } },
+      { count: { ...label(`×${POTIONS_PER_BREW}`, [17, 8], [44, 27], .7), layer: 6 } },
       { name: label("$recipe_name", [78, 39], [0, 43], .67) },
     ],
   },
   recipes: {
-    type: "panel", ...anchor, layer: 10, offset: [0, 12], size: rowSize, clips_children: true,
-    controls: [{
-      rows: {
-        type: "panel", ...anchor, size: [rowSize[0], rowHeight * (variants.length + 1)],
-        use_anchored_offset: true, property_bag: { "#anchored_offset_value_y": 0 },
-        bindings: [view(`(0 - (#selected_row * ${rowHeight}))`, "#anchored_offset_value_y", "alchemy_recipe_lookup")],
-        controls: rowControls,
-      },
-    }],
+    type: "panel", ...anchor, layer: 10, offset: [0, 12], size: previewSize, clips_children: true,
+    controls: previewControls,
   },
 };
 const json = JSON.stringify(ui, null, 2) + "\n";

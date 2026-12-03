@@ -59,10 +59,9 @@ preview = json.loads((UI / "jagsby_alchemy_preview.json").read_text())
 viewport = preview["recipes"]
 assert viewport["clips_children"]
 height = viewport["size"][1]
-rows = viewport["controls"][0]["rows"]
-assert rows["use_anchored_offset"]
-assert rows["bindings"][0]["source_property_name"] == f"(0 - (#selected_row * {height}))"
 potion = {name: value for control in preview["potion"]["controls"] for name, value in control.items()}
+assert preview["potion"]["visible"] is False
+assert potion["count"]["text"] == "×3"
 name_bottom = potion["name"]["offset"][1] + potion["name"]["size"][1]
 assert name_bottom <= height
 assert viewport["offset"][1] + name_bottom < result["brew@jagsby_alchemy.brew_button"]["offset"][1]
@@ -74,10 +73,13 @@ matches = {binding["target_property_name"]: binding for binding in lookup["bindi
 selection_keys = set()
 prefixes = {}
 recipe_examples = {}
-for index, control in enumerate(rows["controls"]):
+for index, control in enumerate(viewport["controls"]):
     row = control[f"potion_{index}@jagsby_alchemy_preview.potion"]
-    assert row["offset"] == [0, (index + 1) * height]
-    assert row["bindings"][0]["source_property_name"] == f"(#selected_row = {index + 1})"
+    assert "offset" not in row
+    visibility, = row["bindings"]
+    assert visibility["source_property_name"] == f"(#selected_row = {index + 1})"
+    assert visibility["target_property_name"] == "#visible"
+    assert visibility["source_control_name"] == result["brew@jagsby_alchemy.brew_button"]["bindings"][0]["source_control_name"]
     condition = re.fullmatch(r"\(1 \* (.+)\)", matches[f"#match_{index}"]["source_property_name"])[1]
     clauses = condition[1:-1].split(" and ")
     assert len(clauses) == 6
@@ -93,6 +95,7 @@ for field_prefixes in prefixes.values():
     assert all(not name.startswith(other) for name in field_prefixes for other in field_prefixes - {name})
 assert recipe_examples["Potion of\nSwiftness"] == "textures/items/potion_bottle_moveSpeed"
 assert recipe_examples["Splash Potion of\nInvisibility"] == "textures/items/potion_bottle_splash_invisibility"
+assert recipe_examples["Splash Potion of\nStrength"] == "textures/items/potion_bottle_splash_damageBoost"
 for level in range(21):
     assert (RP / f"textures/ui/jagsby_alchemy/fuel_{level}.png").is_file()
 

@@ -1,7 +1,7 @@
 import { Potions, system, world } from "@minecraft/server";
 import { ModalFormData } from "@minecraft/server-ui";
 import { isCauldronModuleActive } from "../module_controller.js";
-import { BREWABLE_RECIPES_LABEL, brewVariants, EMPTY_INGREDIENTS, EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, REAGENTS, UPGRADES, WART } from "./alchemy/recipes.js";
+import { BREWABLE_RECIPES_LABEL, brewVariants, EMPTY_INGREDIENTS, EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, POTIONS_PER_BREW, REAGENTS, UPGRADES, WART } from "./alchemy/recipes.js";
 
 const TABLE = "jagsby:alchemy_table";
 const FORM_TITLE = "JC_ALCHEMY|Table";
@@ -79,18 +79,23 @@ function prepareBrew(snapshot, plan, fuel) {
   const requirements = fuel ? plan.requirements : [...plan.requirements, BLAZE_POWDER];
   const { changes, missing } = takeIngredients(snapshot.slots, requirements);
   if (missing) return { error: `Missing ${missing}.` };
-  const outputSlot = snapshot.slots.findIndex((item, index) => changes.has(index) ? !changes.get(index) : !item);
-  if (outputSlot === -1) return { error: "Make room in your inventory for the potion." };
-  return { changes, outputSlot };
+  const outputSlots = [];
+  for (const [index, item] of snapshot.slots.entries()) {
+    if (changes.has(index) ? changes.get(index) : item) continue;
+    outputSlots.push(index);
+    if (outputSlots.length === POTIONS_PER_BREW) return { changes, outputSlots };
+  }
+  return { error: `Make room in your inventory for ${POTIONS_PER_BREW} potions.` };
 }
 
 function brew(player, plan, key, location) {
   const fuel = fuelLevel(key);
   const snapshot = inventorySnapshot(player);
   if (!snapshot) return "Your inventory is unavailable.";
-  const { changes, outputSlot, error } = prepareBrew(snapshot, plan, fuel);
+  const { changes, outputSlots, error } = prepareBrew(snapshot, plan, fuel);
   if (error) return error;
-  changes.set(outputSlot, Potions.resolve(plan.effectId, plan.deliveryId));
+  const potion = Potions.resolve(plan.effectId, plan.deliveryId);
+  for (const slot of outputSlots) changes.set(slot, potion.clone());
   commitBrew(snapshot, changes, key, (fuel || FUEL_CAPACITY) - 1);
   try {
     player.dimension.playSound("random.potion.brewed", {
@@ -99,7 +104,7 @@ function brew(player, plan, key, location) {
   } catch (soundError) {
     console.warn(`[Jagsby's Alchemy] Could not play the brewing sound: ${soundError}`);
   }
-  return `Brewed ${plan.name}.`;
+  return `Brewed ${plan.name} ×${POTIONS_PER_BREW}.`;
 }
 
 function refuel(player, dimension, location) {

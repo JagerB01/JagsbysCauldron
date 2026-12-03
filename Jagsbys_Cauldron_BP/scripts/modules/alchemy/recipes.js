@@ -46,6 +46,7 @@ export const UPGRADES = {
 };
 export const EMPTY_INGREDIENTS = ["Select Nether Wart", "Select a reagent", "Drinkable", "No reversal", "No upgrade"];
 export const BREWABLE_RECIPES_LABEL = "Recipes: ";
+export const POTIONS_PER_BREW = 3;
 
 export function getReversal(reagent) {
   return EFFECTS[reagent?.effect]?.reversal;

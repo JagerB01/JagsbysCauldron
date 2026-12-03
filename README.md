@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.42 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.42.mcaddon)
+[Download v0.0.43 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.43.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -25,9 +25,10 @@ makes the potion splash. Choose glowstone
 dust for potency or redstone for duration. Fermented spider eye reverses
 supported effects before the upgrade is applied.
 
-The output slot shows a potion when there are enough ingredients, fuel and
-inventory space to brew it. Brew delivers the potion instantly and plays the
-vanilla brewing sound. Sneak-use an empty table with blaze powder to charge it
+The output slot previews a batch of three matching potions when there are enough
+ingredients, fuel and inventory space. Brew delivers all three potions instantly
+for one set of ingredients and one fuel charge, and plays the vanilla brewing
+sound. Sneak-use an empty table with blaze powder to charge it
 for 20 brews. Brew can also charge an empty table from your inventory. Sneak
 with a block to place it against the table.
 

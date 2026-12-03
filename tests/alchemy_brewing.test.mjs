@@ -167,6 +167,8 @@ slots = [
   item("minecraft:gunpowder", 2),
   item("minecraft:glowstone_dust", 2),
   item("minecraft:stone", 64),
+  undefined,
+  undefined,
 ];
 await run([form => {
   assert.equal(form.submit, "Brew");
@@ -188,7 +190,7 @@ await run([form => {
 }, form => {
   assert.deepEqual(form.dropdowns.map(entry => entry.options.defaultValueIndex), [1, 1, 1, 0, 1]);
   assert.equal(form.labels[0], "Fuel: 19 / 20");
-  assert.match(form.labels[1], /Brewed Splash Potion of Strength II/);
+  assert.match(form.labels[1], /Brewed Splash Potion of Strength II ×3/);
   return close;
 }]);
 assert.equal(tableFuel.get(storageKey), 19);
@@ -200,6 +202,8 @@ assert.deepEqual(ids(), [
   ["minecraft:gunpowder", 1, undefined],
   ["minecraft:glowstone_dust", 1, undefined],
   ["minecraft:stone", 64, undefined],
+  ["minecraft:splash_potion", 1, "minecraft:strong_strength"],
+  ["minecraft:splash_potion", 1, "minecraft:strong_strength"],
 ]);
 
 slots = [
@@ -218,14 +222,16 @@ await run([form => {
   return close;
 }]);
 assert.deepEqual(resolved.at(-1), { effectId: "minecraft:long_invisibility", deliveryId: "Consume" });
-assert.equal(slots.filter(Boolean).length, 2);
+assert.equal(slots.filter(Boolean).length, 4);
 assert.equal(slots[0].effectId, "minecraft:water");
+assert.deepEqual(slots.slice(1, 4).map(stack => stack.effectId), Array(3).fill("minecraft:long_invisibility"));
 assert.equal(tableFuel.get(storageKey), 18);
 
 slots = [
   item("minecraft:potion", 1, "minecraft:water"),
   item("minecraft:nether_wart"),
   item("minecraft:sugar"),
+  undefined,
 ];
 const original = ids();
 const brewed = resolved.length;
@@ -256,7 +262,7 @@ const warn = console.warn;
 console.warn = () => {};
 try {
   await run(() => {
-    rejectSlot = 2;
+    rejectSlot = 3; // The last potion write fails after the first two have been placed.
     return swiftness;
   });
 } finally {
@@ -297,17 +303,22 @@ await run([{ formValues: [1, 1, 0, 0, 1] }, close]);
 assert.match(forms.at(-1).labels[1], /does not support that upgrade/);
 assert.deepEqual(ids(), incompatible);
 
-// A full inventory with no stack freed prevents the preview and the brew.
+// Two free slots are insufficient for a three-potion batch.
 slots = [
   item("minecraft:nether_wart", 2),
   item("minecraft:sugar", 2),
   item("minecraft:blaze_powder", 3),
+  undefined,
+  undefined,
 ];
+const beforeCapacityFailure = ids();
 await run([form => {
   assert.equal(form.labels[2], "Recipes: ||");
   return swiftness;
 }, close]);
-assert.match(forms.at(-1).labels[1], /Make room/);
+assert.match(forms.at(-1).labels[1], /Make room.*3 potions/);
+assert.deepEqual(ids(), beforeCapacityFailure);
+assert.equal(tableFuel.has(storageKey), false);
 
 // Sneak-use charges the table from the held stack without opening a form.
 slots = [item("minecraft:blaze_powder", 1), item("minecraft:blaze_powder", 2)];
@@ -327,7 +338,7 @@ await pending.shift()();
 assert.deepEqual(slots.map(stack => stack.amount), [1, 1]);
 
 player.isSneaking = false;
-slots = [undefined, undefined, item("minecraft:nether_wart", 2), item("minecraft:sugar", 2)];
+slots = [...Array(6).fill(undefined), item("minecraft:nether_wart", 2), item("minecraft:sugar", 2)];
 await run([
   swiftness,
   { canceled: true, cancelationReason: "UserBusy" },
@@ -340,7 +351,7 @@ await run([
 ]);
 assert.deepEqual(retryWaits, [1]);
 assert.equal(tableFuel.get(storageKey), 18);
-assert.deepEqual(slots.slice(0, 2).map(stack => stack.effectId), ["minecraft:swiftness", "minecraft:swiftness"]);
+assert.deepEqual(slots.slice(0, 6).map(stack => stack.effectId), Array(6).fill("minecraft:swiftness"));
 
 assert.deepEqual(brewSounds, [19, 18, 17, 19, 18].map(fuel => ({
   name: "random.potion.brewed", location: { x: 0.5, y: 64.5, z: 0.5 }, fuel,
