@@ -1,12 +1,12 @@
 import { Potions, system, world } from "@minecraft/server";
 import { ModalFormData } from "@minecraft/server-ui";
 import { isCauldronModuleActive } from "../module_controller.js";
-import { EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, REAGENTS, UPGRADES, WART, WATER } from "./alchemy/recipes.js";
+import { BREWABLE_RECIPES_LABEL, brewVariants, EMPTY_INGREDIENTS, EYE, getReversal, getUpgrades, GUNPOWDER, planBrew, REAGENTS, UPGRADES, WART } from "./alchemy/recipes.js";
 
 const TABLE = "jagsby:alchemy_table";
 const FORM_TITLE = "JC_ALCHEMY|Table";
 const TABLE_SWING = "animation.jagsby.alchemy_table.interact";
-const TABLE_SWING_TICKS = 4;
+const TABLE_SWING_TICKS = 8;
 const MAX_DISTANCE = 8;
 const FUEL_CAPACITY = 20;
 const BLAZE_POWDER = { id: "minecraft:blaze_powder", name: "Blaze Powder" };
@@ -21,12 +21,6 @@ function fuelLevel(key) {
   return Number.isInteger(value) && value > 0 && value <= FUEL_CAPACITY ? value : 0;
 }
 
-function ingredientId(item) {
-  if (item?.typeId !== "minecraft:potion") return item?.typeId;
-  const potion = item.getComponent("minecraft:potion");
-  return potion?.potionEffectType.id === "minecraft:water" ? WATER.id : item.typeId;
-}
-
 function inventorySnapshot(player) {
   const inventory = player.getComponent("minecraft:inventory")?.container;
   if (!inventory) return;
@@ -38,7 +32,7 @@ function countIngredients(slots) {
   const counts = new Map();
   for (const item of slots) {
     if (!item) continue;
-    const id = ingredientId(item);
+    const id = item.typeId;
     counts.set(id, (counts.get(id) ?? 0) + item.amount);
   }
   return counts;
@@ -51,15 +45,20 @@ function tableInReach(player, dimension, location) {
   return distance <= MAX_DISTANCE && dimension.getBlock(location)?.typeId === TABLE;
 }
 
+function consumeOne(item) {
+  if (item.amount <= 1) return;
+  const remaining = item.clone();
+  remaining.amount--;
+  return remaining;
+}
+
 function takeIngredients(slots, requirements) {
   const changes = new Map();
   for (const ingredient of requirements) {
-    const slot = slots.findIndex((item, index) => ingredientId(changes.has(index) ? changes.get(index) : item) === ingredient.id);
+    const slot = slots.findIndex((item, index) => (changes.has(index) ? changes.get(index) : item)?.typeId === ingredient.id);
     if (slot === -1) return { missing: ingredient.name };
     const item = changes.has(slot) ? changes.get(slot) : slots[slot];
-    const remaining = item.amount > 1 ? item.clone() : undefined;
-    if (remaining) remaining.amount--;
-    changes.set(slot, remaining);
+    changes.set(slot, consumeOne(item));
   }
   return { changes };
 }
@@ -78,39 +77,60 @@ function commitBrew({ inventory, slots }, changes, key, fuel) {
   }
 }
 
+function prepareBrew(snapshot, plan, fuel) {
+  const requirements = fuel ? plan.requirements : [...plan.requirements, BLAZE_POWDER];
+  const { changes, missing } = takeIngredients(snapshot.slots, requirements);
+  if (missing) return { error: `Missing ${missing}.` };
+  const outputSlot = snapshot.slots.findIndex((item, index) => changes.has(index) ? !changes.get(index) : !item);
+  if (outputSlot === -1) return { error: "Make room in your inventory for the potion." };
+  return { changes, outputSlot };
+}
+
 function brew(player, plan, key, location) {
   const fuel = fuelLevel(key);
   const snapshot = inventorySnapshot(player);
   if (!snapshot) return "Your inventory is unavailable.";
-  const requirements = fuel ? plan.requirements : [...plan.requirements, BLAZE_POWDER];
-  const { changes, missing } = takeIngredients(snapshot.slots, requirements);
-  if (missing) return `Missing ${missing}.`;
-  const outputSlot = snapshot.slots.findIndex((item, index) => changes.has(index) ? !changes.get(index) : !item);
-  if (outputSlot === -1) return "Make room in your inventory for the potion.";
+  const { changes, outputSlot, error } = prepareBrew(snapshot, plan, fuel);
+  if (error) return error;
   changes.set(outputSlot, Potions.resolve(plan.effectId, plan.deliveryId));
   commitBrew(snapshot, changes, key, (fuel || FUEL_CAPACITY) - 1);
   try {
     player.dimension.playSound("random.potion.brewed", {
       x: location.x + 0.5, y: location.y + 0.5, z: location.z + 0.5,
     });
-  } catch (error) {
-    console.warn(`[Jagsby's Alchemy] Could not play the brewing sound: ${error}`);
+  } catch (soundError) {
+    console.warn(`[Jagsby's Alchemy] Could not play the brewing sound: ${soundError}`);
   }
   return `Brewed ${plan.name}.`;
 }
 
+function refuel(player, dimension, location) {
+  if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) return;
+  const key = fuelKey(dimension, location);
+  const snapshot = inventorySnapshot(player);
+  const slot = player.selectedSlotIndex;
+  const held = snapshot?.slots[slot];
+  if (held?.typeId !== BLAZE_POWDER.id) return;
+  if (fuelLevel(key)) {
+    player.sendMessage("The Alchemy Table still has fuel.");
+    return;
+  }
+  commitBrew(snapshot, new Map([[slot, consumeOne(held)]]), key, FUEL_CAPACITY);
+  player.sendMessage("Alchemy Table refueled for 20 brews.");
+}
+
 function brewingFields(counts) {
   const fields = [
-    { name: "Base", empty: "Select Nether Wart", items: [[WART, true]] },
-    { name: "Reagent", empty: "Select a reagent", items: REAGENTS.map(item => [item, item]) },
-    { name: "Gunpowder", empty: "Drinkable", items: [[GUNPOWDER, true]] },
-    { name: "Reversal", empty: "No reversal", items: [[EYE, true]] },
-    { name: "Upgrade", empty: "No upgrade", items: Object.entries(UPGRADES).map(([key, item]) => [item, key]) },
+    { name: "Base", items: [[WART, true]] },
+    { name: "Reagent", items: REAGENTS.map(item => [item, item]) },
+    { name: "Gunpowder", items: [[GUNPOWDER, true]] },
+    { name: "Reversal", items: [[EYE, true]] },
+    { name: "Upgrade", items: Object.entries(UPGRADES).map(([key, item]) => [item, key]) },
   ];
-  return fields.map(({ name, empty, items }) => ({
+  return fields.map(({ name, items }, index) => ({
     name,
     choices: [
-      { label: items.some(([item]) => counts.has(item.id)) ? empty : `${empty} · none owned` },
+      { label: EMPTY_INGREDIENTS[index] + (items.some(([item]) => counts.has(item.id)) ? "" : " · none owned") },
       ...items.filter(([item]) => counts.has(item.id))
         .map(([item, value]) => ({ label: `${item.name} ×${counts.get(item.id)}`, value })),
     ],
@@ -118,11 +138,10 @@ function brewingFields(counts) {
 }
 
 function brewStatus(counts, fuel) {
-  const missing = [WATER, WART].filter(item => !counts.has(item.id)).map(item => item.name);
-  if (missing.length) return `Missing: ${missing.join(", ")}`;
+  if (!counts.has(WART.id)) return "Bring Nether Wart for the base";
   if (!fuel && !counts.has(BLAZE_POWDER.id)) return "Bring blaze powder to fuel this table";
-  if (!fuel) return "Brew uses one blaze powder to refill the empty table";
-  return "Each brew uses one water bottle and one nether wart";
+  if (!fuel) return "Brew can refill an empty table with one blaze powder";
+  return "Choose Nether Wart and a reagent to preview a potion";
 }
 
 async function showAlchemy(player, dimension, location) {
@@ -152,6 +171,8 @@ async function showAlchemy(player, dimension, location) {
   }
   form.label(`Fuel: ${fuel} / ${FUEL_CAPACITY}`);
   form.label(brewStatus(counts, fuel));
+  const available = [...brewVariants()].filter(({ plan }) => !prepareBrew(snapshot, plan, fuel).error);
+  form.label(`${BREWABLE_RECIPES_LABEL}|${available.map(({ index }) => index).join("|")}|`);
   const response = await form.show(player);
   if (response.canceled) return;
   if (!isCauldronModuleActive("alchemy") || !tableInReach(player, dimension, location)) {
@@ -191,8 +212,10 @@ world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation })
 });
 
 world.beforeEvents.playerInteractWithBlock.subscribe(event => {
-  const { player, block, isFirstEvent } = event;
-  if (event.cancel || block.typeId !== TABLE || player.isSneaking || !isCauldronModuleActive("alchemy")) return;
+  const { player, block, isFirstEvent, itemStack } = event;
+  if (event.cancel || block.typeId !== TABLE || !isCauldronModuleActive("alchemy")) return;
+  const refueling = player.isSneaking && itemStack?.typeId === BLAZE_POWDER.id;
+  if (player.isSneaking && !refueling) return;
   event.cancel = true;
   const playerId = player.id;
   if (!isFirstEvent || openMenus.has(playerId)) return;
@@ -201,7 +224,8 @@ world.beforeEvents.playerInteractWithBlock.subscribe(event => {
   openMenus.add(playerId);
   system.run(async () => {
     try {
-      await showAlchemy(player, dimension, location);
+      if (refueling) refuel(player, dimension, location);
+      else await showAlchemy(player, dimension, location);
     } catch (error) {
       console.warn(`[Jagsby's Alchemy] ${error}`);
       if (player.isValid) player.sendMessage("The Alchemy Table ran into a problem.");

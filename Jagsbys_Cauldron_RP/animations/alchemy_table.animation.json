@@ -3,31 +3,32 @@
   "animations": {
     "animation.jagsby.alchemy_table.interact": {
       "loop": false,
-      "animation_length": 0.2,
+      "animation_length": 0.4,
       "bones": {
         "rightarm": {
           "rotation": {
             "0.0": [0, 0, 0],
-            "0.075": ["variable.is_first_person ? -18 : -50", -8, 4],
-            "0.13": ["variable.is_first_person ? -10 : -25", -3, 2],
-            "0.2": [0, 0, 0]
+            "0.055": [4, 3, -2],
+            "0.155": ["variable.is_first_person ? -29 : -59", -13, 7],
+            "0.255": ["variable.is_first_person ? -15 : -30", -7, 4],
+            "0.4": [0, 0, 0]
           },
           "position": {
             "0.0": [0, 0, 0],
-            "0.075": ["variable.is_first_person ? -2 : 0", "variable.is_first_person ? 1 : 0", "variable.is_first_person ? 2 : 0"],
-            "0.2": [0, 0, 0]
+            "0.155": ["variable.is_first_person ? -4 : 0", "variable.is_first_person ? 2 : 0", "variable.is_first_person ? 3 : 0"],
+            "0.4": [0, 0, 0]
           }
         },
         "rightitem": {
           "rotation": {
             "0.0": [0, 0, 0],
-            "0.075": ["variable.is_first_person ? -16 : 0", "variable.is_first_person ? -9 : 0", "variable.is_first_person ? 7 : 0"],
-            "0.2": [0, 0, 0]
+            "0.155": ["variable.is_first_person ? -25 : 0", "variable.is_first_person ? -15 : 0", "variable.is_first_person ? 10 : 0"],
+            "0.4": [0, 0, 0]
           },
           "position": {
             "0.0": [0, 0, 0],
-            "0.075": ["variable.is_first_person ? -1.5 : 0", "variable.is_first_person ? 1 : 0", "variable.is_first_person ? 1.5 : 0"],
-            "0.2": [0, 0, 0]
+            "0.155": ["variable.is_first_person ? -3 : 0", "variable.is_first_person ? 2 : 0", "variable.is_first_person ? 3 : 0"],
+            "0.4": [0, 0, 0]
           }
         }
       }

@@ -451,7 +451,7 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(not ((#line - 'Fuel: ') = #line))",
+              "source_property_name": "(('%.6s' * #line) = 'Fuel: ')",
               "target_property_name": "#visible"
             }
           ],
@@ -605,7 +605,7 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(not (not ((#line - 'Fuel: ') = #line)))",
+              "source_property_name": "(not ((('%.6s' * #line) = 'Fuel: ') or (('%.9s' * #line) = 'Recipes: ')))",
               "target_property_name": "#visible"
             }
           ]
@@ -654,7 +654,10 @@
         "binding_name_override": "#selection",
         "binding_condition": "always"
       }
-    ]
+    ],
+    "property_bag": {
+      "#selection": ""
+    }
   },
   "selection_values": {
     "type": "collection_panel",
@@ -688,6 +691,32 @@
         "alchemy_upgrade_selection@jagsby_alchemy.selection_value": {
           "collection_index": 4
         }
+      },
+      {
+        "alchemy_available": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_index": 7,
+          "property_bag": {
+            "#recipes": ""
+          },
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "custom_form"
+            },
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#custom_text",
+              "binding_name_override": "#recipes",
+              "binding_condition": "always"
+            }
+          ]
+        }
       }
     ]
   },
@@ -702,33 +731,53 @@
         "binding_type": "view",
         "source_property_name": "#selection",
         "target_property_name": "#base",
-        "source_control_name": "alchemy_base_selection"
+        "source_control_name": "alchemy_base_selection",
+        "binding_condition": "always"
       },
       {
         "binding_type": "view",
         "source_property_name": "#selection",
         "target_property_name": "#reagent",
-        "source_control_name": "alchemy_reagent_selection"
+        "source_control_name": "alchemy_reagent_selection",
+        "binding_condition": "always"
       },
       {
         "binding_type": "view",
         "source_property_name": "#selection",
         "target_property_name": "#splash",
-        "source_control_name": "alchemy_gunpowder_selection"
+        "source_control_name": "alchemy_gunpowder_selection",
+        "binding_condition": "always"
       },
       {
         "binding_type": "view",
         "source_property_name": "#selection",
         "target_property_name": "#reversed",
-        "source_control_name": "alchemy_reversal_selection"
+        "source_control_name": "alchemy_reversal_selection",
+        "binding_condition": "always"
       },
       {
         "binding_type": "view",
         "source_property_name": "#selection",
         "target_property_name": "#upgrade",
-        "source_control_name": "alchemy_upgrade_selection"
+        "source_control_name": "alchemy_upgrade_selection",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "#recipes",
+        "target_property_name": "#available",
+        "binding_condition": "always",
+        "source_control_name": "alchemy_available"
       }
-    ]
+    ],
+    "property_bag": {
+      "#base": "",
+      "#reagent": "",
+      "#splash": "",
+      "#reversed": "",
+      "#upgrade": "",
+      "#available": ""
+    }
   },
   "main": {
     "type": "panel",
@@ -979,12 +1028,12 @@
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
-            211,
+            201,
             32
           ],
           "size": [
-            56,
-            72
+            73,
+            116
           ],
           "controls": [
             {
@@ -993,7 +1042,7 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "size": [
-                  56,
+                  73,
                   9
                 ],
                 "offset": [
@@ -1021,7 +1070,7 @@
                   40
                 ],
                 "offset": [
-                  8,
+                  16,
                   12
                 ],
                 "texture": "textures/ui/jagsby_alchemy/output",
@@ -1031,154 +1080,91 @@
               }
             },
             {
-              "empty": {
-                "type": "image",
-                "anchor_from": "top_left",
-                "anchor_to": "top_left",
-                "size": [
-                  22,
-                  22
-                ],
-                "offset": [
-                  17,
-                  21
-                ],
-                "texture": "textures/items/potion_bottle_empty",
-                "bilinear": false,
-                "keep_ratio": false,
-                "layer": 5
-              }
+              "preview@jagsby_alchemy_preview.recipes": {}
             },
             {
-              "preview@jagsby_alchemy_preview.recipes": {}
-            }
-          ]
-        }
-      },
-      {
-        "brew": {
-          "type": "panel",
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "offset": [
-            210,
-            112
-          ],
-          "size": [
-            58,
-            17
-          ],
-          "$tts_label": "Brew",
-          "$normal": "textures/ui/jagsby_alchemy/brew",
-          "$focus": "textures/ui/jagsby_alchemy/brew_focus",
-          "controls": [
-            {
-              "click@common.button": {
+              "brew_disabled": {
+                "type": "panel",
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  0,
-                  0
+                  7,
+                  99
                 ],
                 "size": [
                   58,
                   17
                 ],
-                "$pressed_button_name": "button.submit_custom_form",
-                "$button_tts_name": "$tts_label",
-                "layer": 2,
-                "bindings": [
-                  {
-                    "binding_name": "#submit_button_visible",
-                    "binding_name_override": "#visible"
-                  }
-                ],
                 "controls": [
                   {
-                    "default": {
+                    "frame": {
                       "type": "image",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
-                      "offset": [
-                        0,
-                        0
-                      ],
                       "size": [
                         58,
                         17
                       ],
-                      "texture": "$normal",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "texture": "textures/ui/jagsby_alchemy/button",
                       "bilinear": false,
-                      "keep_ratio": false,
-                      "layer": 1
+                      "keep_ratio": false
                     }
                   },
                   {
-                    "hover": {
-                      "type": "image",
+                    "label": {
+                      "type": "label",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
                         0,
-                        0
+                        4
                       ],
                       "size": [
                         58,
-                        17
+                        13
                       ],
-                      "texture": "$focus",
-                      "bilinear": false,
-                      "keep_ratio": false,
-                      "layer": 1
-                    }
-                  },
-                  {
-                    "pressed": {
-                      "type": "image",
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        0,
-                        0
+                      "text": "Brew",
+                      "color": [
+                        0.59,
+                        0.58,
+                        0.56
                       ],
-                      "size": [
-                        58,
-                        17
-                      ],
-                      "texture": "$focus",
-                      "bilinear": false,
-                      "keep_ratio": false,
-                      "layer": 1
+                      "font_scale_factor": 0.76,
+                      "text_alignment": "center",
+                      "layer": 6
                     }
                   }
                 ]
               }
-            },
-            {
-              "label": {
-                "type": "label",
-                "anchor_from": "top_left",
-                "anchor_to": "top_left",
-                "offset": [
-                  0,
-                  4
-                ],
-                "size": [
-                  58,
-                  13
-                ],
-                "text": "Brew",
-                "color": [
-                  0.93,
-                  0.88,
-                  0.79
-                ],
-                "font_scale_factor": 0.76,
-                "text_alignment": "center",
-                "layer": 6
-              }
             }
           ]
+        }
+      },
+      {
+        "refuel_hint": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            134
+          ],
+          "size": [
+            90,
+            17
+          ],
+          "text": "Sneak-use with\nblaze powder",
+          "color": [
+            0.73,
+            0.7,
+            0.64
+          ],
+          "font_scale_factor": 0.62,
+          "layer": 6
         }
       },
       {
@@ -1276,5 +1262,129 @@
     "$title_text_binding_type": "none",
     "$child_control": "server_form.custom_form_panel",
     "layer": 2
+  },
+  "brew_button": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      58,
+      17
+    ],
+    "$tts_label": "Brew",
+    "$normal": "textures/ui/jagsby_alchemy/brew",
+    "$focus": "textures/ui/jagsby_alchemy/brew_focus",
+    "controls": [
+      {
+        "click@common.button": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            58,
+            17
+          ],
+          "$pressed_button_name": "button.submit_custom_form",
+          "$button_tts_name": "$tts_label",
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_name": "#submit_button_visible",
+              "binding_name_override": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  58,
+                  17
+                ],
+                "texture": "$normal",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  58,
+                  17
+                ],
+                "texture": "$focus",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  58,
+                  17
+                ],
+                "texture": "$focus",
+                "bilinear": false,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "label": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            4
+          ],
+          "size": [
+            58,
+            13
+          ],
+          "text": "Brew",
+          "color": [
+            0.93,
+            0.88,
+            0.79
+          ],
+          "font_scale_factor": 0.76,
+          "text_alignment": "center",
+          "layer": 6
+        }
+      }
+    ]
   }
 }

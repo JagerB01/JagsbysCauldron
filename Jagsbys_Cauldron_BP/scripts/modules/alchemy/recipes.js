@@ -37,7 +37,6 @@ const POTION_TEXTURES = {
   turtle_master: "turtleMaster",
 };
 
-export const WATER = { id: "water_bottle", name: "Water Bottle" };
 export const WART = { id: "minecraft:nether_wart", name: "Nether Wart" };
 export const GUNPOWDER = { id: "minecraft:gunpowder", name: "Gunpowder" };
 export const EYE = { id: "minecraft:fermented_spider_eye", name: "Fermented Spider Eye" };
@@ -45,6 +44,8 @@ export const UPGRADES = {
   strong: { id: "minecraft:glowstone_dust", name: "Glowstone Dust" },
   long: { id: "minecraft:redstone", name: "Redstone" },
 };
+export const EMPTY_INGREDIENTS = ["Select Nether Wart", "Select a reagent", "Drinkable", "No reversal", "No upgrade"];
+export const BREWABLE_RECIPES_LABEL = "Recipes: ";
 
 export function getReversal(reagent) {
   return EFFECTS[reagent?.effect]?.reversal;
@@ -61,7 +62,7 @@ export function planBrew({ reagent, splash, upgrade, reversed }) {
   const potion = EFFECTS[effect];
   if (!potion || (upgrade && !potion[upgrade])) return;
 
-  const requirements = [WATER, WART, reagent];
+  const requirements = [WART, reagent];
   if (splash) requirements.push(GUNPOWDER);
   if (upgrade) requirements.push(UPGRADES[upgrade]);
   if (reversed) requirements.push(EYE);
@@ -75,4 +76,18 @@ export function planBrew({ reagent, splash, upgrade, reversed }) {
     icon: `textures/items/potion_bottle_${splash ? "splash_" : ""}${POTION_TEXTURES[effect]}`,
     requirements,
   };
+}
+
+export function* brewVariants() {
+  let index = 0;
+  for (const reagent of REAGENTS) {
+    for (const reversed of [false, true]) {
+      for (const upgrade of [undefined, ...Object.keys(UPGRADES)]) {
+        for (const splash of [false, true]) {
+          const plan = planBrew({ reagent, reversed, upgrade, splash });
+          if (plan) yield { index: index++, reagent, reversed, upgrade, splash, plan };
+        }
+      }
+    }
+  }
 }

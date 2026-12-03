@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.39 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.39.mcaddon)
+[Download v0.0.40 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.40.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -19,15 +19,16 @@ Interact with the table to swing your hand and open its brewing screen. The top 
 Reagent, Gunpowder and Reversal. Upgrade sits beneath Gunpowder. Click any slot
 to open its dropdown on the workbench and choose an ingredient you own. Your
 choices stay on the workbench until you brew or close it. Select the first
-dropdown entry to clear a slot. Choose Nether Wart for the base. Each brew also
-uses one water bottle. Gunpowder makes the potion splash. Choose glowstone
+dropdown entry to clear a slot. Choose Nether Wart for the base. Gunpowder
+makes the potion splash. Choose glowstone
 dust for potency or redstone for duration. Fermented spider eye reverses
 supported effects before the upgrade is applied.
 
-The output slot previews the potion and the fuel meter shows the remaining
-charges. Brew delivers the potion instantly and plays the vanilla brewing
-sound. An empty table uses one blaze powder to charge for 20 brews. Sneak to
-place blocks against the table.
+The output slot shows a potion when there are enough ingredients, fuel and
+inventory space to brew it. Brew delivers the potion instantly and plays the
+vanilla brewing sound. Sneak-use an empty table with blaze powder to charge it
+for 20 brews. Brew can also charge an empty table from your inventory. Sneak
+with a block to place it against the table.
 
 With MineScape and Frontier active, put Cauldron above Frontier in the
 **Resource Packs** stack. This lets Cauldron route the Alchemy Table through

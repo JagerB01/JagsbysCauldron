@@ -20,8 +20,13 @@ assert len({slots[name]["offset"][1] for name in list(slots)[:4]}) == 1
 assert slots["gunpowder"]["offset"][0] == slots["upgrade"]["offset"][0]
 assert slots["gunpowder"]["offset"][1] < slots["upgrade"]["offset"][1]
 assert slots["reversal"]["offset"][0] < main["result"]["offset"][0]
-assert main["result"]["offset"][1] < main["brew"]["offset"][1]
-assert main["brew"]["controls"][0]["click@common.button"]["$pressed_button_name"] == "button.submit_custom_form"
+result = {name: value for control in main["result"]["controls"] for name, value in control.items()}
+assert "empty" not in result
+assert "brew_disabled" in result and not any(
+    "@common.button" in name for control in result["brew_disabled"]["controls"] for name in control
+)
+assert screen["brew_button"]["controls"][0]["click@common.button"]["$pressed_button_name"] == "button.submit_custom_form"
+assert "Sneak-use" in main["refuel_hint"]["text"]
 
 fields = screen["form_fields"]
 assert fields["type"] == "collection_panel"
@@ -43,8 +48,32 @@ assert "form_buttons" not in (UI / "jagsby_alchemy.json").read_text()
 
 selection = screen["selection_values"]
 assert selection["collection_name"] == "custom_form"
-assert [next(iter(control.values()))["collection_index"] for control in selection["controls"]] == list(range(5))
+assert [next(iter(control.values()))["collection_index"] for control in selection["controls"]] == [0, 1, 2, 3, 4, 7]
 assert screen["selection_value"]["bindings"][1]["binding_name"] == "#dropdown_option_text"
+assert any(binding["target_property_name"] == "#available" for binding in screen["preview_state"]["bindings"])
+preview = json.loads((UI / "jagsby_alchemy_preview.json").read_text())
+gate = preview["recipe_gate"]
+assert gate["maximum_grid_items"] == gate["precached_grid_item_count"] == 0
+assert gate["grid_item_template"] == "jagsby_alchemy_preview.potion"
+potion = {name: value for control in preview["potion"]["controls"] for name, value in control.items()}
+assert potion["name"]["offset"][1] + potion["name"]["size"][1] < potion["brew@jagsby_alchemy.brew_button"]["offset"][1]
+selection_keys = set()
+prefixes = {}
+for index, control in enumerate(preview["recipes"]["controls"]):
+    binding, = control[f"potion_{index}@jagsby_alchemy_preview.recipe_gate"]["bindings"]
+    assert binding["target_property_name"] == "#maximum_grid_items"
+    condition = re.fullmatch(r"\(1 \* (.+)\)", binding["source_property_name"])[1]
+    clauses = condition[1:-1].split(" and ")
+    assert len(clauses) == 6
+    assert tuple(clauses[:5]) not in selection_keys
+    selection_keys.add(tuple(clauses[:5]))
+    for field, clause in zip(("base", "reagent", "splash", "reversed", "upgrade"), clauses):
+        match = re.fullmatch(r"\(\('%\.(\d+)s' \* #" + field + r"\) = '([^']+)'\)", clause)
+        assert match and int(match[1]) == len(match[2]), clause
+        prefixes.setdefault(field, set()).add(match[2])
+    assert clauses[5] == f"(not ((#available - '|{index}|') = #available))"
+for field_prefixes in prefixes.values():
+    assert all(not name.startswith(other) for name in field_prefixes for other in field_prefixes - {name})
 for level in range(21):
     assert (RP / f"textures/ui/jagsby_alchemy/fuel_{level}.png").is_file()
 

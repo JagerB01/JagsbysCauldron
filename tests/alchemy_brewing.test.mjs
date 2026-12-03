@@ -5,7 +5,7 @@ const moduleDir = new URL("../Jagsbys_Cauldron_BP/scripts/modules/", import.meta
 const source = (file) => fs.readFileSync(new URL(file, moduleDir), "utf8");
 const dataModule = (code) => `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`;
 const recipesModule = dataModule(source("alchemy/recipes.js"));
-const { planBrew, REAGENTS } = await import(recipesModule);
+const { brewVariants, planBrew, REAGENTS } = await import(recipesModule);
 const reagent = (effect) => REAGENTS.find(recipe => recipe.effect === effect);
 
 assert.equal(planBrew({ reagent: reagent("nightvision"), upgrade: "strong" }), undefined);
@@ -50,6 +50,7 @@ const player = {
   id: "brewer",
   isValid: true,
   isSneaking: false,
+  selectedSlotIndex: 0,
   dimension,
   location: { x: 1, y: 64, z: 1 },
   getComponent(name) { return name === "minecraft:inventory" ? { container: inventory } : undefined; },
@@ -117,8 +118,8 @@ await import(dataModule(source("alchemy.js")
   .replace('"./alchemy/recipes.js"', JSON.stringify(recipesModule))
   .replace(/^/, "const { world, system, Potions, ModalFormData, isCauldronModuleActive } = globalThis.alchemyMocks;\n")));
 
-function click(block = table, isFirstEvent = true) {
-  const event = { player, block, isFirstEvent, cancel: false };
+function click(block = table, isFirstEvent = true, itemStack) {
+  const event = { player, block, isFirstEvent, itemStack, cancel: false };
   interact(event);
   return event.cancel;
 }
@@ -132,7 +133,7 @@ async function run(response) {
   const initialSequence = openSequence.length;
   await pending.shift()();
   assert.equal(forms.length, initialCount + 1, "All five choices must use one form.");
-  assert.deepEqual(openSequence.slice(initialSequence), ["animation.jagsby.alchemy_table.interact", 4, "menu"]);
+  assert.deepEqual(openSequence.slice(initialSequence), ["animation.jagsby.alchemy_table.interact", 8, "menu"]);
   assert.deepEqual(responses, []);
 }
 
@@ -147,7 +148,7 @@ assert.equal(pending.length, 0);
 
 // An empty table charges and brews atomically, including when the reagent is also blaze powder.
 slots = [
-  item("minecraft:potion", 1, "minecraft:water"),
+  undefined,
   item("minecraft:nether_wart", 2),
   item("minecraft:blaze_powder", 3),
   item("minecraft:gunpowder", 2),
@@ -166,6 +167,10 @@ await run(form => {
   ]);
   assert.ok(form.dropdowns.every(entry => entry.options.defaultValueIndex === 0));
   assert.equal(form.labels[0], "Fuel: 0 / 20");
+  const expected = [...brewVariants()]
+    .filter(({ reagent, upgrade }) => reagent.effect === "strength" && upgrade !== "long")
+    .map(({ index }) => index);
+  assert.deepEqual(form.labels[2], `Recipes: |${expected.join("|")}|`);
   return { formValues: [1, 1, 1, 0, 1] };
 });
 assert.equal(tableFuel.get(storageKey), 19);
@@ -192,7 +197,8 @@ await run(form => {
   return { formValues: [1, 1, 0, 1, 1, undefined, undefined] };
 });
 assert.deepEqual(resolved.at(-1), { effectId: "minecraft:long_invisibility", deliveryId: "Consume" });
-assert.equal(slots.filter(Boolean).length, 1);
+assert.equal(slots.filter(Boolean).length, 2);
+assert.equal(slots[0].effectId, "minecraft:water");
 assert.equal(tableFuel.get(storageKey), 18);
 
 slots = [
@@ -250,7 +256,10 @@ blockChanged.playerPlaceBlock({ block: table });
 assert.equal(tableFuel.has(storageKey), false);
 slots = [item("minecraft:potion", 1, "minecraft:water"), item("minecraft:nether_wart"), item("minecraft:blaze_powder")];
 const beforeFuelFailure = ids();
-await run(swiftness);
+await run(form => {
+  assert.equal(form.labels[2], "Recipes: ||");
+  return swiftness;
+});
 assert.match(messages.at(-1), /Missing Blaze Powder/);
 assert.deepEqual(ids(), beforeFuelFailure);
 assert.equal(tableFuel.has(storageKey), false);
@@ -266,6 +275,35 @@ const incompatible = ids();
 await run({ formValues: [1, 1, 0, 0, 1] });
 assert.match(messages.at(-1), /does not support that upgrade/);
 assert.deepEqual(ids(), incompatible);
+
+// A full inventory with no stack freed prevents the preview and the brew.
+slots = [
+  item("minecraft:nether_wart", 2),
+  item("minecraft:sugar", 2),
+  item("minecraft:blaze_powder", 3),
+];
+await run(form => {
+  assert.equal(form.labels[2], "Recipes: ||");
+  return swiftness;
+});
+assert.match(messages.at(-1), /Make room/);
+
+// Sneak-use charges the table from the held stack without opening a form.
+slots = [item("minecraft:blaze_powder", 1), item("minecraft:blaze_powder", 2)];
+player.selectedSlotIndex = 1;
+player.isSneaking = true;
+const priorForms = forms.length;
+assert.equal(click(table, true, slots[1]), true);
+assert.equal(click(table, false, slots[1]), true);
+assert.equal(pending.length, 1);
+await pending.shift()();
+assert.equal(tableFuel.get(storageKey), 20);
+assert.deepEqual(slots.map(stack => stack.amount), [1, 1]);
+assert.match(messages.at(-1), /refueled/);
+assert.equal(forms.length, priorForms);
+assert.equal(click(table, true, slots[1]), true);
+await pending.shift()();
+assert.deepEqual(slots.map(stack => stack.amount), [1, 1]);
 
 assert.deepEqual(brewSounds, [19, 18, 17].map(fuel => ({
   name: "random.potion.brewed", location: { x: 0.5, y: 64.5, z: 0.5 }, fuel,

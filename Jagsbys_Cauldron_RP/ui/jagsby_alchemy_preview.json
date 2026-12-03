@@ -15,21 +15,7 @@
     ],
     "bilinear": false,
     "keep_ratio": false,
-    "visible": false,
-    "bindings": [
-      {
-        "binding_type": "collection",
-        "binding_collection_name": "custom_form",
-        "binding_name": "#dropdown_option_text",
-        "binding_name_override": "#ingredient",
-        "binding_condition": "always"
-      },
-      {
-        "binding_type": "view",
-        "source_property_name": "$ingredient_selected",
-        "target_property_name": "#visible"
-      }
-    ]
+    "visible": false
   },
   "ingredient_icons": {
     "type": "panel",
@@ -44,137 +30,335 @@
       {
         "ingredient_0@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/nether_wart",
-          "$ingredient_selected": "(not ((#ingredient - 'Nether Wart ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.11s' * #ingredient) = 'Nether Wart')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_1@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/carrot_golden",
-          "$ingredient_selected": "(not ((#ingredient - 'Golden Carrot ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.13s' * #ingredient) = 'Golden Carrot')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_2@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/sugar",
-          "$ingredient_selected": "(not ((#ingredient - 'Sugar ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.5s' * #ingredient) = 'Sugar')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_3@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/blaze_powder",
-          "$ingredient_selected": "(not ((#ingredient - 'Blaze Powder ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.12s' * #ingredient) = 'Blaze Powder')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_4@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/magma_cream",
-          "$ingredient_selected": "(not ((#ingredient - 'Magma Cream ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.11s' * #ingredient) = 'Magma Cream')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_5@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/melon_speckled",
-          "$ingredient_selected": "(not ((#ingredient - 'Glistering Melon Slice ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.22s' * #ingredient) = 'Glistering Melon Slice')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_6@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/ghast_tear",
-          "$ingredient_selected": "(not ((#ingredient - 'Ghast Tear ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.10s' * #ingredient) = 'Ghast Tear')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_7@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/spider_eye",
-          "$ingredient_selected": "(not ((#ingredient - 'Spider Eye ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.10s' * #ingredient) = 'Spider Eye')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_8@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/rabbit_foot",
-          "$ingredient_selected": "(not ((#ingredient - 'Rabbit's Foot ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.6s' * #ingredient) = 'Rabbit')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_9@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/fish_pufferfish_raw",
-          "$ingredient_selected": "(not ((#ingredient - 'Pufferfish ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.10s' * #ingredient) = 'Pufferfish')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_10@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/phantom_membrane",
-          "$ingredient_selected": "(not ((#ingredient - 'Phantom Membrane ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.16s' * #ingredient) = 'Phantom Membrane')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_11@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/turtle_helmet",
-          "$ingredient_selected": "(not ((#ingredient - 'Turtle Shell ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.12s' * #ingredient) = 'Turtle Shell')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_12@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/gunpowder",
-          "$ingredient_selected": "(not ((#ingredient - 'Gunpowder ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.9s' * #ingredient) = 'Gunpowder')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_13@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/spider_eye_fermented",
-          "$ingredient_selected": "(not ((#ingredient - 'Fermented Spider Eye ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.20s' * #ingredient) = 'Fermented Spider Eye')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_14@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/glowstone_dust",
-          "$ingredient_selected": "(not ((#ingredient - 'Glowstone Dust ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.14s' * #ingredient) = 'Glowstone Dust')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       },
       {
         "ingredient_15@jagsby_alchemy_preview.ingredient_sprite": {
           "$ingredient_texture": "textures/items/redstone_dust",
-          "$ingredient_selected": "(not ((#ingredient - 'Redstone ×') = #ingredient))"
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_name": "#dropdown_option_text",
+              "binding_name_override": "#ingredient",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.8s' * #ingredient) = 'Redstone')",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       }
     ]
+  },
+  "recipe_gate": {
+    "type": "grid",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      73,
+      116
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_rescaling_type": "none",
+    "grid_item_template": "jagsby_alchemy_preview.potion",
+    "maximum_grid_items": 0,
+    "precached_grid_item_count": 0
   },
   "potion": {
     "type": "panel",
     "anchor_from": "top_left",
     "anchor_to": "top_left",
     "size": [
-      56,
-      77
-    ],
-    "visible": false,
-    "bindings": [
-      {
-        "binding_type": "view",
-        "source_control_name": "alchemy_preview_state",
-        "source_property_name": "$recipe_selected",
-        "target_property_name": "#visible"
-      }
+      73,
+      116
     ],
     "controls": [
-      {
-        "frame": {
-          "type": "image",
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "texture": "textures/ui/jagsby_alchemy/output",
-          "size": [
-            40,
-            40
-          ],
-          "offset": [
-            8,
-            12
-          ],
-          "bilinear": false,
-          "keep_ratio": false
-        }
-      },
       {
         "icon": {
           "type": "image",
@@ -186,7 +370,7 @@
             24
           ],
           "offset": [
-            16,
+            24,
             20
           ],
           "bilinear": false,
@@ -201,16 +385,16 @@
           "anchor_to": "top_left",
           "text": "$recipe_name",
           "size": [
-            67,
-            26
+            73,
+            38
           ],
           "max_size": [
-            67,
-            26
+            73,
+            38
           ],
           "offset": [
-            -5,
-            55
+            0,
+            56
           ],
           "text_alignment": "center",
           "font_scale_factor": 0.66,
@@ -218,6 +402,14 @@
             0.93,
             0.88,
             0.79
+          ]
+        }
+      },
+      {
+        "brew@jagsby_alchemy.brew_button": {
+          "offset": [
+            7,
+            99
           ]
         }
       }
@@ -229,568 +421,1208 @@
     "anchor_to": "top_left",
     "layer": 10,
     "size": [
-      56,
-      77
+      73,
+      116
     ],
     "controls": [
       {
-        "potion_0@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Night Vision",
+        "potion_0@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nNight Vision",
           "$recipe_icon": "textures/items/potion_bottle_nightVision",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Golden Carrot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.13s' * #reagent) = 'Golden Carrot') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|0|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_1@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Night Vision",
+        "potion_1@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nNight Vision",
           "$recipe_icon": "textures/items/potion_bottle_splash_nightVision",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Golden Carrot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.13s' * #reagent) = 'Golden Carrot') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|1|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_2@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Night Vision (Extended)",
+        "potion_2@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nNight Vision (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_nightVision",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Golden Carrot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.13s' * #reagent) = 'Golden Carrot') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|2|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_3@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Night Vision (Extended)",
+        "potion_3@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nNight Vision (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_nightVision",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Golden Carrot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.13s' * #reagent) = 'Golden Carrot') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|3|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_4@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Invisibility",
+        "potion_4@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nInvisibility",
           "$recipe_icon": "textures/items/potion_bottle_invisibility",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Golden Carrot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.13s' * #reagent) = 'Golden Carrot') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|4|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_5@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Invisibility",
+        "potion_5@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nInvisibility",
           "$recipe_icon": "textures/items/potion_bottle_splash_invisibility",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Golden Carrot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.13s' * #reagent) = 'Golden Carrot') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|5|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_6@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Invisibility (Extended)",
+        "potion_6@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nInvisibility (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_invisibility",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Golden Carrot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.13s' * #reagent) = 'Golden Carrot') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|6|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_7@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Invisibility (Extended)",
+        "potion_7@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nInvisibility (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_invisibility",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Golden Carrot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.13s' * #reagent) = 'Golden Carrot') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|7|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_8@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Swiftness",
+        "potion_8@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSwiftness",
           "$recipe_icon": "textures/items/potion_bottle_moveSpeed",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|8|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_9@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Swiftness",
+        "potion_9@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSwiftness",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSpeed",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|9|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_10@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Swiftness II",
+        "potion_10@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSwiftness II",
           "$recipe_icon": "textures/items/potion_bottle_moveSpeed",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|10|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_11@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Swiftness II",
+        "potion_11@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSwiftness II",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSpeed",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|11|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_12@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Swiftness (Extended)",
+        "potion_12@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSwiftness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_moveSpeed",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|12|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_13@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Swiftness (Extended)",
+        "potion_13@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSwiftness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSpeed",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|13|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_14@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Slowness",
+        "potion_14@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSlowness",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|14|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_15@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Slowness",
+        "potion_15@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSlowness",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|15|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_16@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Slowness IV",
+        "potion_16@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSlowness IV",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|16|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_17@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Slowness IV",
+        "potion_17@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSlowness IV",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|17|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_18@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Slowness (Extended)",
+        "potion_18@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSlowness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|18|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_19@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Slowness (Extended)",
+        "potion_19@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSlowness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Sugar ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.5s' * #reagent) = 'Sugar') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|19|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_20@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Strength",
+        "potion_20@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nStrength",
           "$recipe_icon": "textures/items/potion_bottle_damageBoost",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Blaze Powder ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Blaze Powder') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|20|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_21@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Strength",
+        "potion_21@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nStrength",
           "$recipe_icon": "textures/items/potion_bottle_splash_damageBoost",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Blaze Powder ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Blaze Powder') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|21|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_22@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Strength II",
+        "potion_22@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nStrength II",
           "$recipe_icon": "textures/items/potion_bottle_damageBoost",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Blaze Powder ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Blaze Powder') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|22|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_23@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Strength II",
+        "potion_23@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nStrength II",
           "$recipe_icon": "textures/items/potion_bottle_splash_damageBoost",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Blaze Powder ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Blaze Powder') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|23|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_24@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Strength (Extended)",
+        "potion_24@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nStrength (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_damageBoost",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Blaze Powder ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Blaze Powder') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|24|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_25@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Strength (Extended)",
+        "potion_25@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nStrength (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_damageBoost",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Blaze Powder ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Blaze Powder') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|25|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_26@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Fire Resistance",
+        "potion_26@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nFire Resistance",
           "$recipe_icon": "textures/items/potion_bottle_fireResistance",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Magma Cream ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.11s' * #reagent) = 'Magma Cream') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|26|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_27@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Fire Resistance",
+        "potion_27@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nFire Resistance",
           "$recipe_icon": "textures/items/potion_bottle_splash_fireResistance",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Magma Cream ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.11s' * #reagent) = 'Magma Cream') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|27|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_28@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Fire Resistance (Extended)",
+        "potion_28@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nFire Resistance (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_fireResistance",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Magma Cream ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.11s' * #reagent) = 'Magma Cream') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|28|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_29@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Fire Resistance (Extended)",
+        "potion_29@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nFire Resistance (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_fireResistance",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Magma Cream ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.11s' * #reagent) = 'Magma Cream') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|29|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_30@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Healing",
+        "potion_30@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nHealing",
           "$recipe_icon": "textures/items/potion_bottle_heal",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Glistering Melon Slice ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.22s' * #reagent) = 'Glistering Melon Slice') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|30|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_31@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Healing",
+        "potion_31@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nHealing",
           "$recipe_icon": "textures/items/potion_bottle_splash_heal",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Glistering Melon Slice ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.22s' * #reagent) = 'Glistering Melon Slice') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|31|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_32@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Healing II",
+        "potion_32@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nHealing II",
           "$recipe_icon": "textures/items/potion_bottle_heal",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Glistering Melon Slice ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.22s' * #reagent) = 'Glistering Melon Slice') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|32|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_33@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Healing II",
+        "potion_33@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nHealing II",
           "$recipe_icon": "textures/items/potion_bottle_splash_heal",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Glistering Melon Slice ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.22s' * #reagent) = 'Glistering Melon Slice') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|33|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_34@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Harming",
+        "potion_34@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nHarming",
           "$recipe_icon": "textures/items/potion_bottle_harm",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Glistering Melon Slice ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.22s' * #reagent) = 'Glistering Melon Slice') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|34|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_35@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Harming",
+        "potion_35@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nHarming",
           "$recipe_icon": "textures/items/potion_bottle_splash_harm",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Glistering Melon Slice ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.22s' * #reagent) = 'Glistering Melon Slice') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|35|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_36@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Harming II",
+        "potion_36@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nHarming II",
           "$recipe_icon": "textures/items/potion_bottle_harm",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Glistering Melon Slice ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.22s' * #reagent) = 'Glistering Melon Slice') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|36|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_37@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Harming II",
+        "potion_37@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nHarming II",
           "$recipe_icon": "textures/items/potion_bottle_splash_harm",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Glistering Melon Slice ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.22s' * #reagent) = 'Glistering Melon Slice') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|37|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_38@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Regeneration",
+        "potion_38@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nRegeneration",
           "$recipe_icon": "textures/items/potion_bottle_regeneration",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Ghast Tear ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Ghast Tear') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|38|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_39@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Regeneration",
+        "potion_39@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nRegeneration",
           "$recipe_icon": "textures/items/potion_bottle_splash_regeneration",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Ghast Tear ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Ghast Tear') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|39|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_40@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Regeneration II",
+        "potion_40@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nRegeneration II",
           "$recipe_icon": "textures/items/potion_bottle_regeneration",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Ghast Tear ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Ghast Tear') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|40|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_41@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Regeneration II",
+        "potion_41@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nRegeneration II",
           "$recipe_icon": "textures/items/potion_bottle_splash_regeneration",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Ghast Tear ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Ghast Tear') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|41|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_42@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Regeneration (Extended)",
+        "potion_42@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nRegeneration (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_regeneration",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Ghast Tear ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Ghast Tear') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|42|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_43@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Regeneration (Extended)",
+        "potion_43@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nRegeneration (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_regeneration",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Ghast Tear ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Ghast Tear') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|43|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_44@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Poison",
+        "potion_44@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nPoison",
           "$recipe_icon": "textures/items/potion_bottle_poison",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|44|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_45@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Poison",
+        "potion_45@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nPoison",
           "$recipe_icon": "textures/items/potion_bottle_splash_poison",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|45|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_46@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Poison II",
+        "potion_46@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nPoison II",
           "$recipe_icon": "textures/items/potion_bottle_poison",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|46|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_47@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Poison II",
+        "potion_47@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nPoison II",
           "$recipe_icon": "textures/items/potion_bottle_splash_poison",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|47|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_48@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Poison (Extended)",
+        "potion_48@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nPoison (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_poison",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|48|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_49@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Poison (Extended)",
+        "potion_49@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nPoison (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_poison",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|49|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_50@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Harming",
+        "potion_50@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nHarming",
           "$recipe_icon": "textures/items/potion_bottle_harm",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|50|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_51@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Harming",
+        "potion_51@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nHarming",
           "$recipe_icon": "textures/items/potion_bottle_splash_harm",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|51|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_52@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Harming II",
+        "potion_52@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nHarming II",
           "$recipe_icon": "textures/items/potion_bottle_harm",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|52|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_53@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Harming II",
+        "potion_53@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nHarming II",
           "$recipe_icon": "textures/items/potion_bottle_splash_harm",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Spider Eye ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Spider Eye') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|53|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_54@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Leaping",
+        "potion_54@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nLeaping",
           "$recipe_icon": "textures/items/potion_bottle_jump",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|54|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_55@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Leaping",
+        "potion_55@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nLeaping",
           "$recipe_icon": "textures/items/potion_bottle_splash_jump",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|55|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_56@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Leaping II",
+        "potion_56@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nLeaping II",
           "$recipe_icon": "textures/items/potion_bottle_jump",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|56|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_57@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Leaping II",
+        "potion_57@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nLeaping II",
           "$recipe_icon": "textures/items/potion_bottle_splash_jump",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|57|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_58@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Leaping (Extended)",
+        "potion_58@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nLeaping (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_jump",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|58|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_59@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Leaping (Extended)",
+        "potion_59@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nLeaping (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_jump",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|59|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_60@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Slowness",
+        "potion_60@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSlowness",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|60|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_61@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Slowness",
+        "potion_61@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSlowness",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|61|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_62@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Slowness IV",
+        "potion_62@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSlowness IV",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|62|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_63@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Slowness IV",
+        "potion_63@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSlowness IV",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|63|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_64@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Slowness (Extended)",
+        "potion_64@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSlowness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Drinkable') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|64|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_65@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Slowness (Extended)",
+        "potion_65@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSlowness (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_moveSlowdown",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Rabbit's Foot ×') = #reagent)) and (not ((#reversed - 'Fermented Spider Eye ×') = #reversed)) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.6s' * #reagent) = 'Rabbit') and (('%.9s' * #splash) = 'Gunpowder') and (('%.20s' * #reversed) = 'Fermented Spider Eye') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|65|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_66@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Water Breathing",
+        "potion_66@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nWater Breathing",
           "$recipe_icon": "textures/items/potion_bottle_waterBreathing",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Pufferfish ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Pufferfish') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|66|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_67@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Water Breathing",
+        "potion_67@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nWater Breathing",
           "$recipe_icon": "textures/items/potion_bottle_splash_waterBreathing",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Pufferfish ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Pufferfish') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|67|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_68@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Water Breathing (Extended)",
+        "potion_68@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nWater Breathing (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_waterBreathing",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Pufferfish ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Pufferfish') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|68|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_69@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Water Breathing (Extended)",
+        "potion_69@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nWater Breathing (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_waterBreathing",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Pufferfish ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.10s' * #reagent) = 'Pufferfish') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|69|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_70@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Slow Falling",
+        "potion_70@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSlow Falling",
           "$recipe_icon": "textures/items/potion_bottle_slowFall",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Phantom Membrane ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.16s' * #reagent) = 'Phantom Membrane') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|70|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_71@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Slow Falling",
+        "potion_71@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSlow Falling",
           "$recipe_icon": "textures/items/potion_bottle_splash_slowFall",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Phantom Membrane ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.16s' * #reagent) = 'Phantom Membrane') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|71|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_72@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of Slow Falling (Extended)",
+        "potion_72@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nSlow Falling (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_slowFall",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Phantom Membrane ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.16s' * #reagent) = 'Phantom Membrane') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|72|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_73@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of Slow Falling (Extended)",
+        "potion_73@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nSlow Falling (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_slowFall",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Phantom Membrane ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.16s' * #reagent) = 'Phantom Membrane') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|73|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_74@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of the Turtle Master",
+        "potion_74@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nthe Turtle Master",
           "$recipe_icon": "textures/items/potion_bottle_turtleMaster",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Turtle Shell ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Turtle Shell') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|74|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_75@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of the Turtle Master",
+        "potion_75@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nthe Turtle Master",
           "$recipe_icon": "textures/items/potion_bottle_splash_turtleMaster",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Turtle Shell ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Turtle Shell') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.10s' * #upgrade) = 'No upgrade') and (not ((#available - '|75|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_76@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of the Turtle Master II",
+        "potion_76@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nthe Turtle Master II",
           "$recipe_icon": "textures/items/potion_bottle_turtleMaster",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Turtle Shell ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Turtle Shell') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|76|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_77@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of the Turtle Master II",
+        "potion_77@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nthe Turtle Master II",
           "$recipe_icon": "textures/items/potion_bottle_splash_turtleMaster",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Turtle Shell ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not ((#upgrade - 'Glowstone Dust ×') = #upgrade)) and (not (not ((#upgrade - 'Redstone ×') = #upgrade))))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Turtle Shell') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.14s' * #upgrade) = 'Glowstone Dust') and (not ((#available - '|77|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_78@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Potion of the Turtle Master (Extended)",
+        "potion_78@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Potion of\nthe Turtle Master (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_turtleMaster",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Turtle Shell ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not (not ((#splash - 'Gunpowder ×') = #splash))) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Turtle Shell') and (('%.9s' * #splash) = 'Drinkable') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|78|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       },
       {
-        "potion_79@jagsby_alchemy_preview.potion": {
-          "$recipe_name": "Splash Potion of the Turtle Master (Extended)",
+        "potion_79@jagsby_alchemy_preview.recipe_gate": {
+          "$recipe_name": "Splash Potion of\nthe Turtle Master (Extended)",
           "$recipe_icon": "textures/items/potion_bottle_splash_turtleMaster",
-          "$recipe_selected": "((not ((#base - 'Nether Wart ×') = #base)) and (not ((#reagent - 'Turtle Shell ×') = #reagent)) and (not (not ((#reversed - 'Fermented Spider Eye ×') = #reversed))) and (not ((#splash - 'Gunpowder ×') = #splash)) and (not (not ((#upgrade - 'Glowstone Dust ×') = #upgrade))) and (not ((#upgrade - 'Redstone ×') = #upgrade)))"
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "alchemy_preview_state",
+              "source_property_name": "(1 * ((('%.11s' * #base) = 'Nether Wart') and (('%.12s' * #reagent) = 'Turtle Shell') and (('%.9s' * #splash) = 'Gunpowder') and (('%.11s' * #reversed) = 'No reversal') and (('%.8s' * #upgrade) = 'Redstone') and (not ((#available - '|79|') = #available))))",
+              "target_property_name": "#maximum_grid_items",
+              "binding_condition": "always"
+            }
+          ]
         }
       }
     ]
