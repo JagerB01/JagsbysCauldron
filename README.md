@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.46 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.46.mcaddon)
+[Download v0.0.47 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.47.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -87,6 +87,12 @@ pack load order. Cauldron's villager definition answers Frontier's survey reques
 with the villager's current trade tier. The hook uses Frontier's survey events
 and properties and works independently of the haggling toggle. Cauldron can
 also run standalone and has no Frontier pack dependency.
+
+Use a vanilla lead on a Frontier town or provincial guard, or lead a mounted
+patrol by its horse. The Cauldron behavior pack includes guard definitions
+from Frontier 0.0.168 with the same lead distances as Cauldron's villagers.
+Frontier still enforces town patrol boundaries. If Frontier changes these
+entity definitions in a future release, refresh Cauldron's overrides.
 
 Mob Far Scaling retains Cauldron's 400-block default per scaling level.
 Pack identifiers retain the original Cauldron UUIDs; do not activate
