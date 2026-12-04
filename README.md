@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.47 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.47.mcaddon)
+[Download v0.0.48 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.48.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -32,6 +32,9 @@ for one set of ingredients and one fuel charge, and plays the vanilla brewing
 sound. Sneak-use an empty table with blaze powder to charge it
 for 20 brews. Brew can also charge an empty table from your inventory. Sneak
 with a block to place it against the table.
+
+Each completed brew reports the batch to MineScape for Alchemy XP when its
+Cauldron bridge is installed.
 
 With MineScape and Frontier active, put Cauldron above Frontier in the
 **Resource Packs** stack. This lets Cauldron route the Alchemy Table through

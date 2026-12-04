@@ -42,6 +42,7 @@ const messages = [];
 const forms = [];
 const resolved = [];
 const brewSounds = [];
+const brewEvents = [];
 const tableFuel = new Map();
 const blockChanged = {};
 const storageKey = "jagsby:alchemy_fuel:minecraft:overworld:0,64,0";
@@ -119,6 +120,9 @@ globalThis.alchemyMocks = {
     beforeEvents: { startup: { subscribe(callback) { start = callback; } } },
     run(callback) { pending.push(callback); },
     async waitTicks(ticks) { retryWaits.push(ticks); },
+    sendScriptEvent(id, message) {
+      brewEvents.push({ id, payload: JSON.parse(message), fuel: tableFuel.get(storageKey), items: ids() });
+    },
   },
   Potions: {
     getEffectType(effectId) {
@@ -231,6 +235,18 @@ assert.deepEqual(ids(), [
   ["minecraft:splash_potion", 1, "minecraft:strong_strength"],
   ["minecraft:splash_potion", 1, "minecraft:strong_strength"],
 ]);
+assert.deepEqual(brewEvents, [{
+  id: "jagsby_cauldron:alchemy_brewed",
+  payload: {
+    playerId: player.id,
+    effectId: "minecraft:strong_strength",
+    deliveryId: "ThrownSplash",
+    ingredients: ["minecraft:nether_wart", "minecraft:blaze_powder", "minecraft:gunpowder", "minecraft:glowstone_dust"],
+    count: 3,
+  },
+  fuel: 19,
+  items: ids(),
+}]);
 
 slots = [
   item("minecraft:potion", 1, "minecraft:water"),
@@ -382,5 +398,10 @@ assert.deepEqual(slots.slice(0, 6).map(stack => stack.effectId), Array(6).fill("
 assert.deepEqual(brewSounds, [19, 18, 17, 19, 18].map(fuel => ({
   name: "random.potion.brewed", location: { x: 0.5, y: 64.5, z: 0.5 }, fuel,
 })));
+assert.deepEqual(brewEvents.map(event => event.payload.effectId), [
+  "minecraft:strong_strength", "minecraft:long_invisibility", "minecraft:strong_swiftness",
+  "minecraft:swiftness", "minecraft:swiftness",
+]);
+assert.ok(brewEvents.every(event => event.id === "jagsby_cauldron:alchemy_brewed" && event.payload.count === 3));
 assert.ok(forms.every(form => form.heading === "JC_ALCHEMY|Table"));
-console.log("PASS: uncancelled workbench clicks, repeated brewing, saved choices, and separate refueling.");
+console.log("PASS: workbench clicks, repeated brewing, saved choices, refueling, and one MineScape event per committed batch.");

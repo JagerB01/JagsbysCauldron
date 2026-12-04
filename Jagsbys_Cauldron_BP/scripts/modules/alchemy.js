@@ -114,6 +114,18 @@ function brew(player, plan, key, location) {
   for (const slot of outputSlots) changes.set(slot, potion.clone());
   commitBrew(snapshot, changes, key, (fuel || FUEL_CAPACITY) - 1);
   try {
+    system.sendScriptEvent("jagsby_cauldron:alchemy_brewed", JSON.stringify({
+      playerId: player.id,
+      effectId: plan.effectId,
+      deliveryId: plan.deliveryId,
+      ingredients: plan.requirements.map(ingredient => ingredient.id),
+      count: outputSlots.length,
+    }));
+  } catch (eventError) {
+    console.warn(`[Jagsby's Alchemy] Could not send the completed brew event: ${eventError}`);
+  }
+
+  try {
     player.dimension.playSound("random.potion.brewed", {
       x: location.x + 0.5, y: location.y + 0.5, z: location.z + 0.5,
     });
