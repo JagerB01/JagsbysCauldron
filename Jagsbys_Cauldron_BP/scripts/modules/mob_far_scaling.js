@@ -1,4 +1,4 @@
-import { world, system, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, Player, ItemStack } from "@minecraft/server";
+import { world, system, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, Player, ItemStack, EntityTypes } from "@minecraft/server";
 import { isCauldronModuleActive } from "../module_controller.js";
 
 //Created by IsraOrbit//
@@ -253,15 +253,15 @@ let config = {
     enderDragonResistance: 75           // Cambiado: 65 → 75
 };
 
-// Almacenar el nivel de cada mob escalado (para usarlo en el evento de muerte)
-const mobLevelMap = new Map();
-// Almacenar la resistencia de cada boss
-const bossResistanceMap = new Map();
-
 // ==================== TAG INTERNO ====================
 const SCALED_TAG = "mobfarscaling_scaled";
 const BOSS_SCALED_TAG = "mobfarscaling_boss_scaled";
 const ENDER_DRAGON_TAG = "mobfarscaling_ender_dragon";
+const SCALED_TAGS = [SCALED_TAG, BOSS_SCALED_TAG, ENDER_DRAGON_TAG];
+const ENDER_DRAGON_TYPE = "minecraft:ender_dragon";
+const LEVEL_PROPERTY = "jagsby_cauldron:mfs_level";
+const RESISTANCE_PROPERTY = "jagsby_cauldron:mfs_boss_resistance";
+const amplifierCache = new Map();
 
 // ==================== LISTA DE BOSSES POR ID (VANILLA + ADDON + CUSTOM) ====================
 // NOTA: El Ender Dragon ha sido removido de esta lista para tener configuración especial
@@ -325,25 +325,6 @@ let customBossIds = [];
 
 function getBossIds() {
     return [...VANILLA_BOSS_IDS, ...ADDON_BOSS_IDS, ...customBossIds];
-}
-
-function isBoss(entity) {
-    try {
-        const typeId = entity.typeId;
-        if (typeId === "minecraft:ender_dragon") return false;
-        const bossIds = getBossIds();
-        return bossIds.includes(typeId);
-    } catch (e) {
-        return false;
-    }
-}
-
-function isEnderDragon(entity) {
-    try {
-        return entity.typeId === "minecraft:ender_dragon";
-    } catch (e) {
-        return false;
-    }
 }
 
 // ==================== LISTA DE ANIMALES ====================
@@ -478,6 +459,30 @@ const DEFAULT_BLACKLIST = [];
 
 let blacklistedMobs = [];
 
+// These native actors normally cannot scale. Explicit list entries still take precedence.
+const nonMobTypes = [
+    "minecraft:item", "minecraft:xp_orb", "minecraft:falling_block", "minecraft:leash_knot",
+];
+let bossTypes;
+let animalTypes;
+let creatureTypes;
+let excludedTypes;
+let fallbackQuery;
+
+function refreshScalingLists() {
+    bossTypes = new Set(getBossIds());
+    bossTypes.delete(ENDER_DRAGON_TYPE);
+    animalTypes = new Set(getAnimalTypes());
+    creatureTypes = new Set(getCreatureTypes());
+    excludedTypes = new Set(nonMobTypes.filter(type => !bossTypes.has(type) && !animalTypes.has(type) && !creatureTypes.has(type)));
+    for (const type of blacklistedMobs) {
+        if (type !== ENDER_DRAGON_TYPE && !bossTypes.has(type)) excludedTypes.add(type);
+    }
+    fallbackQuery = undefined;
+}
+
+refreshScalingLists();
+
 // ==================== FUNCIÓN PROGRESIVA PARA RESISTENCIA DE BOSSES ====================
 function getBossResistance(mobLevel) {
     if (mobLevel <= 0) return 0;
@@ -600,6 +605,8 @@ function getRandomOreCount(isBoss) {
 
 // ==================== FUNCIONES PARA GUARDAR CONFIG GLOBAL ====================
 function saveGlobalConfig() {
+    amplifierCache.clear();
+    if (scalingReady) system.run(updateScalingSchedule);
     try {
         const globalConfig = {
             scalingPolicyVersion: 1,
@@ -701,9 +708,11 @@ function loadSavedLists() {
         console.warn(`[MobFarScaling] Error loading saved lists: ${e.message}`);
         blacklistedMobs = [...DEFAULT_BLACKLIST];
     }
+    refreshScalingLists();
 }
 
 function saveBlacklist() {
+    refreshScalingLists();
     try {
         world.setDynamicProperty("mobfarscaling_blacklist", JSON.stringify(blacklistedMobs));
         console.log(`[MobFarScaling] Blacklist saved: ${blacklistedMobs.length} mobs`);
@@ -713,6 +722,7 @@ function saveBlacklist() {
 }
 
 function saveAnimalList() {
+    refreshScalingLists();
     try {
         world.setDynamicProperty("mobfarscaling_animallist", JSON.stringify(customAnimalIds));
         console.log(`[MobFarScaling] Animal list saved: ${customAnimalIds.length} animals`);
@@ -722,6 +732,7 @@ function saveAnimalList() {
 }
 
 function saveCreatureList() {
+    refreshScalingLists();
     try {
         world.setDynamicProperty("mobfarscaling_creaturelist", JSON.stringify(customCreatureIds));
         console.log(`[MobFarScaling] Creature list saved: ${customCreatureIds.length} creatures`);
@@ -731,6 +742,7 @@ function saveCreatureList() {
 }
 
 function saveBossList() {
+    refreshScalingLists();
     try {
         world.setDynamicProperty("mobfarscaling_bosslist", JSON.stringify(customBossIds));
         console.log(`[MobFarScaling] Custom bosses saved: ${customBossIds.length} bosses`);
@@ -739,96 +751,40 @@ function saveBossList() {
     }
 }
 
-// ==================== DEFINICIÓN DE MOBS POR TIPO ====================
-const monsterFamilies = ["monster", "hoglin", "infected"];
-const animalFamilies = ["animal"];
+const monsterFamilies = new Set(["monster", "hoglin", "infected"]);
+const FRONTIER_GUARD = "frontier_guard";
+const RETRY_SCALING = Symbol("Retry scaling");
 
-// ==================== FUNCIONES DE VERIFICACIÓN ====================
-function isBlacklisted(entity) {
-    try {
-        const typeId = entity.typeId;
-        return blacklistedMobs.includes(typeId);
-    } catch (e) {
-        return false;
-    }
+function matchesMonsterFamily(family) {
+    return monsterFamilies.has(family);
 }
 
 function isMonster(entity) {
-    if (isBlacklisted(entity)) return false;
-    if (isBoss(entity)) return false;
-    if (isEnderDragon(entity)) return false;
-    if (!config.monsterEnabled) return false;
-
+    const type = entity.typeId;
+    if (!config.monsterEnabled || excludedTypes.has(type) || bossTypes.has(type) || type === ENDER_DRAGON_TYPE) return false;
     try {
-        const families = entity.getComponent("minecraft:type_family");
-        if (families) {
-            const familyTypes = families.getTypeFamilies();
-
-            let hasTargetFamily = false;
-            for (const targetFamily of monsterFamilies) {
-                if (familyTypes.includes(targetFamily)) {
-                    hasTargetFamily = true;
-                    break;
-                }
-            }
-
-            if (!hasTargetFamily) return false;
-
-            return true;
-        }
-    } catch (e) {
-        return false;
-    }
-    return false;
-}
-
-function isAnimal(entity) {
-    if (isBlacklisted(entity)) return false;
-    if (isBoss(entity)) return false;
-    if (isEnderDragon(entity)) return false;
-    if (!config.animalEnabled) return false;
-
-    try {
-        const families = entity.getComponent("minecraft:type_family");
-        if (families) {
-            const familyTypes = families.getTypeFamilies();
-            for (const animalFamily of animalFamilies) {
-                if (familyTypes.includes(animalFamily)) {
-                    return true;
-                }
-            }
-        }
-
-        const typeId = entity.typeId;
-        return getAnimalTypes().includes(typeId);
-    } catch (e) {
+        return entity.getComponent("minecraft:type_family")?.getTypeFamilies().some(matchesMonsterFamily) === true;
+    } catch {
         return false;
     }
 }
 
-function isFrontierGuard(entity) {
-    return entity.typeId.startsWith("jagsby_frontier:") &&
-        entity.getComponent("minecraft:type_family")?.hasTypeFamily("frontier_guard") === true;
-}
-
-function isCreature(entity) {
-    if (isBlacklisted(entity)) return false;
-    if (isBoss(entity)) return false;
-    if (isEnderDragon(entity)) return false;
-    if (!config.creatureEnabled) return false;
-
-    try {
-        return isFrontierGuard(entity) || getCreatureTypes().includes(entity.typeId);
-    } catch (e) {
-        return false;
+function ordinaryScalingKind(entity, type, canRetry) {
+    const listed = (config.creatureEnabled && creatureTypes.has(type)) || (config.animalEnabled && animalTypes.has(type));
+    const frontier = type.startsWith("jagsby_frontier:");
+    if (listed && !frontier) return SCALED_TAG;
+    if (!listed && !config.monsterEnabled && !config.animalEnabled && !(frontier && config.creatureEnabled)) return;
+    const families = entity.getComponent("minecraft:type_family")?.getTypeFamilies();
+    if (!families) {
+        if (canRetry) return RETRY_SCALING;
+        return listed ? SCALED_TAG : undefined;
     }
-}
-
-function shouldScale(entity) {
-    if (isBlacklisted(entity)) return false;
-    if (isBoss(entity)) return false;
-    if (isEnderDragon(entity)) return false;
-    return isMonster(entity) || isAnimal(entity) || isCreature(entity);
+    const guard = frontier && families.includes(FRONTIER_GUARD);
+    if (listed || (config.creatureEnabled && guard)
+        || (config.monsterEnabled && families.some(matchesMonsterFamily))
+        || (config.animalEnabled && families.includes("animal"))) {
+        return guard ? FRONTIER_GUARD : SCALED_TAG;
+    }
 }
 
 // ==================== FUNCIÓN PARA VERIFICAR UNDEAD ====================
@@ -1033,158 +989,70 @@ function calculateMobLevel(x, y, z) {
     return finalLevel;
 }
 
-// ==================== FUNCIÓN PARA APLICAR EFECTOS A MONSTRUOS ====================
-function applyMonsterEffects(entity, level) {
-    if (level <= 0) return false;
-
-    try {
-        if (entity.hasTag(SCALED_TAG)) return false;
-        const frontierGuard = isFrontierGuard(entity);
-
-        // Obtener el componente de salud
-        const healthComponent = entity.getComponent("minecraft:health");
-        if (!healthComponent) {
-            console.warn(`[MobFarScaling] No health component found for ${entity.typeId}`);
-            return false;
-        }
-
-        // Calcular el amplifier de health_boost
-        const healthAmplifier = getHealthAmplifier(level, config.healthBoostPerLevel);
-
-        // ============ PASO 1: APLICAR HEALTH BOOST PRIMERO ============
-        // Esto aumenta la salud máxima real del mob
-        if (config.healthBoostPerLevel > 0 && healthAmplifier >= 0) {
-            entity.addEffect("health_boost", 999999, {
-                amplifier: healthAmplifier,
-                showParticles: false
-            });
-        }
-
-        // ============ PASO 2: CURAR AL MOB HASTA SU NUEVA SALUD MÁXIMA ============
-        // Ahora que health_boost está aplicado, la salud máxima ha aumentado
-        // Obtenemos la salud máxima actual (que ya incluye el boost)
-        const currentMaxHealth = healthComponent.effectiveMax;
-        const currentHealth = healthComponent.currentValue;
-
-        // Si la salud actual es menor que la nueva máxima, curar
-        if (currentHealth < currentMaxHealth) {
-            // Curar hasta el máximo usando el mismo método que healPlayer
-            healthComponent.setCurrentValue(currentMaxHealth);
-            console.log(`[MobFarScaling] ${entity.typeId} curado a máxima salud (${currentMaxHealth} HP)`);
-        }
-
-        // Aplicar Strength
-        if (config.strengthPerLevel > 0) {
-            const strengthAmplifier = getStrengthAmplifier(level, config.strengthPerLevel);
-            if (strengthAmplifier >= 0) {
-                entity.addEffect("strength", 999999, {
-                    amplifier: strengthAmplifier,
-                    showParticles: false
-                });
-            }
-        }
-
-        // Aplicar Speed
-        if (!frontierGuard && config.speedPerLevel > 0) {
-            const speedAmplifier = getSpeedAmplifier(level, config.speedPerLevel);
-            if (speedAmplifier >= 0) {
-                entity.addEffect("speed", 999999, {
-                    amplifier: speedAmplifier,
-                    showParticles: false
-                });
-            }
-        }
-
-        // Marcar como escalado
-        entity.addTag(SCALED_TAG);
-        // The level map is used for bonus drops and XP on death.
-        if (!frontierGuard) mobLevelMap.set(entity.id, level);
-
-        return true;
-
-    } catch (error) {
-        console.warn(`[MobFarScaling] Error applying effects to ${entity.typeId}: ${error.message}`);
-        return false;
+function amplifiersAtLevel(level) {
+    let amplifiers = amplifierCache.get(level);
+    if (!amplifiers) {
+        if (amplifierCache.size >= 128) amplifierCache.clear();
+        amplifiers = {
+            health: getHealthAmplifier(level, config.healthBoostPerLevel),
+            strength: getStrengthAmplifier(level, config.strengthPerLevel),
+            speed: getSpeedAmplifier(level, config.speedPerLevel),
+        };
+        amplifierCache.set(level, amplifiers);
     }
+    return amplifiers;
 }
 
-// ==================== FUNCIÓN PARA APLICAR RESISTENCIA A BOSSES ====================
+function applyMonsterEffects(entity, level, health, frontierGuard) {
+    const { health: healthAmplifier, strength, speed } = amplifiersAtLevel(level);
+    if (config.healthBoostPerLevel > 0 && healthAmplifier >= 0) {
+        entity.addEffect("health_boost", 999999, { amplifier: healthAmplifier, showParticles: false });
+    }
+
+    const maxHealth = health.effectiveMax;
+    if (health.currentValue < maxHealth) health.setCurrentValue(maxHealth);
+
+    if (config.strengthPerLevel > 0 && strength >= 0) {
+        entity.addEffect("strength", 999999, { amplifier: strength, showParticles: false });
+    }
+    if (!frontierGuard && config.speedPerLevel > 0 && speed >= 0) {
+        entity.addEffect("speed", 999999, { amplifier: speed, showParticles: false });
+    }
+
+    // Frontier guards keep their own death rewards.
+    if (!frontierGuard) entity.setDynamicProperty(LEVEL_PROPERTY, level);
+    entity.addTag(SCALED_TAG);
+}
+
 function applyBossResistance(entity, level) {
-    if (level <= 0) return false;
-    if (!config.bossEnabled) return false;
+    const resistance = getBossResistance(level);
+    entity.setDynamicProperty(LEVEL_PROPERTY, level);
+    entity.setDynamicProperty(RESISTANCE_PROPERTY, resistance);
+    entity.addTag(BOSS_SCALED_TAG);
+    const bossName = entity.typeId.split(":").pop();
+    console.log(`§a[MobFarScaling] §7${bossName} §e(Level ${level}) §7has §a${resistance}% damage resistance`);
+}
 
+function readScalingNumber(entity, property) {
     try {
-        if (entity.hasTag(BOSS_SCALED_TAG)) return false;
-
-        const resistance = getBossResistance(level);
-        bossResistanceMap.set(entity.id, resistance);
-
-        entity.addTag(BOSS_SCALED_TAG);
-        mobLevelMap.set(entity.id, level);
-
-        const bossName = entity.typeId.split(":").pop();
-        console.log(`§a[MobFarScaling] §7${bossName} §e(Level ${level}) §7has §a${resistance}% damage resistance`);
-
-        return true;
-    } catch (error) {
-        return false;
+        const value = entity.getDynamicProperty(property);
+        if (typeof value === "number") return value;
+    } catch {
+        // An actor may be removed during an event callback from another pack.
     }
 }
 
-// ==================== FUNCIÓN PARA APLICAR RESISTENCIA A ENDER DRAGON ====================
-function applyEnderDragonResistance(entity) {
-    if (config.enderDragonResistance <= 0) return false;
-
-    try {
-        if (entity.hasTag(ENDER_DRAGON_TAG)) return false;
-
-        entity.addTag(ENDER_DRAGON_TAG);
-
-        const resistance = config.enderDragonResistance;
-        console.log(`§a[MobFarScaling] §7Ender Dragon §7has §a${resistance}% damage resistance`);
-
-        return true;
-    } catch (error) {
-        return false;
-    }
-}
-
-// ==================== EVENTO PARA REDUCIR DAÑO EN BOSSES ====================
-world.beforeEvents.entityHurt.subscribe((event) => {
+function reduceBossDamage(event) {
     if (!isCauldronModuleActive("mfs")) return;
-    const { hurtEntity, damage } = event;
+    const { hurtEntity } = event;
+    const resistance = hurtEntity.typeId === ENDER_DRAGON_TYPE
+        ? config.enderDragonResistance : readScalingNumber(hurtEntity, RESISTANCE_PROPERTY);
+    if (resistance > 0) event.damage *= 1 - resistance / 100;
+}
 
-    // Verificar si es Ender Dragon (config especial)
-    if (isEnderDragon(hurtEntity)) {
-        const resistance = config.enderDragonResistance;
-        if (resistance <= 0) return;
-
-        const damageReduction = resistance / 100;
-        const reducedDamage = damage * (1 - damageReduction);
-
-        event.damage = reducedDamage;
-
-        const damageAbsorbed = damage - reducedDamage;
-        console.log(`§e[MobFarScaling] §7Ender Dragon §7received §c${reducedDamage.toFixed(1)} damage §7(original: §c${damage.toFixed(1)}§7, reduced by §a${resistance}%§7, absorbed: §c${damageAbsorbed.toFixed(1)}§7)`);
-        return;
-    }
-
-    // Verificar si es boss normal
-    if (!hurtEntity.hasTag(BOSS_SCALED_TAG)) return;
-
-    const resistance = bossResistanceMap.get(hurtEntity.id);
-    if (resistance === undefined || resistance <= 0) return;
-
-    const damageReduction = resistance / 100;
-    const reducedDamage = damage * (1 - damageReduction);
-
-    event.damage = reducedDamage;
-
-    const damageAbsorbed = damage - reducedDamage;
-
-    const bossName = hurtEntity.typeId.split(":").pop();
-    const level = calculateMobLevel(hurtEntity.location.x, hurtEntity.location.y, hurtEntity.location.z);
-    console.log(`§e[MobFarScaling] §7${bossName} §e(Level ${level}) §7received §c${reducedDamage.toFixed(1)} damage §7(original: §c${damage.toFixed(1)}§7, reduced by §a${resistance}%§7, absorbed: §c${damageAbsorbed.toFixed(1)}§7)`);
+world.beforeEvents.entityHurt.subscribe(reduceBossDamage, { entityFilter: { type: ENDER_DRAGON_TYPE } });
+world.beforeEvents.entityHurt.subscribe(reduceBossDamage, {
+    entityFilter: { tags: [BOSS_SCALED_TAG], excludeTypes: [ENDER_DRAGON_TYPE] },
 });
 
 // ==================== FUNCIÓN PARA DROPEAR MINERALES ====================
@@ -1227,60 +1095,186 @@ function tryDropOre(entity, level, isBossEntity) {
     return false;
 }
 
-// ==================== VERIFICAR MOBS CADA 20 TICKS ====================
-system.runInterval(() => {
-    if (!isCauldronModuleActive("mfs")) return;
-    if (!config.enabled) return;
+const FALLBACK_INTERVAL = 100;
+const ENTITIES_PER_TICK = 64;
+const EVENTS_PER_TICK_WITH_FALLBACK = 48;
+const MAX_PENDING_EVENTS = 2048;
+const MAX_EVENT_ATTEMPTS = 4;
 
-    const checkedDimensions = new Set();
+// Keep IDs only. A queued entity can unload, despawn or die before its turn.
+const pendingEntities = new Map();
+let fallbackDimensions = [];
+let fallbackEntities = [];
+let fallbackInterval;
+let processingRun;
+let scalingReady = false;
+
+function scalingEnabled() {
+    return scalingReady && config.enabled && isCauldronModuleActive("mfs");
+}
+
+function hasScalingTargets() {
+    return config.monsterEnabled || config.animalEnabled || config.creatureEnabled
+        || config.bossEnabled || config.enderDragonResistance > 0;
+}
+
+function occupiedDimensions() {
+    const dimensions = new Map();
     for (const player of world.getAllPlayers()) {
+        if (!player.isValid) continue;
         const dimension = player.dimension;
-        if (checkedDimensions.has(dimension.id)) continue;
-        checkedDimensions.add(dimension.id);
-        const allEntities = dimension.getEntities();
+        dimensions.set(dimension.id, dimension);
+    }
+    return dimensions;
+}
 
-        for (const entity of allEntities) {
-            // Buffs are one-time adjustments. Skip marked mobs before reading
-            // location, calculating levels, or looking up type/family components.
-            if (entity.hasTag(SCALED_TAG) || entity.hasTag(BOSS_SCALED_TAG) || entity.hasTag(ENDER_DRAGON_TAG)) continue;
-            const location = entity.location;
-            const level = calculateMobLevel(location.x, location.y, location.z);
+function clearScalingWork() {
+    pendingEntities.clear();
+    fallbackDimensions = [];
+    fallbackEntities = [];
+}
 
-            if (level <= 0) continue;
+function scheduleScalingWork() {
+    processingRun ??= system.run(processScalingWork);
+}
 
-            // Verificar Ender Dragon (config especial)
-            if (isEnderDragon(entity)) {
-                if (!entity.hasTag(ENDER_DRAGON_TAG)) {
-                    applyEnderDragonResistance(entity);
-                }
-                continue;
-            }
+function queueScalingEntity({ entity }) {
+    if (!scalingEnabled() || !hasScalingTargets() || excludedTypes.has(entity.typeId)) return;
+    const id = entity.id;
+    if (pendingEntities.has(id) || pendingEntities.size >= MAX_PENDING_EVENTS) return;
+    pendingEntities.set(id, MAX_EVENT_ATTEMPTS);
+    scheduleScalingWork();
+}
 
-            if (isBoss(entity)) {
-                if (!entity.hasTag(BOSS_SCALED_TAG)) {
-                    applyBossResistance(entity, level);
-                }
-                continue;
-            }
+function scaleCandidate(id, dimensions, canRetry) {
+    const entity = world.getEntity(id);
+    if (!entity?.isValid) return RETRY_SCALING;
+    if (!dimensions.has(entity.dimension.id)) return;
+    const type = entity.typeId;
+    if (excludedTypes.has(type) || SCALED_TAGS.some(tag => entity.hasTag(tag))) return;
+    const dragon = type === ENDER_DRAGON_TYPE;
+    const boss = bossTypes.has(type);
+    if ((dragon && config.enderDragonResistance <= 0) || (boss && !config.bossEnabled)) return;
 
-            if (!shouldScale(entity)) continue;
-            if (entity.hasTag(SCALED_TAG)) continue;
+    const { x, y, z } = entity.location;
+    const level = calculateMobLevel(x, y, z);
+    if (level <= 0) return;
+    const kind = dragon ? ENDER_DRAGON_TAG : boss ? BOSS_SCALED_TAG : ordinaryScalingKind(entity, type, canRetry);
+    if (!kind || kind === RETRY_SCALING) return kind;
 
-            applyMonsterEffects(entity, level);
+    const health = entity.getComponent("minecraft:health");
+    if (health && health.currentValue <= 0) return;
+    if (kind === ENDER_DRAGON_TAG) {
+        entity.addTag(ENDER_DRAGON_TAG);
+        console.log(`§a[MobFarScaling] §7Ender Dragon §7has §a${config.enderDragonResistance}% damage resistance`);
+    } else if (kind === BOSS_SCALED_TAG) {
+        applyBossResistance(entity, level);
+    } else if (health) {
+        applyMonsterEffects(entity, level, health, kind === FRONTIER_GUARD);
+    } else {
+        return RETRY_SCALING;
+    }
+}
+
+function tryScaleCandidate(id, dimensions, canRetry = false) {
+    try {
+        return scaleCandidate(id, dimensions, canRetry);
+    } catch (error) {
+        if (error.name !== "InvalidEntityError") {
+            console.warn(`[MobFarScaling] Could not process entity ${id}: ${error.message}`);
         }
     }
-}, 20);
+}
+
+function readFallbackCandidates(dimension) {
+    try {
+        // An exact ID can qualify even without a family or when its family is disabled.
+        fallbackQuery ??= {
+            excludeTags: SCALED_TAGS,
+            excludeTypes: [...excludedTypes].filter(type => EntityTypes.get(type)),
+        };
+        return dimension.getEntities(fallbackQuery).map(entity => entity.id);
+    } catch (error) {
+        console.warn(`[MobFarScaling] Fallback scan failed for ${dimension.id}: ${error.message}`);
+        return [];
+    }
+}
+
+function processScalingWork() {
+    processingRun = undefined;
+    if (!scalingEnabled() || !hasScalingTargets()) {
+        clearScalingWork();
+        return;
+    }
+    const dimensions = occupiedDimensions();
+    if (!dimensions.size) {
+        clearScalingWork();
+        return;
+    }
+
+    // At most one native query per tick. Drain its results before querying another dimension.
+    if (!fallbackEntities.length && fallbackDimensions.length) {
+        const dimension = dimensions.get(fallbackDimensions.shift());
+        if (dimension) fallbackEntities = readFallbackCandidates(dimension);
+    }
+    const handled = fallbackEntities.length ? new Set() : undefined;
+    const eventBudget = handled ? EVENTS_PER_TICK_WITH_FALLBACK : ENTITIES_PER_TICK;
+    const eventCount = Math.min(pendingEntities.size, eventBudget);
+    for (let i = 0; i < eventCount; i++) {
+        const [id, attempts] = pendingEntities.entries().next().value;
+        pendingEntities.delete(id);
+        handled?.add(id);
+        if (tryScaleCandidate(id, dimensions, attempts > 1) === RETRY_SCALING && attempts > 1) {
+            pendingEntities.set(id, attempts - 1);
+        }
+    }
+    for (let i = eventCount; i < ENTITIES_PER_TICK && fallbackEntities.length; i++) {
+        const id = fallbackEntities.pop();
+        if (!handled?.has(id) && !pendingEntities.has(id)) tryScaleCandidate(id, dimensions);
+    }
+    if (pendingEntities.size || fallbackEntities.length || fallbackDimensions.length) scheduleScalingWork();
+}
+
+function requestFallback() {
+    if (!scalingEnabled() || !hasScalingTargets() || fallbackDimensions.length || fallbackEntities.length) return;
+    fallbackDimensions = [...occupiedDimensions().keys()];
+    if (fallbackDimensions.length) scheduleScalingWork();
+}
+
+function removePendingEntity({ removedEntityId }) {
+    pendingEntities.delete(removedEntityId);
+}
+
+function updateScalingSchedule() {
+    if (scalingEnabled() && hasScalingTargets()) {
+        if (fallbackInterval === undefined) {
+            world.afterEvents.entitySpawn.subscribe(queueScalingEntity);
+            world.afterEvents.entityLoad.subscribe(queueScalingEntity);
+            world.afterEvents.entityRemove.subscribe(removePendingEntity);
+            fallbackInterval = system.runInterval(requestFallback, FALLBACK_INTERVAL);
+            requestFallback();
+        }
+        return;
+    }
+    if (fallbackInterval !== undefined) {
+        world.afterEvents.entitySpawn.unsubscribe(queueScalingEntity);
+        world.afterEvents.entityLoad.unsubscribe(queueScalingEntity);
+        world.afterEvents.entityRemove.unsubscribe(removePendingEntity);
+        system.clearRun(fallbackInterval);
+    }
+    if (processingRun !== undefined) system.clearRun(processingRun);
+    fallbackInterval = undefined;
+    processingRun = undefined;
+    clearScalingWork();
+}
 
 // ==================== EVENTO DE MUERTE PARA XP Y MINERALES ====================
-world.afterEvents.entityDie.subscribe(event => {
-    if (!isCauldronModuleActive("mfs")) return;
-    if (!config.enabled) return;
-
-    const deadEntity = event.deadEntity;
-    const damageSource = event.damageSource;
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
+    if (pendingEntities.size) pendingEntities.delete(deadEntity.id);
+    if (!scalingEnabled()) return;
 
     // Verificar Ender Dragon (config especial)
-    if (isEnderDragon(deadEntity)) {
+    if (deadEntity.typeId === ENDER_DRAGON_TYPE) {
         const resistance = config.enderDragonResistance;
         if (resistance > 0) {
             const xpAmount = resistance * config.xpOrbsPerLevel;
@@ -1310,58 +1304,21 @@ world.afterEvents.entityDie.subscribe(event => {
                 }
             }
         }
-        // Limpiar tags
-        try {
-            if (deadEntity.hasTag(ENDER_DRAGON_TAG)) {
-                deadEntity.removeTag(ENDER_DRAGON_TAG);
-            }
-        } catch { }
         return;
     }
 
-    const mobLevel = mobLevelMap.get(deadEntity.id);
-
-    let isBossEntity = false;
-    try {
-        if (deadEntity.isValid()) {
-            isBossEntity = deadEntity.hasTag(BOSS_SCALED_TAG);
-        }
-    } catch (error) {
-        isBossEntity = bossResistanceMap.has(deadEntity.id);
-    }
-
-    mobLevelMap.delete(deadEntity.id);
-    bossResistanceMap.delete(deadEntity.id);
-
-    if (mobLevel === undefined) return;
-
-    const level = mobLevel;
-
-    if (level <= 0) return;
-
-    let healthLevel = 0, strengthLevel = 0, speedLevel = 0;
-    let resistance = 0;
-
-    if (!isBossEntity) {
-        healthLevel = getHealthAmplifier(level, config.healthBoostPerLevel) + 1;
-        strengthLevel = getStrengthAmplifier(level, config.strengthPerLevel) + 1;
-        speedLevel = getSpeedAmplifier(level, config.speedPerLevel) + 1;
-    } else {
-        resistance = getBossResistance(level);
-    }
-
-    let xpAmount;
-    if (isBossEntity) {
-        xpAmount = getBonusXPBoss(level) * config.xpOrbsPerLevel;
-    } else {
-        xpAmount = getBonusXP(level) * config.xpOrbsPerLevel;
-    }
+    const level = readScalingNumber(deadEntity, LEVEL_PROPERTY);
+    if (level === undefined || level <= 0) return;
+    const resistance = readScalingNumber(deadEntity, RESISTANCE_PROPERTY);
+    const isBossEntity = resistance !== undefined;
+    const xpAmount = (isBossEntity ? getBonusXPBoss(level) : getBonusXP(level)) * config.xpOrbsPerLevel;
 
     const mobName = deadEntity.typeId.split(":").pop();
     if (isBossEntity) {
         console.log(`§e[MobFarScaling] §7${mobName} §e(Level ${level}) §7was killed. Resistance: §a${resistance}% §7Bonus XP: §e${xpAmount} orbs`);
     } else {
-        console.log(`§e[MobFarScaling] §7${mobName} §e(Level ${level}) §7was killed. Effects: Health Boost ${healthLevel}, Strength ${strengthLevel}, Speed ${speedLevel}. Bonus XP: ${xpAmount} orbs`);
+        const { health, strength, speed } = amplifiersAtLevel(level);
+        console.log(`§e[MobFarScaling] §7${mobName} §e(Level ${level}) §7was killed. Effects: Health Boost ${health + 1}, Strength ${strength + 1}, Speed ${speed + 1}. Bonus XP: ${xpAmount} orbs`);
     }
 
     if (xpAmount > 0) {
@@ -2512,6 +2469,8 @@ system.runTimeout(() => {
     console.log("§a[MobFarScaling] Loading saved data...");
     loadGlobalConfig();
     loadSavedLists();
+    scalingReady = true;
+    updateScalingSchedule();
 
     console.log("§a=========================================");
     console.log(`§a[MobFarScaling] System: ${config.enabled ? "ENABLED" : "DISABLED"}`);
@@ -2571,9 +2530,12 @@ world.afterEvents.entityDie.subscribe(event => {
     try {
         if (event.deadEntity.hasTag(SCALED_TAG)) {
             event.deadEntity.removeTag(SCALED_TAG);
+            event.deadEntity.setDynamicProperty(LEVEL_PROPERTY);
         }
         if (event.deadEntity.hasTag(BOSS_SCALED_TAG)) {
             event.deadEntity.removeTag(BOSS_SCALED_TAG);
+            event.deadEntity.setDynamicProperty(LEVEL_PROPERTY);
+            event.deadEntity.setDynamicProperty(RESISTANCE_PROPERTY);
         }
         if (event.deadEntity.hasTag(ENDER_DRAGON_TAG)) {
             event.deadEntity.removeTag(ENDER_DRAGON_TAG);

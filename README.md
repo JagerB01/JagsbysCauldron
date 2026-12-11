@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
 
-[Download v0.0.48 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.48.mcaddon)
+[Download v0.0.49 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.49.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -109,9 +109,13 @@ golems, wolves (including tamed wolves), polar bears, bees, endermen, piglins,
 zombified piglins, llamas, trader llamas, pandas, dolphins, pufferfish and axolotls.
 Villagers, wandering traders, allays and copper golems are excluded by default.
 Boss handling is unchanged. Existing scaling effects are not removed.
-Buffs are applied once and marked with persistent entity tags. Each occupied
-dimension is scanned once per second, and tagged mobs skip level calculations
-and effect application.
+Buffs are applied once on spawn or load and marked with persistent entity tags.
+The original scaling level and boss resistance are stored on each newly scaled
+mob so they survive unloading and a world restart. A filtered fallback runs
+every 100 ticks for occupied dimensions to catch missed events and unscaled
+mobs that enter a scaling zone. The fallback queries one dimension at a time,
+and scaling work is limited to 64 candidates per tick. A mob that walks into
+a scaling zone can take until the next fallback pass to receive its buffs.
 
 Frontier town and provincial guards get the usual Health Boost and Strength
 effects when creature scaling is enabled. They keep their normal movement
