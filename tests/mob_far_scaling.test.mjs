@@ -55,7 +55,9 @@ function realm(saved = {}, moduleEnabled = true) {
         clearRun: handle => handles.delete(handle),
         beforeEvents: { startup: signal() },
     };
+    const scores = new Map();
     const world = {
+        scoreboard: { getObjective: () => ({getScore:k=>scores.get(k)}) },
         beforeEvents, afterEvents,
         getDynamicProperty: key => properties.get(key),
         setDynamicProperty: (key, value) => properties.set(key, value),
@@ -75,7 +77,7 @@ function realm(saved = {}, moduleEnabled = true) {
         };
     `, context);
     return {
-        queries, lookups, rewards, properties,
+        queries, lookups, rewards, properties, scores,
         saveGlobalConfig: context.api.saveGlobalConfig,
         calculateMobLevel: context.api.calculateMobLevel,
         get config() { return context.api.config; },
@@ -358,3 +360,29 @@ crowded.advance();
 assert.deepEqual(crowded.lookups, []);
 
 console.log("PASS: MFS spawn/load, delayed components, filtered and staggered fallback, level thresholds, custom mobs, boss reloads, death rewards, and disabled scheduling.");
+
+{
+    const sim = realm();
+    const alt = sim.dimension("mm:alterrealm"), outside = sim.dimension("overworld");
+    sim.occupy(alt, outside);
+    sim.advance(15);
+    for (const axis of "xyz") {
+        sim.scores.set(axis+"0",0);
+        sim.scores.set(axis+"1",300);
+    }
+    sim.scores.set("live",1);
+    for (const level of [0,8,13,2147483647]) {
+        sim.scores.set("level",level);
+        const pos = {x:155,y:16,z:155};
+        const entity = sim.register(mob(alt,"zombie",["monster"],pos),"entitySpawn");
+        const normal = sim.register(mob(outside,"zombie",["monster"],pos),"entityLoad");
+        sim.advance(2);
+        assert.equal(entity.properties.get(levelKey) ?? 0,level);
+        assert.equal(normal.properties.get(levelKey),3);
+        const applied = entity.effects.length;
+        sim.emit("entityLoad",entity);
+        sim.advance(2);
+        assert.equal(entity.effects.length,applied);
+        assert.equal(entity.properties.get("jagsby_cauldron:expedition_reward_level"),3);
+    }
+}

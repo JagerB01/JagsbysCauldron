@@ -509,6 +509,7 @@ function getBossResistance(mobLevel) {
         if (cumulativeLevels >= step) {
             cumulativeLevels = 0;
             currentResistance = Math.min(currentResistance + 1, maxResistance);
+            if (currentResistance === maxResistance) break;
         }
     }
 
@@ -813,6 +814,7 @@ function getHealthAmplifier(mobLevel, basePerLevel) {
     let step = 2;
 
     for (let level = 11; level <= mobLevel; level++) {
+        if (currentAmplifier * basePerLevel - 1 >= maxBoost || basePerLevel === 0) break;
         if (currentAmplifier >= 40) {
             step = 6;
         } else if (currentAmplifier >= 30) {
@@ -845,6 +847,7 @@ function getStrengthAmplifier(level, basePerLevel) {
     let step = 6;
 
     for (let mobLevel = 1; mobLevel <= level; mobLevel++) {
+        if (currentAmplifier * basePerLevel - 1 >= maxStrength || basePerLevel === 0) break;
         if (currentAmplifier >= 4) {
             step = 24;
         } else if (currentAmplifier >= 3) {
@@ -877,6 +880,7 @@ function getSpeedAmplifier(level, basePerLevel) {
     let step = 12;
 
     for (let mobLevel = 1; mobLevel <= level; mobLevel++) {
+        if (currentAmplifier * basePerLevel - 1 >= maxSpeed || basePerLevel === 0) break;
         if (currentAmplifier >= 2) {
             step = 21;
         } else if (currentAmplifier >= 1) {
@@ -1146,6 +1150,27 @@ function queueScalingEntity({ entity }) {
     scheduleScalingWork();
 }
 
+// Read at the point of scaling. A shared scoreboard works across independent
+// behavior-pack UUIDs, including late entity loads. Zero is an explicit override.
+const EXP_REWARD = "jagsby_cauldron:expedition_reward_level";
+function expeditionLevel(dimension, location) {
+    if (dimension.id !== "mm:alterrealm") return;
+    const board = world.scoreboard.getObjective("mm_expedition");
+    if (board?.getScore("live") !== 1) return;
+    for (const axis of ["x", "y", "z"]) {
+        if (!(location[axis] >= board.getScore(axis+"0") &&
+            location[axis] < board.getScore(axis+"1")+1)) return;
+    }
+    const level = board.getScore("level");
+    if (Number.isInteger(level) && level >= 0) return level;
+}
+
+system.afterEvents?.scriptEventReceive.subscribe(({id,message}) => {
+    if (id !== "mm:exp_probe" || !scalingEnabled()) return;
+    const board = world.scoreboard.getObjective("mm_expedition");
+    if (board && String(board.getScore("serial")) === message) board.setScore("mfs",Number(message));
+});
+
 function scaleCandidate(id, dimensions, canRetry) {
     const entity = world.getEntity(id);
     if (!entity?.isValid) return RETRY_SCALING;
@@ -1157,13 +1182,24 @@ function scaleCandidate(id, dimensions, canRetry) {
     if ((dragon && config.enderDragonResistance <= 0) || (boss && !config.bossEnabled)) return;
 
     const { x, y, z } = entity.location;
-    const level = calculateMobLevel(x, y, z);
-    if (level <= 0) return;
+    const override = expeditionLevel(entity.dimension, entity.location);
+    const baseline = calculateMobLevel(x, y, z);
+    const level = override ?? baseline;
+    if (level <= 0 && baseline <= 0) return;
     const kind = dragon ? ENDER_DRAGON_TAG : boss ? BOSS_SCALED_TAG : ordinaryScalingKind(entity, type, canRetry);
     if (!kind || kind === RETRY_SCALING) return kind;
 
     const health = entity.getComponent("minecraft:health");
     if (health && health.currentValue <= 0) return;
+    // Retain pre-expedition reward rates independently of combat difficulty.
+    if (override !== undefined && kind !== FRONTIER_GUARD && !dragon) {
+        entity.setDynamicProperty(EXP_REWARD, baseline);
+        if (level === 0) {
+            entity.addTag(boss ? BOSS_SCALED_TAG : SCALED_TAG);
+            return;
+        }
+    }
+    if (level <= 0) return;
     if (kind === ENDER_DRAGON_TAG) {
         entity.addTag(ENDER_DRAGON_TAG);
         console.log(`§a[MobFarScaling] §7Ender Dragon §7has §a${config.enderDragonResistance}% damage resistance`);
@@ -1307,10 +1343,10 @@ world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
         return;
     }
 
-    const level = readScalingNumber(deadEntity, LEVEL_PROPERTY);
+    const level = readScalingNumber(deadEntity, EXP_REWARD) ?? readScalingNumber(deadEntity, LEVEL_PROPERTY);
     if (level === undefined || level <= 0) return;
     const resistance = readScalingNumber(deadEntity, RESISTANCE_PROPERTY);
-    const isBossEntity = resistance !== undefined;
+    const isBossEntity = resistance !== undefined || deadEntity.hasTag(BOSS_SCALED_TAG);
     const xpAmount = (isBossEntity ? getBonusXPBoss(level) : getBonusXP(level)) * config.xpOrbsPerLevel;
 
     const mobName = deadEntity.typeId.split(":").pop();
