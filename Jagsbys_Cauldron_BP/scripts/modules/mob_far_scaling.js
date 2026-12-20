@@ -259,6 +259,7 @@ const BOSS_SCALED_TAG = "mobfarscaling_boss_scaled";
 const ENDER_DRAGON_TAG = "mobfarscaling_ender_dragon";
 const SCALED_TAGS = [SCALED_TAG, BOSS_SCALED_TAG, ENDER_DRAGON_TAG];
 const ENDER_DRAGON_TYPE = "minecraft:ender_dragon";
+const REWARD_PROPERTY = "jagsby_cauldron:expedition_reward_level";
 const LEVEL_PROPERTY = "jagsby_cauldron:mfs_level";
 const RESISTANCE_PROPERTY = "jagsby_cauldron:mfs_boss_resistance";
 const amplifierCache = new Map();
@@ -492,27 +493,8 @@ function getBossResistance(mobLevel) {
         return Math.min(mobLevel * 5, maxResistance);
     }
 
-    let cumulativeLevels = 15;
-    let currentResistance = 75;
-    let step = 3;
-
-    for (let level = 16; level <= mobLevel; level++) {
-        if (currentResistance >= 70) {
-            step = 5;
-        } else if (currentResistance >= 60) {
-            step = 4;
-        } else {
-            step = 3;
-        }
-
-        cumulativeLevels++;
-        if (cumulativeLevels >= step) {
-            cumulativeLevels = 0;
-            currentResistance = Math.min(currentResistance + 1, maxResistance);
-        }
-    }
-
-    return currentResistance;
+    // The original counter starts full at 15, then advances every five levels.
+    return Math.min(76 + Math.floor((mobLevel - 16) / 5), maxResistance);
 }
 
 // ==================== FUNCIÓN PROGRESIVA PARA ORE DROP ====================
@@ -799,101 +781,30 @@ function isUndead(entity) {
 }
 
 // ==================== FUNCIÓN PROGRESIVA PARA CALCULAR EL AMPLIFIER ====================
-function getHealthAmplifier(mobLevel, basePerLevel) {
-    if (mobLevel <= 0) return -1;
-    const maxBoost = config.maxHealthBoost;
-
-    if (mobLevel <= 10) {
-        let amplifier = (mobLevel * basePerLevel) - 1;
-        return Math.min(amplifier, maxBoost);
-    }
-
-    let cumulativeLevels = 10;
-    let currentAmplifier = 10;
-    let step = 2;
-
-    for (let level = 11; level <= mobLevel; level++) {
-        if (currentAmplifier >= 40) {
-            step = 6;
-        } else if (currentAmplifier >= 30) {
-            step = 5;
-        } else if (currentAmplifier >= 20) {
-            step = 4;
-        } else if (currentAmplifier >= 10) {
-            step = 3;
-        } else {
-            step = 2;
-        }
-
-        cumulativeLevels++;
-        if (cumulativeLevels >= step) {
-            cumulativeLevels = 0;
-            currentAmplifier++;
-        }
-    }
-
-    let amplifier = (currentAmplifier * basePerLevel) - 1;
-    return Math.min(amplifier, maxBoost);
+// Count completed steps directly. The original health counter starts full
+// at level 10, so the first slower step occurs immediately at level 11.
+function getHealthAmplifier(level, basePerLevel) {
+    if (level <= 0 || !basePerLevel) return -1;
+    let steps = level;
+    if (level >= 128) steps = 40 + Math.floor((level - 128) / 6);
+    else if (level >= 78) steps = 30 + Math.floor((level - 78) / 5);
+    else if (level >= 38) steps = 20 + Math.floor((level - 38) / 4);
+    else if (level >= 11) steps = 11 + Math.floor((level - 11) / 3);
+    return Math.min(steps * basePerLevel - 1, config.maxHealthBoost);
 }
 
 function getStrengthAmplifier(level, basePerLevel) {
-    if (level <= 0) return -1;
-    const maxStrength = config.maxStrength;
-
-    let cumulativeLevels = 0;
-    let currentAmplifier = 0;
-    let step = 6;
-
-    for (let mobLevel = 1; mobLevel <= level; mobLevel++) {
-        if (currentAmplifier >= 4) {
-            step = 24;
-        } else if (currentAmplifier >= 3) {
-            step = 18;
-        } else if (currentAmplifier >= 2) {
-            step = 13;
-        } else if (currentAmplifier >= 1) {
-            step = 9;
-        } else {
-            step = 6;
-        }
-
-        cumulativeLevels++;
-        if (cumulativeLevels >= step) {
-            cumulativeLevels = 0;
-            currentAmplifier++;
-        }
-    }
-
-    let amplifier = (currentAmplifier * basePerLevel) - 1;
-    return Math.min(amplifier, maxStrength);
+    if (level <= 0 || !basePerLevel) return -1;
+    // Successive step lengths are 6, 9, 13, 18, then 24.
+    const steps = level < 6 ? 0 : level < 15 ? 1 : level < 28 ? 2 :
+        level < 46 ? 3 : 4 + Math.floor((level - 46) / 24);
+    return Math.min(steps * basePerLevel - 1, config.maxStrength);
 }
 
 function getSpeedAmplifier(level, basePerLevel) {
-    if (level <= 0) return -1;
-    const maxSpeed = config.maxSpeed;
-
-    let cumulativeLevels = 0;
-    let currentAmplifier = 0;
-    let step = 12;
-
-    for (let mobLevel = 1; mobLevel <= level; mobLevel++) {
-        if (currentAmplifier >= 2) {
-            step = 21;
-        } else if (currentAmplifier >= 1) {
-            step = 18;
-        } else {
-            step = 12;
-        }
-
-        cumulativeLevels++;
-        if (cumulativeLevels >= step) {
-            cumulativeLevels = 0;
-            currentAmplifier++;
-        }
-    }
-
-    let amplifier = (currentAmplifier * basePerLevel) - 1;
-    return Math.min(amplifier, maxSpeed);
+    if (level <= 0 || !basePerLevel) return -1;
+    const steps = level < 12 ? 0 : level < 30 ? 1 : 2 + Math.floor((level - 30) / 21);
+    return Math.min(steps * basePerLevel - 1, config.maxSpeed);
 }
 
 // ==================== FUNCIÓN PROGRESIVA PARA XP (MÁS LENTA - 1 ORBE CADA 2 NIVELES) ====================
@@ -1113,6 +1024,38 @@ function scalingEnabled() {
     return scalingReady && config.enabled && isCauldronModuleActive("mfs");
 }
 
+// Myths & Magic owns this objective. Probes precede activation and bounds.
+system.afterEvents.scriptEventReceive.subscribe(({ id, message }) => {
+    if (id !== "mm:exp_probe" || !scalingEnabled() || !hasScalingTargets()) return;
+    try {
+        const board = world.scoreboard.getObjective("mm_expedition");
+        const serial = board?.getScore("serial");
+        if (Number.isInteger(serial) && serial > 0 && String(serial) === message) {
+            board.setScore("mfs", serial);
+        }
+    } catch {
+        // The owner may remove the objective during recovery.
+    }
+});
+
+function expeditionLevel(dimension, location) {
+    if (dimension.id !== "mm:alterrealm") return;
+    try {
+        const board = world.scoreboard.getObjective("mm_expedition");
+        if (board?.getScore("live") !== 1) return;
+        for (const axis of ["x", "y", "z"]) {
+            const min = board.getScore(axis + "0");
+            const max = board.getScore(axis + "1");
+            if (!Number.isInteger(min) || !Number.isInteger(max) || min > max) return;
+            if (!(location[axis] >= min && location[axis] < max + 1)) return;
+        }
+        const level = board.getScore("level");
+        if (Number.isInteger(level) && level >= 0) return level;
+    } catch {
+        // Invalidated scoreboard handles fall back to normal geography.
+    }
+}
+
 function hasScalingTargets() {
     return config.monsterEnabled || config.animalEnabled || config.creatureEnabled
         || config.bossEnabled || config.enderDragonResistance > 0;
@@ -1156,23 +1099,33 @@ function scaleCandidate(id, dimensions, canRetry) {
     const boss = bossTypes.has(type);
     if ((dragon && config.enderDragonResistance <= 0) || (boss && !config.bossEnabled)) return;
 
-    const { x, y, z } = entity.location;
-    const level = calculateMobLevel(x, y, z);
-    if (level <= 0) return;
+    const location = entity.location;
+    const geographic = calculateMobLevel(location.x, location.y, location.z);
+    const override = expeditionLevel(entity.dimension, location);
+    const level = override ?? geographic;
+    if (override === undefined && level <= 0) return;
     const kind = dragon ? ENDER_DRAGON_TAG : boss ? BOSS_SCALED_TAG : ordinaryScalingKind(entity, type, canRetry);
     if (!kind || kind === RETRY_SCALING) return kind;
 
     const health = entity.getComponent("minecraft:health");
     if (health && health.currentValue <= 0) return;
+    if (!health && !dragon && !boss) return RETRY_SCALING;
+
+    // Keep the original reward entitlement across unloads, even for zero.
+    // Dragons and Frontier guards use their own reward paths.
+    if (level !== geographic && !dragon && kind !== FRONTIER_GUARD) {
+        entity.setDynamicProperty(REWARD_PROPERTY, geographic);
+    }
     if (kind === ENDER_DRAGON_TAG) {
         entity.addTag(ENDER_DRAGON_TAG);
         console.log(`§a[MobFarScaling] §7Ender Dragon §7has §a${config.enderDragonResistance}% damage resistance`);
     } else if (kind === BOSS_SCALED_TAG) {
         applyBossResistance(entity, level);
-    } else if (health) {
-        applyMonsterEffects(entity, level, health, kind === FRONTIER_GUARD);
+    } else if (level === 0) {
+        // Mark as processed without applying effects or healing a wounded mob.
+        entity.addTag(SCALED_TAG);
     } else {
-        return RETRY_SCALING;
+        applyMonsterEffects(entity, level, health, kind === FRONTIER_GUARD);
     }
 }
 
@@ -1307,18 +1260,19 @@ world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
         return;
     }
 
-    const level = readScalingNumber(deadEntity, LEVEL_PROPERTY);
-    if (level === undefined || level <= 0) return;
+    const combatLevel = readScalingNumber(deadEntity, LEVEL_PROPERTY) ?? 0;
+    const level = readScalingNumber(deadEntity, REWARD_PROPERTY) ?? combatLevel;
+    if (level <= 0) return;
     const resistance = readScalingNumber(deadEntity, RESISTANCE_PROPERTY);
     const isBossEntity = resistance !== undefined;
     const xpAmount = (isBossEntity ? getBonusXPBoss(level) : getBonusXP(level)) * config.xpOrbsPerLevel;
 
     const mobName = deadEntity.typeId.split(":").pop();
     if (isBossEntity) {
-        console.log(`§e[MobFarScaling] §7${mobName} §e(Level ${level}) §7was killed. Resistance: §a${resistance}% §7Bonus XP: §e${xpAmount} orbs`);
+        console.log(`§e[MobFarScaling] §7${mobName} §e(Level ${combatLevel}, reward level ${level}) §7was killed. Resistance: §a${resistance}% §7Bonus XP: §e${xpAmount} orbs`);
     } else {
-        const { health, strength, speed } = amplifiersAtLevel(level);
-        console.log(`§e[MobFarScaling] §7${mobName} §e(Level ${level}) §7was killed. Effects: Health Boost ${health + 1}, Strength ${strength + 1}, Speed ${speed + 1}. Bonus XP: ${xpAmount} orbs`);
+        const { health, strength, speed } = amplifiersAtLevel(combatLevel);
+        console.log(`§e[MobFarScaling] §7${mobName} §e(Level ${combatLevel}, reward level ${level}) §7was killed. Effects: Health Boost ${health + 1}, Strength ${strength + 1}, Speed ${speed + 1}. Bonus XP: ${xpAmount} orbs`);
     }
 
     if (xpAmount > 0) {
@@ -2528,6 +2482,9 @@ world.afterEvents.playerJoin.subscribe((event) => {
 world.afterEvents.entityDie.subscribe(event => {
     if (!isCauldronModuleActive("mfs")) return;
     try {
+        if (readScalingNumber(event.deadEntity, REWARD_PROPERTY) !== undefined) {
+            event.deadEntity.setDynamicProperty(REWARD_PROPERTY);
+        }
         if (event.deadEntity.hasTag(SCALED_TAG)) {
             event.deadEntity.removeTag(SCALED_TAG);
             event.deadEntity.setDynamicProperty(LEVEL_PROPERTY);

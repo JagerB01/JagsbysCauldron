@@ -23,7 +23,7 @@ function tryOpenFromCauldron(player, itemStack) {
 async function showMenu(player) {
   const settings = getModuleSettings();
   const op = player.isOp();
-  const names = { croft: 'Croft', mfs: 'Mob Far Scaling', conquest_commerce: 'Conquest & Commerce (scripts)', alchemy: "Jagsby's Alchemy" };
+  const names = { croft: 'Croft', mfs: 'Mob Far Scaling', conquest_commerce: 'Conquest & Commerce (scripts)', alchemy: "Jagsby's Alchemy", performance_optimizer: "Performance Optimizer (scripts)" };
   const status = Object.entries(settings)
     .map(([key, value]) => `${value ? '§aEnabled' : '§cDisabled'}§r  §f${names[key] ?? key}§r`)
     .join('\n');
@@ -34,7 +34,7 @@ async function showMenu(player) {
 
 ${status}
 
-§7Conquest & Commerce: the toggle pauses scripted haggling only. Trades, entities, recipes, world generation and resources stay loaded.§r${settingsRequireRestart() ? '\n\n§eRestart the world to apply changes.§r' : ''}`)
+§7Conquest & Commerce: the toggle pauses scripted haggling only. Trades, entities, recipes, world generation and resources stay loaded.\nPerformance Optimizer: toggle controls server scripts; animation and particle resource overrides remain loaded.§r${settingsRequireRestart() ? '\n\n§eRestart the world to apply changes.§r' : ''}`)
     .button('Close');
 
   if (op) form.button('Configure Modules');
@@ -54,6 +54,7 @@ async function showSettings(player) {
     .toggle('Mob Far Scaling', { defaultValue: s.mfs })
     .toggle('Conquest & Commerce (scripted haggling)', { defaultValue: s.conquest_commerce })
     .toggle("Jagsby's Alchemy", { defaultValue: s.alchemy })
+    .toggle("Performance Optimizer (scripts)", { defaultValue: s.performance_optimizer })
     .submitButton('Save for next world load');
 
   const res = await form.show(player);
@@ -63,7 +64,8 @@ async function showSettings(player) {
     croft: res.formValues[0] === true,
     mfs: res.formValues[1] === true,
     conquest_commerce: res.formValues[2] === true,
-    alchemy: res.formValues[3] === true
+    alchemy: res.formValues[3] === true,
+    performance_optimizer: res.formValues[4] === true
   });
 
   player.sendMessage("§a[Jagsby\'s Cauldron] Module settings saved. Restart the world to apply changes.");

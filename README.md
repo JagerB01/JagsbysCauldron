@@ -1,9 +1,9 @@
 # Jagsby's Cauldron
 
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
-Mob Far Scaling, Conquest & Commerce, and Jagsby's Alchemy.
+Mob Far Scaling, Conquest & Commerce, Jagsby's Alchemy and Performance Optimizer.
 
-[Download v0.0.49 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/main/downloads/Jagsbys_Cauldron_v0.0.49.mcaddon)
+[Download v0.0.54 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/v0.0.54/downloads/Jagsbys_Cauldron_v0.0.54.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -100,6 +100,24 @@ entity definitions in a future release, refresh Cauldron's overrides.
 Mob Far Scaling retains Cauldron's 400-block default per scaling level.
 Pack identifiers retain the original Cauldron UUIDs; do not activate
 standalone copies of the integrated add-ons alongside Cauldron.
+
+## Alterrealm expeditions (v0.0.54)
+
+With Myths & Magic 1.0.24, enabled Mob Far Scaling answers a matching
+`mm:exp_probe` immediately by copying the positive serial to `mfs` on
+`mm_expedition`. Myths & Magic controls the other scores and cleanup.
+
+When processing an eligible enemy in `mm:alterrealm`, MFS reads the live
+bounds and difficulty. Both boundary blocks count. Level zero keeps the
+enemy unboosted. Existing tags prevent repeat scaling on reload. XP and ore
+still use the original geographical level, even if the enemy moves.
+Without a valid live region, geographic scaling works as usual.
+
+For in-game verification, use a test Realm with two players. Check entry
+before activation, spawn and reload enemies at both corners and just outside,
+compare Gravity Well damage with effective maximum health, and check boss
+resistance and drops. End the run, repeat at another difficulty, then
+verify ordinary scaling without Myths & Magic.
 
 ## Mob Far Scaling eligibility
 

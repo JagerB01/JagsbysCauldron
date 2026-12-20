@@ -16,3 +16,5 @@ Hen House currently implements a structure, not chicken or egg automation.
 Paired-block break cleanup remains active while disabled to avoid orphan halves.
 Conquest & Commerce toggle controls scripts only; data stays loaded.
 See docs/conquest_commerce/README.md for provenance and limitations.
+
+- modules/performance_optimizer.js: BPO v2.6.5 startup entry; scripts toggle on restart, resource overrides remain active.

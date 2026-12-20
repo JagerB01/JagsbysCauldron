@@ -49,6 +49,7 @@ function realm(saved = {}, moduleEnabled = true) {
         return nextHandle;
     };
     const system = {
+        afterEvents: { scriptEventReceive: signal() },
         run: callback => addRun(callback, 1),
         runTimeout: (callback, ticks) => addRun(callback, ticks),
         runInterval: (callback, ticks) => addRun(callback, ticks, ticks),
@@ -63,6 +64,7 @@ function realm(saved = {}, moduleEnabled = true) {
         getEntity(id) { lookups.push({ tick, id }); return entities.get(id); },
     };
     const context = {
+        ItemStack: class { constructor(type) { this.typeId = type; } },
         world, system, isCauldronModuleActive: () => moduleEnabled,
         EntityTypes: { get: type => type !== "missing:mob" && { id: type } },
         console: { log() {}, warn() {}, error() {} },
@@ -76,6 +78,8 @@ function realm(saved = {}, moduleEnabled = true) {
     `, context);
     return {
         queries, lookups, rewards, properties,
+        world, probe(message, id = "mm:exp_probe") { system.afterEvents.scriptEventReceive.emit({ id, message }); },
+        setRandom(value) { context.Math = Object.assign(Object.create(Math), { random: () => value }); },
         saveGlobalConfig: context.api.saveGlobalConfig,
         calculateMobLevel: context.api.calculateMobLevel,
         get config() { return context.api.config; },
@@ -92,6 +96,7 @@ function realm(saved = {}, moduleEnabled = true) {
                         && !options.excludeTags.some(tag => entity.hasTag(tag)));
                 },
                 spawnEntity(type) { rewards.push(type); },
+                spawnItem(item) { rewards.push(item.typeId); },
             };
             return dimension;
         },
@@ -358,3 +363,147 @@ crowded.advance();
 assert.deepEqual(crowded.lookups, []);
 
 console.log("PASS: MFS spawn/load, delayed components, filtered and staggered fallback, level thresholds, custom mobs, boss reloads, death rewards, and disabled scheduling.");
+
+// The probe is synchronous and can precede any live state or players.
+const exp = realm({ mobfarscaling_bosslist: ["custom:boss"] });
+const scores = { serial: 41 };
+const writes = [];
+const board = {
+    getScore(key) { return scores[key]; },
+    setScore(key, value) { writes.push([key, value]); scores[key] = value; },
+};
+let reads = 0;
+const scoreboard = { getObjective(name) {
+    reads++;
+    assert.equal(name, "mm_expedition");
+    return board;
+} };
+exp.world.scoreboard = disabled.world.scoreboard = scoreboard;
+exp.probe("41");
+disabled.probe("41");
+exp.advance(11);
+exp.config.enabled = false;
+exp.probe("41");
+exp.config.enabled = true;
+exp.probe("41", "other:probe");
+assert.equal(reads, 0);
+for (const serial of [undefined, -1, 0, 1.2, "41"]) {
+    scores.serial = serial;
+    exp.probe(String(serial));
+}
+scores.serial = 41;
+for (const msg of ["40", "041", "41 ", ""]) exp.probe(msg);
+assert.deepEqual(writes, []);
+exp.probe("41");
+assert.deepEqual(writes, [["mfs", 41]]);
+
+const alter = exp.dimension("mm:alterrealm");
+const outside = exp.dimension("minecraft:overworld");
+exp.occupy(alter, outside);
+const origin = { x: -1200, y: 64, z: -5 };
+const bounds = { x0: -1200, x1: 5, y0: 64, y1: 70, z0: -5, z1: -1 };
+Object.assign(scores, bounds, { live: 1, level: 50 });
+function enemy(pos = origin, type = "zombie", event = "entitySpawn", dim = alter) {
+    const e = exp.register(mob(dim, type, ["monster"], { ...pos }), event);
+    exp.advance();
+    return e;
+}
+const beforeReads = reads;
+assert.equal(enemy(origin, "zombie", "entitySpawn", outside).properties.get(levelKey), 3);
+assert.equal(reads, beforeReads);
+for (const axis of ["x", "y", "z"]) {
+    for (const value of [bounds[axis+"0"] - 0.01, bounds[axis+"1"] + 1]) {
+        const pos = { ...origin, [axis]: value };
+        const geo = exp.calculateMobLevel(pos.x, pos.y, pos.z);
+        assert.equal(enemy(pos).properties.get(levelKey), geo || undefined);
+    }
+}
+const farCorner = { x: 5.99, y: 70.99, z: -0.01 };
+const free = enemy(farCorner, "custom:enemy", "entityLoad");
+assert.equal(free.properties.get(levelKey), 50);
+exp.die(free);
+assert.deepEqual(exp.rewards, []);
+
+// Expected default amplifiers (zero-based), including caps.
+for (const [level, hp, str, speed] of [
+    [1,0], [5,4], [8,7,0], [13,10,0,0], [25,14,1,0],
+    [50,22,3,1], [100,33,5,3], [2147483647,251,5,3],
+]) {
+    scores.level = level;
+    const e = enemy();
+    assert.equal(e.properties.get(levelKey), level);
+    assert.deepEqual(["health_boost","strength","speed"].map(name =>
+        e.effects.find(effect => effect.effect === name)?.amplifier), [hp, str, speed]);
+    assert.equal(e.health.effectiveMax, 20 + 4 * (hp + 1));
+    assert.equal(e.health.currentValue, e.health.effectiveMax);
+    exp.emit("entityLoad", e);
+    exp.advance();
+    assert.equal(e.health.effectiveMax, 20 + 4 * (hp + 1));
+    const b = enemy(origin, "custom:boss");
+    assert.equal(b.properties.get(resistanceKey), Math.min(level * 5, 75));
+}
+exp.config.healthBoostPerLevel = exp.config.strengthPerLevel = exp.config.speedPerLevel = 0;
+exp.saveGlobalConfig();
+assert.deepEqual(enemy().effects, []);
+exp.config.healthBoostPerLevel = exp.config.strengthPerLevel = exp.config.speedPerLevel = 1;
+exp.saveGlobalConfig();
+
+scores.level = 0;
+const zero = enemy();
+assert.ok(zero.hasTag(scaled));
+exp.emit("entityLoad", zero);
+exp.advance(205);
+assert.deepEqual(zero.effects, []);
+assert.equal(exp.hurt(enemy(origin, "custom:boss"), 100), 100);
+scores.level = 25;
+const friendly = exp.register(mob(alter, "custom:ally", ["friendly"], origin), "entitySpawn");
+exp.advance();
+assert.equal(friendly.tags.size, 0);
+assert.deepEqual(friendly.effects, []);
+exp.config.maxResistance = 95;
+for (const [difficulty, resistance] of [[16,76], [21,77], [2147483647,95]]) {
+    scores.level = difficulty;
+    assert.equal(enemy(origin, "custom:boss").properties.get(resistanceKey), resistance);
+}
+exp.config.maxResistance = 75;
+
+// Exercise both sides of the geographic 3% / 6% ore rolls, even after reload.
+for (const type of ["zombie", "custom:boss"]) {
+    const boss = type === "custom:boss";
+    for (const level of [0, 3, 50, 2147483647]) {
+        for (const drop of [true, false]) {
+            scores.level = level;
+            const e = enemy(origin, type);
+            e.location = farCorner;
+            exp.emit("entityLoad", e);
+            exp.advance();
+            exp.rewards.length = 0;
+            exp.setRandom((boss ? 0.06 : 0.03) + (drop ? -0.001 : 0.001));
+            exp.die(e);
+            assert.equal(exp.rewards.filter(t => t === "minecraft:xp_orb").length, boss ? 3 : 1);
+            assert.equal(exp.rewards.filter(t => t !== "minecraft:xp_orb").length, drop ? (boss ? 3 : 1) : 0);
+            assert.equal(e.properties.size, 0);
+        }
+    }
+}
+const waiting = exp.register(mob(alter, "zombie", ["monster"], origin), "entitySpawn");
+scores.live = 0;
+exp.advance();
+assert.equal(waiting.properties.get(levelKey), 3);
+scores.serial++;
+exp.probe("41");
+exp.probe("42");
+assert.deepEqual(writes, [["mfs",41], ["mfs",42]]);
+Object.assign(scores, { live: 1, level: 8 });
+assert.equal(enemy().properties.get(levelKey), 8);
+for (const bad of [{ live: 2 }, { level: -1 }, { level: 1.5 }, { x0: undefined }, { y1: 63 }, { z0: -5.1 }]) {
+    Object.assign(scores, bounds, { live: 1, level: 8 }, bad);
+    assert.equal(enemy().properties.get(levelKey), 3);
+}
+for (const getObjective of [() => undefined, () => { throw Error("removed"); }]) {
+    exp.world.scoreboard = { getObjective };
+    exp.probe("42");
+    assert.equal(enemy().properties.get(levelKey), 3);
+}
+assert.equal(writes.length, 2);
+console.log("PASS: Alterrealm handshake, live bounds, levels, effects, reloads, rewards and recovery.");

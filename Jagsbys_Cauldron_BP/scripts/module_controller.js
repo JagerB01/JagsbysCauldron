@@ -1,7 +1,7 @@
 import { world, system } from "@minecraft/server";
 
 const KEY = "jagsbys_cauldron:module_settings_v1";
-const DEFAULTS = Object.freeze({ croft: true, mfs: true, conquest_commerce: true, alchemy: true });
+const DEFAULTS = Object.freeze({ croft: true, mfs: true, conquest_commerce: true, alchemy: true, performance_optimizer: true });
 let active = { ...DEFAULTS };
 let planned = { ...DEFAULTS };
 let ready = false;
