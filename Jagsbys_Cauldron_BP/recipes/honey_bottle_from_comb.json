@@ -18,6 +18,9 @@
         "count": 1
       }
     ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "minecraft:honey_bottle",
       "count": 1

@@ -29,6 +29,9 @@
         "item": "minecraft:chest"
       }
     },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "apiary:cap",
       "count": 1

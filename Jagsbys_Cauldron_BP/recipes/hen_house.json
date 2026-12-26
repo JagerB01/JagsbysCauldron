@@ -23,11 +23,9 @@
         "tag": "minecraft:wooden_slabs"
       }
     },
-    "unlock": [
-      {
-        "context": "AlwaysUnlocked"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "jagsby:hen_house",
       "count": 1

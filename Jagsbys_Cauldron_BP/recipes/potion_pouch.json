@@ -15,9 +15,9 @@
       "G": { "item": "minecraft:glass_bottle" },
       "B": { "item": "minecraft:bundle" }
     },
-    "unlock": [
-      { "context": "AlwaysUnlocked" }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "jagsby:potion_pouch",
       "count": 1

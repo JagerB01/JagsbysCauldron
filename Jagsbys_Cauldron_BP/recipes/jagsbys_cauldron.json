@@ -12,6 +12,9 @@
         "item": "minecraft:cauldron"
       }
     ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "jagsby:cauldron",
       "count": 1
