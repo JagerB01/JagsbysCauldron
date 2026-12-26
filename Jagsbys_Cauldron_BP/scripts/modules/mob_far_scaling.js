@@ -242,7 +242,7 @@ let config = {
     monsterEnabled: true,
     animalEnabled: false,
     creatureEnabled: true,
-    bossEnabled: true,
+    bossEnabled: false,
     maxHealthBoost: 251,
     maxStrength: 5,                     // Cambiado: 6 → 5
     maxSpeed: 3,                        // Cambiado: 4 → 3
@@ -250,7 +250,7 @@ let config = {
     oreDropEnabled: true,
     maxOreChance: 50,
     maxBossOreChance: 100,
-    enderDragonResistance: 75           // Cambiado: 65 → 75
+    enderDragonResistance: 0           // Bosses do not scale with distance
 };
 
 // ==================== TAG INTERNO ====================
@@ -321,7 +321,8 @@ const ADDON_BOSS_IDS = [
     "mob:hovering_inferno",
     "mob:ghast_balloon",
     "5fs_br:crystalline_berserker", "5fs_br:mummified_pharaoh", "5fs_br:ombari",
-    "5fs_br:redwood_sentinel", "5fs_br:pirate_captain", "5fs_br:iris_of_the_end", "5fs_br:malgoreth"
+    "5fs_br:redwood_sentinel", "5fs_br:pirate_captain", "5fs_br:iris_of_the_end", "5fs_br:malgoreth",
+    "mm:revoid"
 ];
 
 let customBossIds = [];
@@ -638,7 +639,7 @@ function loadGlobalConfig() {
             config.monsterEnabled = loadedConfig.monsterEnabled !== undefined ? loadedConfig.monsterEnabled : true;
             config.animalEnabled = loadedConfig.scalingPolicyVersion === 1 && loadedConfig.animalEnabled === true;
             config.creatureEnabled = loadedConfig.creatureEnabled !== undefined ? loadedConfig.creatureEnabled : true;
-            config.bossEnabled = loadedConfig.bossEnabled !== undefined ? loadedConfig.bossEnabled : true;
+            config.bossEnabled = loadedConfig.bossEnabled !== undefined ? loadedConfig.bossEnabled : false;
             config.maxHealthBoost = loadedConfig.maxHealthBoost !== undefined ? loadedConfig.maxHealthBoost : 251;
             config.maxStrength = loadedConfig.maxStrength !== undefined ? loadedConfig.maxStrength : 5;
             config.maxSpeed = loadedConfig.maxSpeed !== undefined ? loadedConfig.maxSpeed : 3;
@@ -646,7 +647,7 @@ function loadGlobalConfig() {
             config.oreDropEnabled = loadedConfig.oreDropEnabled !== undefined ? loadedConfig.oreDropEnabled : true;
             config.maxOreChance = loadedConfig.maxOreChance !== undefined ? loadedConfig.maxOreChance : 50;
             config.maxBossOreChance = loadedConfig.maxBossOreChance !== undefined ? loadedConfig.maxBossOreChance : 100;
-            config.enderDragonResistance = loadedConfig.enderDragonResistance !== undefined ? loadedConfig.enderDragonResistance : 75;
+            config.enderDragonResistance = loadedConfig.enderDragonResistance !== undefined ? loadedConfig.enderDragonResistance : 0;
             // One-time migration: old worlds opted every animal into scaling.
             // Preserve other settings and any later explicit animal opt-in.
             if (loadedConfig.scalingPolicyVersion !== 1) saveGlobalConfig();
@@ -2343,7 +2344,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
                 monsterEnabled: true,
                 animalEnabled: false,
                 creatureEnabled: true,
-                bossEnabled: true,
+                bossEnabled: false,
                 maxHealthBoost: 251,
                 maxStrength: 5,
                 maxSpeed: 3,
@@ -2351,7 +2352,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
                 oreDropEnabled: true,
                 maxOreChance: 50,
                 maxBossOreChance: 100,
-                enderDragonResistance: 75
+                enderDragonResistance: 0
             };
 
             blacklistedMobs = [...DEFAULT_BLACKLIST];

@@ -169,7 +169,7 @@ function mob(dimension, id, families = [], location = { x: 12000, y: 64, z: 0 })
 }
 
 const r = realm({
-    [configKey]: { distanceStep: 400, animalEnabled: true, oreDropEnabled: false },
+    [configKey]: { distanceStep: 400, animalEnabled: true, oreDropEnabled: false, bossEnabled: true, enderDragonResistance: 75 },
     mobfarscaling_blacklist: ["custom:excluded", "missing:mob", "custom:boss"],
     mobfarscaling_creaturelist: ["custom:defender", "jagsby_frontier:town_guard"],
     mobfarscaling_animallist: ["custom:animal"],
@@ -365,7 +365,7 @@ assert.deepEqual(crowded.lookups, []);
 console.log("PASS: MFS spawn/load, delayed components, filtered and staggered fallback, level thresholds, custom mobs, boss reloads, death rewards, and disabled scheduling.");
 
 // The probe is synchronous and can precede any live state or players.
-const exp = realm({ mobfarscaling_bosslist: ["custom:boss"] });
+const exp = realm({ mobfarscaling_bosslist: ["custom:boss"], [configKey]: { scalingPolicyVersion: 1, bossEnabled: true, enderDragonResistance: 75 } });
 const scores = { serial: 41 };
 const writes = [];
 const board = {
@@ -507,3 +507,22 @@ for (const getObjective of [() => undefined, () => { throw Error("removed"); }])
 }
 assert.equal(writes.length, 2);
 console.log("PASS: Alterrealm handshake, live bounds, levels, effects, reloads, rewards and recovery.");
+
+// By default distance does not change bosses: listed ones (Revoid included) and the Ender Dragon are left alone.
+const plain = realm({});
+const far = plain.dimension("overworld");
+plain.occupy(far);
+plain.advance(11);
+assert.equal(plain.config.bossEnabled, false);
+assert.equal(plain.config.enderDragonResistance, 0);
+const place = { x: 8000, y: 64, z: 0 };
+for (const type of ["mm:revoid", "5fs_br:malgoreth", "ender_dragon", "minecraft:ender_dragon", "minecraft:wither"]) {
+    const b = plain.register(mob(far, type, ["monster", "boss"], { ...place }), "entitySpawn");
+    plain.advance(205);
+    assert.deepEqual([b.effects.length, b.tags.size, b.properties.size], [0, 0, 0], type);
+    assert.equal(plain.hurt(b, 100), 100, type);
+}
+const ordinary = plain.register(mob(far, "zombie", ["monster"], { ...place }), "entitySpawn");
+plain.advance();
+assert.equal(ordinary.effects.length, 3);
+console.log("PASS: bosses ignore distance by default.");

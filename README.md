@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, Jagsby's Alchemy and Performance Optimizer.
 
-[Download v0.0.56 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/download/cauldron-v0.0.56/downloads/Jagsbys_Cauldron_v0.0.56.mcaddon)
+[Download v0.0.57 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/download/cauldron-v0.0.57/downloads/Jagsbys_Cauldron_v0.0.57.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -126,7 +126,8 @@ Hostiles and combat-capable neutral mobs/defenders remain eligible: iron and sno
 golems, wolves (including tamed wolves), polar bears, bees, endermen, piglins,
 zombified piglins, llamas, trader llamas, pandas, dolphins, pufferfish and axolotls.
 Villagers, wandering traders, allays and copper golems are excluded by default.
-Boss handling is unchanged. Existing scaling effects are not removed.
+By default bosses, the Revoid and the Ender Dragon do not scale with distance;
+turn that back on with `/mobfarscaling:boss enable`. Existing scaling effects are not removed.
 Buffs are applied once on spawn or load and marked with persistent entity tags.
 The original scaling level and boss resistance are stored on each newly scaled
 mob so they survive unloading and a world restart. A filtered fallback runs
