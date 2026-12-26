@@ -1,0 +1,18 @@
+{
+  "namespace": "common_art",
+
+  "title_panel_win10": {
+    "size": [ "92%", "30%" ],
+    "offset": [ 0, "1.5%" ]
+  },
+
+  "title_panel_osx": {
+    "size": [ "92%", "30%" ],
+    "offset": [ 0, "1.5%" ]
+  },
+
+  "title_panel_pocket": {
+    "size": [ "92%", "30%" ],
+    "offset": [ 0, "1.5%" ]
+  }
+}
