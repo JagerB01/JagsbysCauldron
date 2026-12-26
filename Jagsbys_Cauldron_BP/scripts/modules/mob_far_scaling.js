@@ -319,7 +319,9 @@ const ADDON_BOSS_IDS = [
     "mob:solaronemone",
     "mob:ringelite",
     "mob:hovering_inferno",
-    "mob:ghast_balloon"
+    "mob:ghast_balloon",
+    "5fs_br:crystalline_berserker", "5fs_br:mummified_pharaoh", "5fs_br:ombari",
+    "5fs_br:redwood_sentinel", "5fs_br:pirate_captain", "5fs_br:iris_of_the_end", "5fs_br:malgoreth"
 ];
 
 let customBossIds = [];

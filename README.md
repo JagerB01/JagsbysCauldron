@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, Jagsby's Alchemy and Performance Optimizer.
 
-[Download v0.0.54 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/v0.0.54/downloads/Jagsbys_Cauldron_v0.0.54.mcaddon)
+[Download v0.0.55 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/download/cauldron-v0.0.55/downloads/Jagsbys_Cauldron_v0.0.55.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
