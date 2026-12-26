@@ -4,7 +4,7 @@
     "description": {
       "identifier": "jagsby:cauldron",
       "menu_category": {
-        "category": "items"
+        "category": "none"
       }
     },
     "components": {

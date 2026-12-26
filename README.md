@@ -3,7 +3,7 @@
 Minecraft Bedrock add-on combining Croft (Apiary Cap and Hen House),
 Mob Far Scaling, Conquest & Commerce, Jagsby's Alchemy and Performance Optimizer.
 
-[Download v0.0.59 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/download/cauldron-v0.0.59/downloads/Jagsbys_Cauldron_v0.0.59.mcaddon)
+[Download v0.0.60 (.mcaddon)](https://github.com/JagerB01/JagsbysCauldron/blob/download/cauldron-v0.0.60/downloads/Jagsbys_Cauldron_v0.0.60.mcaddon)
 
 The `downloads` directory contains the installable add-on and SHA-256 checksum.
 Source for both packs is included, so the add-on can be rebuilt independently.
@@ -70,7 +70,9 @@ Import the `.mcaddon` in Minecraft Bedrock and enable both included packs in a
 copied world first. The manifests require engine version 1.26.40 or newer and
 Script API server 2.9.0 / server-ui 2.1.0.
 
-Use the Jagsby's Cauldron item for settings. Only operators can change toggles;
+With Bedrock Reimagined 1.1.46 or newer, operators find the module switches in
+Jagsby's Brewbook under Settings. Without it, use `/give @s jagsby:cauldron`; the
+item has no recipe and is not in the creative menu. Only operators can change toggles;
 changes apply on world restart. Existing Apiary settings migrate to Croft.
 Craft a Hen House at a crafting table. Fill the top row with wood planks, put
 an egg between two planks in the middle row, and fill the bottom row with

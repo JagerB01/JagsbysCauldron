@@ -2,7 +2,10 @@ import { world, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { getModuleSettings, saveModuleSettings, settingsRequireRestart } from "./module_controller.js";
 
+// Bedrock Reimagined's Brewbook opens this menu from its settings. The item stays for old copies and /give.
 const ITEM_ID = "jagsby:cauldron";
+const OPEN_EVENT = "jagsby:open_cauldron";
+const READY_EVENT = "jagsby:cauldron_ready";
 const lastOpenTick = new Map();
 
 function tryOpenFromCauldron(player, itemStack) {
@@ -41,8 +44,9 @@ ${status}
   else form.button('Administrator settings only');
 
   const result = await form.show(player);
-  if (result.canceled || result.selection === 0) return;
-  if (op) return showSettings(player);
+  if (result.canceled || result.selection === 0) return result;
+  if (op) await showSettings(player);
+  return result;
 }
 
 async function showSettings(player) {
@@ -82,4 +86,23 @@ world.afterEvents.playerInteractWithBlock.subscribe((event) => {
 
 world.afterEvents.playerInteractWithEntity.subscribe((event) => {
   tryOpenFromCauldron(event.player, event.beforeItemStack ?? event.itemStack);
+});
+
+// The Brewbook's own form may still be closing, so a busy player is asked again for a moment.
+async function showWhenFree(player, tries = 20) {
+  while (player.isValid && player.isOp()) {
+    const result = await showMenu(player);
+    if (result?.cancelationReason !== "UserBusy" || --tries <= 0) return;
+    await system.waitTicks(5);
+  }
+}
+
+system.afterEvents.scriptEventReceive.subscribe(({ id, message }) => {
+  if (id !== OPEN_EVENT) return;
+  const player = world.getAllPlayers().find((p) => p.id === message);
+  if (player) showWhenFree(player).catch((e) => console.warn(`[Jagsby's Cauldron] ${e}`));
+}, { namespaces: ["jagsby"] });
+
+world.afterEvents.worldLoad.subscribe(() => {
+  system.runTimeout(() => system.sendScriptEvent(READY_EVENT, ""), 40);
 });

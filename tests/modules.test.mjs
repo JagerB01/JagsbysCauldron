@@ -70,7 +70,10 @@ class ModalForm {
  async show(){return {formValues};}
 }
 globalThis.__ui={ActionFormData:ActionForm,ModalFormData:ModalForm};
-globalThis.__system={currentTick:10,run:cb=>cb()};
+const sent=[];let scriptEvent,worldLoad,later;
+world.afterEvents.worldLoad={subscribe:cb=>{worldLoad=cb;}};
+globalThis.__system={currentTick:10,run:cb=>cb(),waitTicks:async()=>{},runTimeout:cb=>{later=cb;},
+ sendScriptEvent:(...a)=>sent.push(a),afterEvents:{scriptEventReceive:{subscribe:(cb,o)=>{assert.deepEqual(o,{namespaces:['jagsby']});scriptEvent=cb;}}}};
 await load(menu.replace('import { world, system } from "@minecraft/server";','const world=globalThis.__world,system=globalThis.__system;')
  .replace('import { ActionFormData, ModalFormData } from "@minecraft/server-ui";','const {ActionFormData,ModalFormData}=globalThis.__ui;')
  .replace('import { getModuleSettings, saveModuleSettings, settingsRequireRestart } from "./module_controller.js";','const {getModuleSettings,saveModuleSettings,settingsRequireRestart}=globalThis.__controller;'));
@@ -87,3 +90,18 @@ itemUse({source:player,itemStack:{typeId:'jagsby:cauldron'}});
 await new Promise(resolve=>setImmediate(resolve));
 assert.deepEqual(JSON.parse(stored),{croft:false,mfs:true,conquest_commerce:false,alchemy:true,performance_optimizer:true});
 console.log('PASS: legacy Diplomacy settings ignored and all five menu toggles save correctly.');
+
+// Jagsby's Brewbook: Cauldron says it is there, then opens the switches for the operator named in the event.
+worldLoad();later();assert.deepEqual(sent,[['jagsby:cauldron_ready','']]);
+const tick=()=>new Promise(resolve=>setImmediate(resolve));
+player.id='-1';player.isValid=true;const guest={id:'-2',isValid:true,isOp:()=>false};world.getAllPlayers=()=>[player,guest];
+let busy=3;ActionForm.prototype.show=async()=>busy-->0?{canceled:true,cancelationReason:'UserBusy'}:{selection:1};
+formLabels=[];formValues=[true,true,true,true,false];
+scriptEvent({id:'jagsby:open_cauldron',message:'-1'});await tick();await tick();
+assert.equal(busy,-1);assert.equal(formLabels.length,5);assert.equal(JSON.parse(stored).performance_optimizer,false);
+formLabels=[];busy=0;
+for(const e of [{id:'jagsby:open_cauldron',message:'-2'},{id:'jagsby:open_cauldron',message:'-9'},{id:'jagsby:other',message:'-1'}]){scriptEvent(e);await tick();}
+assert.equal(formLabels.length,0);
+ActionForm.prototype.show=async()=>({canceled:true,cancelationReason:'UserClosed'});scriptEvent({id:'jagsby:open_cauldron',message:'-1'});await tick();
+assert.equal(formLabels.length,0);
+console.log('PASS: the Brewbook opens the module menu for operators only.');
